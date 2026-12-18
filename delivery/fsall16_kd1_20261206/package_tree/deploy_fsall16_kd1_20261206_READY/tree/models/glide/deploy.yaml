@@ -1,0 +1,66 @@
+# as2w-biped-glide-26000 (delivery 2026-11-26, package
+# AS2W-glide-26000-deployment-v3.2) deployment contract.
+#
+# Every value below is an ACTUAL delivered value (manifest.json +
+# config/contract.json + runtime/DEPLOYMENT_CONTRACT.md), except the two
+# explicitly marked DEPLOYMENT ENVELOPE entries. Changing any delivered value
+# is a NEW POLICY REVISION and requires the full offline chain again
+# (parity -> sim2sim -> x86/ARM64 builds + audit).
+model_version: as2w-biped-glide-26000-v3.2-20261126
+policy_file: glide_26000.onnx
+step_dt: 0.02
+observation_size: 50
+history_size: 10
+action_size: 16
+# BY-TYPE joint order, i.e. the order used by every other policy in this tree
+# and by the shared publisher's hardcoded poses and FixSquat fold. The
+# delivered contract lists joints BY LEG (FR,FL,RR,RL x hip,thigh,calf); the
+# controller maps between the two internally (glide_controller.hpp Pol2Cfg).
+joint_names: [FL_hip, FR_hip, RL_hip, RR_hip,
+              FL_thigh, FR_thigh, RL_thigh, RR_thigh,
+              FL_calf, FR_calf, RL_calf, RR_calf,
+              FL_foot, FR_foot, RL_foot, RR_foot]
+# The fixed PD target of the ten MASKED axes, mapped from the delivered
+# pd_target_reference_rad into BY-TYPE order. The ten policy-driven axes
+# (rear thigh/calf 7/8/10/11 and rear wheels 14/15) receive
+# pd_target_reference + 0.25*action at runtime; the wheels are velocity
+# servoed at 0/0.5 so their `default` value is unused.
+# load_config() rejects any deviation from the delivered values.
+default_joint_pos: [0.022300254443661908, 0.0010959387589500017,
+                    -0.01616765607467977, 0.016124537067638785,
+                    2.672890215452998, 2.6665951336772347,
+                    2.313177796112949, 2.3125647920477577,
+                    -2.2036210964492224, -2.1735224114602927,
+                    -0.9117400129045651, -0.9092577934980984,
+                    0.0, 0.0, 0.0, 0.0]
+# Legs kp 25 / kd 0.8; wheels kp 0 / kd 0.5 (velocity servo).
+stiffness: [25.0, 25.0, 25.0, 25.0, 25.0, 25.0, 25.0, 25.0,
+            25.0, 25.0, 25.0, 25.0, 0.0, 0.0, 0.0, 0.0]
+damping: [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8,
+          0.8, 0.8, 0.8, 0.8, 0.5, 0.5, 0.5, 0.5]
+# Action wrapper constants.
+leg_scale: 0.25            # leg_action_scale_rad per unit action
+wheel_scale: 1.0           # wheel_action_scale_rad_s per unit action
+wheel_target_clip: 98.47   # speed_limits_rad_s[12:]
+wheel_action_clip: 20.0    # remask clip applied to issued[12:] before targets
+# Masked / active policy-order axis sets. Ten masked: the six front-leg joints
+# (0-5), the two rear hip-roll joints (6/9) and the two front wheels (12/13).
+# Six driven: rear thigh/calf (7/8/10/11) and rear wheels (14/15).
+masked_action_indices: [0, 1, 2, 3, 4, 5, 6, 9, 12, 13]
+active_action_indices: [7, 8, 10, 11, 14, 15]
+# DEPLOYMENT ENVELOPE (not part of the delivery): the delivery trains and
+# evaluates vx / wz in [-1,+1] m/s and rad/s with vy fixed at 0. The field
+# envelope keeps a margin inside that domain. Operator decision 2026-11-26:
+# the glide stick is linear in |vx| with a 0.5 m/s maximum and reverse allowed;
+# yaw is capped at 0.5 rad/s for the first field campaign.
+vx_limit: 0.5
+vy_limit: 0.0
+wz_limit: 0.5
+# DEPLOYMENT VARIANT (documented, default OFF): the delivered parking wrapper
+# latches the world-frame rear-axle position and holds it with a +-0.04 m/s
+# correction. The real robot has no calibrated world-velocity / axle-travel
+# source (wheel dq sign and scale are still unverified in this project), so the
+# position term is forced to exactly 0 here; the heading hold, the turn brake
+# and the 0.24 s quiet latch all stay identical to the delivery. Turning this
+# on requires a validated odometry feed and a separate field acceptance.
+park_position_hold: false

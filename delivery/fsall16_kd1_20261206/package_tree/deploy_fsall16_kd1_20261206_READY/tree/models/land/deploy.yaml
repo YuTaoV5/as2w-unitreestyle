@@ -1,0 +1,71 @@
+# as2w-landing-19a.10-31800 (2026-11-30, package
+# AS2W-landing-19a.10-31800_20261130, manifest policy_id "AS2W-landing-19a.10-31800").
+#
+# INTERFACE IS UNCHANGED vs the 2026-11-28 19a.7-25600 package:
+# runtime/observations.json, runtime/policy.py and runtime/bank_envelope.json
+# are BYTE-IDENTICAL; runtime/joints.json only gains metadata keys
+# (hardware_mapping / sim_effort_limit_nm / sim_position_limit_rad /
+# sim_speed_guard_rad_s), no changed runtime value. Only model/actor.onnx
+# differs (79f5c008... -> 8a063e3f..., same 776689 B) and the sensor tape was
+# re-recorded (602ef1aa...). The 19a.10 reward continues the 19a family; the
+# deployment wrapper (IMU landed proxy, front raw clip 0.4) is unchanged.
+# Previous models archived at models/land/archive/ (18b9-19000 and 19a.7-25600).
+#
+# Every value below is an ACTUAL delivered value (runtime/joints.json,
+# runtime/observations.json, runtime/policy.py, runtime/接口与接管.md),
+# EXCEPT the two explicitly marked DEPLOYMENT entries at the end.
+# Changing any delivered value is a NEW POLICY REVISION and requires the full
+# offline chain again (parity -> sim2sim -> x86/ARM64 builds + audit).
+# model_version is a COMPILED contract key (land_policy::kModelVersion), not a
+# free-form label: it MUST equal the value the binary was built with, else
+# "LAND deploy contract mismatch" (verified 2026-11-28). This 2026-11-30
+# revision rebuilds the binary, so the key moves with it; the weights identity
+# is recorded in models/land/ACTIVE_MODEL.txt and the archive SHA table.
+model_version: as2w-landing-19a10-31800-20261130
+policy_file: actor.onnx
+step_dt: 0.02
+observation_size: 53
+action_size: 16
+# BY-TYPE joint order, i.e. the order used by every other policy in this tree
+# and by the shared publisher's hardcoded poses and FixSquat fold. The
+# delivered contract lists joints BY LEG (FR,FL,RR,RL x hip,thigh,calf); the
+# controller maps between the two internally (land_controller.hpp Pol2Cfg,
+# identical to glide/b14000).
+joint_names: [FL_hip, FR_hip, RL_hip, RR_hip,
+              FL_thigh, FR_thigh, RL_thigh, RR_thigh,
+              FL_calf, FR_calf, RL_calf, RR_calf,
+              FL_foot, FR_foot, RL_foot, RR_foot]
+# The delivered action OFFSET (bias) mapped into BY-TYPE order. The runtime
+# leg target is bias + 0.25 * post-wrapper action for every leg axis; the
+# wheels are velocity servoed (kp 0) so their default value is unused.
+# load_config() rejects any deviation from the delivered values.
+default_joint_pos: [-0.186934694647789, 0.187595397233963,
+                    -0.16450278460979462, 0.16516348719596863,
+                    0.6661549210548401, 0.6661548614501953,
+                    0.6643238663673401, 0.6643236875534058,
+                    -1.133676528930664, -1.13314688205719,
+                    -1.153533697128296, -1.1530039310455322,
+                    0.0, 0.0, 0.0, 0.0]
+# Delivered PD: legs kp 40 / kd 1, wheels kp 0 / kd 1 (velocity servo).
+stiffness: [40.0, 40.0, 40.0, 40.0, 40.0, 40.0, 40.0, 40.0,
+            40.0, 40.0, 40.0, 40.0, 0.0, 0.0, 0.0, 0.0]
+damping: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+          1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+# Action wrapper constants (runtime/policy.py wrap()).
+leg_scale: 0.25            # leg_action_scale_rad per unit action
+wheel_scale: 5.0           # wheel_action_scale_rad_s per unit action
+wheel_target_clip: 98.47   # speed_limits_rad_s[12:]
+action_clip: 100.0         # delivered "generic clip" (i.e. no clip)
+front_raw_clip: 0.4        # pre-latch front wheel raw clip (=> +-2 rad/s)
+# ---------------------------------------------------------------------------
+# DEPLOYMENT VARIANT (contract deviation, documented and asserted by
+# --offline-audit): the delivered `landed` latch needs four-wheel normal force
+# (Fz > 0.05*26*9.81 N per wheel and sum > 0.4*26*9.81 N for 20 x 2 ms
+# substeps). The AS2-W has no wheel load cells, so the latch is the IMU
+# attitude proxy: projected gravity_z <= landed_gravity_z for
+# landed_dwell_frames consecutive 50 Hz frames. The yaml may only make this
+# LATER/LONGER (safer) than the compiled bound (-0.96 / 3 frames); it can never
+# be disabled. Measured on the delivered tape: the real Fz latch fires at
+# 0.32-0.34 s with gravity_z already at -0.995..-0.999.
+landed_gravity_z: -0.96
+landed_dwell_frames: 3

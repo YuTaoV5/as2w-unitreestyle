@@ -1,0 +1,11 @@
+{
+ "pass": true,
+ "method": "C++ controller reconstructs the observation from the raw sensor state and is compared against the tape's reference observation and the ONNX action, frame by frame; the tape was produced from closed-loop MuJoCo states driving the shipped ONNX.",
+ "frames": 60,
+ "obs_max_abs_diff": 1.102e-07,
+ "action_max_abs_diff": 8.345e-07,
+ "target_max_abs_diff": 1.311e-06,
+ "threshold": 1e-05,
+ "tape": "parity_tape.csv",
+ "script": "deploy/robots/as2w/fsvx16/fsvx16_replay (built from the shipped tree)"
+}

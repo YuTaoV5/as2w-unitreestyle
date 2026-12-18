@@ -1,0 +1,19 @@
+{
+ "scenario": "W",
+ "name": "pure vy 0.45 (crab heading drift)",
+ "metrics": {
+  "wheel_kd": 1.0,
+  "seed": 1,
+  "roll_p95_deg": 0.881,
+  "pitch_p95_deg": 0.9992,
+  "vx_mean": -0.0172,
+  "vy_mean": 0.4665,
+  "wz_mean": -0.0052,
+  "all4_pct": 51.8333,
+  "tilt_max_deg": 1.3656,
+  "falls": 0,
+  "scenario": "W",
+  "name": "pure vy 0.45 (crab heading drift)",
+  "pass": true
+ }
+}

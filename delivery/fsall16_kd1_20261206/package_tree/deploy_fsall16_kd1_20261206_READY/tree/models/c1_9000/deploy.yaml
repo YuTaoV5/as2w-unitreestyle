@@ -1,0 +1,67 @@
+# AS2W_V6.6_C1_9000 (delivery 2026-11-26, package
+# AS2W-V66-C1-9000-deployment-prep-v3.2_20261126) deployment contract.
+#
+# Every value below is an ACTUAL delivered value (manifest.yaml +
+# runtime/contract.json). Changing any of them is a NEW POLICY REVISION and
+# requires the full offline chain again (parity -> sim2sim -> x86/ARM64
+# builds + audit).
+model_version: AS2W-V6.6-C1-9000-20261126
+policy_file: policy.onnx
+step_dt: 0.02
+observation_size: 53
+action_size: 16
+# BY-TYPE joint order, i.e. the order used by every other policy in this tree
+# and by the shared publisher's hardcoded poses and FixSquat fold. The
+# delivered contract lists joints BY LEG (FR,FL,RR,RL x hip,thigh,calf); the
+# controller maps between the two internally (c1_9000_controller.hpp Pol2Cfg).
+joint_names: [FL_hip, FR_hip, RL_hip, RR_hip,
+              FL_thigh, FR_thigh, RL_thigh, RR_thigh,
+              FL_calf, FR_calf, RL_calf, RR_calf,
+              FL_foot, FR_foot, RL_foot, RR_foot]
+# Delivery reset / quadruped ready pose (RESET_LEGS): hips 0, thighs +0.65,
+# calves -1.3, wheels 0. Root height 0.423439545 m, all four wheels grounded.
+# This is the policy's trained entry pose and the frame-0 reference for the q
+# observation. Under the factorystand contract A ends on the measured
+# ai_stand_up tape (thigh 0.6014 / calf -1.2025) and the B gate compares
+# against THAT factory pose (publish.cpp: fixed_pose = stand_pose); the
+# direct takeover absorbs the ~0.05/0.10 rad difference.
+default_joint_pos: [0.0, 0.0, 0.0, 0.0,
+                    0.65, 0.65, 0.65, 0.65,
+                    -1.3, -1.3, -1.3, -1.3,
+                    0.0, 0.0, 0.0, 0.0]
+# Leg position PD kp 25 / kd 0.8 (delivered nominal); wheels kp 0 / kd 0.5
+# (velocity servo => published as dq commands). The front-wheel mask
+# (masked_action_indices 12/13) zeroes the front wheel ACTIONS inside the
+# controller wrapper, so the published front-wheel dq target is always 0.
+stiffness: [25.0, 25.0, 25.0, 25.0, 25.0, 25.0, 25.0, 25.0,
+            25.0, 25.0, 25.0, 25.0, 0.0, 0.0, 0.0, 0.0]
+damping: [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8,
+          0.8, 0.8, 0.8, 0.8, 0.5, 0.5, 0.5, 0.5]
+# Action wrapper constants (validated against the source constants).
+leg_scale: 0.25            # rad per unit action
+wheel_scale: 5.0           # rad/s per unit action
+wheel_target_clip: 98.47   # rad/s joint-side
+action_clip: 100.0
+# Explicit front-wheel action mask (policy order 12/13 = FR/FL foot): zeroed
+# after the clip, before the action history and the targets. load_config()
+# rejects anything else, and --offline-audit asserts the published front
+# targets 0.
+masked_action_indices: [12, 13]
+# No command channel: the delivery is trained and evaluated with a fixed
+# [vx,vy,wz]=[0,0,0] and supports no driving, braking or steering. All three
+# envelopes MUST stay 0; load_config() rejects anything else.
+vx_limit: 0.0
+vy_limit: 0.0
+wz_limit: 0.0
+# Deployment-layer reared-posture guard (the delivery has no fall detector; the
+# training termination "base contact" is unmeasurable on hardware). Exempt for
+# the first 1.2 s (the rise itself), then the body must stay within ~30 deg of
+# the reared posture with < ~37 deg of roll, otherwise the controller disarms
+# and the publisher goes to EmergencyDamping.
+# 2026-11-26: 1.2 s false-tripped at frame 61 in the field (body still on four
+# wheels -> projected gravity X near 0, above the -0.50 gate). The delivery's
+# own rise takes ~4.0 s, so the exemption covers 4.5 s. This only DELAYS the
+# fall detector; it does not weaken its thresholds.
+posture_guard_delay_s: 4.5
+reared_gravity_x: -0.50
+max_roll_gravity_y: 0.60

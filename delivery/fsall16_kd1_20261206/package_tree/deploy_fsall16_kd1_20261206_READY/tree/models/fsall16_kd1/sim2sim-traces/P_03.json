@@ -1,0 +1,21 @@
+{
+ "scenario": "P",
+ "name": "wz +1.60 (envelope)",
+ "metrics": {
+  "wheel_kd": 1.0,
+  "seed": 1,
+  "roll_p95_deg": 0.7439,
+  "pitch_p95_deg": 0.6201,
+  "vx_mean": -0.1064,
+  "vy_mean": -0.0705,
+  "wz_mean": 1.6611,
+  "all4_pct": 56.5833,
+  "tilt_max_deg": 1.2392,
+  "falls": 0,
+  "scenario": "P",
+  "name": "wz +1.60 (envelope)",
+  "pass": true,
+  "axis": "wz",
+  "tracking_ratio": 1.0382
+ }
+}

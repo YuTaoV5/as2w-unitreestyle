@@ -1,0 +1,64 @@
+# AS2W FLATSTEP / BANK5900 HIGH-SPEED (2026-11-28) deployment contract.
+#
+# This is the FLATSTEP v9 *interface* (57 obs / 16 act / 50 Hz, same default
+# pose, same action scales, same PD) carrying the 2026-11-28 delivery
+# `as2w-bank-5900-20261127` weights, on a WIDER command envelope and with a
+# deployment-layer command shaper. It is a NEW contract, not a weight swap:
+#   * model_version is a COMPILE-TIME key (flatstep_policy::ModelVersion).
+#     The HS executable expects exactly the string below; the v9 executable
+#     still expects `as2w-flatstep-v9-20261126`. Do not cross-load the two.
+#   * the compiled hard caps for this build are 2.175 / 0.45 / 1.05 rad/s
+#     (flatstep_controller.hpp, AS2W_FLATSTEP_HS_ENVELOPE).
+#
+# Where the numbers come from (delivery 01-AS2W-HS-bank5900, runtime/CONTRACT.md
+# + source/robot_lab_as2w/.../train_bank.py):
+#   * 80 % of training envs: scripted 6.5 s manoeuvre, vx 1.45-2.55 m/s,
+#     yaw +-1.05 rad/s (acceptance runs at 2.00 / 2.10 / 2.15 / 2.175 m/s).
+#   * 20 % of training envs: uniform commands vx +-1.0, vy +-0.45, wz +-1.65.
+#   * deployed here: the manoeuvre plateau vx 2.175, wz 1.05; vy stays at the
+#     trained +-0.45 (the manoeuvre never commands lateral motion).
+#   * delivery per-case data peak at 2.175 m/s: leg dq 8.24 rad/s, wheel dq
+#     31.05 rad/s (steady 25.3), leg target step 0.441 rad/20 ms, wheel target
+#     step 3.23 rad/s per 20 ms, leg PD 45.7 Nm.
+model_version: as2w-flatstep-bank5900-hs-20261128
+policy_file: policy.onnx
+step_dt: 0.02
+observation_size: 57
+action_size: 16
+# BY-TYPE joint order, as every other policy in this tree (the controller maps
+# to the delivered BY-LEG order internally, flatstep_controller.hpp Pol2Cfg).
+joint_names: [FL_hip, FR_hip, RL_hip, RR_hip,
+              FL_thigh, FR_thigh, RL_thigh, RR_thigh,
+              FL_calf, FR_calf, RL_calf, RR_calf,
+              FL_foot, FR_foot, RL_foot, RR_foot]
+# Official pigeon-toe stand pose: the SAME 16 values as the v9 contract (the
+# delivery's default_joint_pos_16 is bit-identical).
+default_joint_pos: [-0.15, 0.15, -0.15, 0.15,
+                    0.60, 0.60, 0.60, 0.60,
+                    -1.20, -1.20, -1.20, -1.20,
+                    0.0, 0.0, 0.0, 0.0]
+# Delivered gains (gains_table.json): legs 55/2, wheels 0/2 (velocity servo).
+stiffness: [55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0,
+            55.0, 55.0, 55.0, 55.0, 0.0, 0.0, 0.0, 0.0]
+damping: [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0,
+          2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0]
+# Delivered action wrapper: hip 0.125 / thigh,calf 0.25, wheel 5.0 rad/s,
+# clip +-100 (= none, applied to the TARGET).
+leg_scale: 0.25
+wheel_scale: 5.0
+wheel_target_clip: 98.47
+action_clip: 100.0
+# DEPLOYMENT ENVELOPE (HS build). yaml can only NARROW relative to the compiled
+# caps (2.175 / 0.45 / 1.05); a wider value is rejected at load time.
+# Runtime narrowing for a first trial: --flatstep-vx / --flatstep-vy /
+# --flatstep-wz on the launcher; the wheel runaway catch is derived from the
+# effective value (flatstep_hs_guard), so narrowing the trial also tightens the
+# guard.
+vx_limit: 2.175
+vy_limit: 0.45
+wz_limit: 1.05
+# Deployment-layer fall detector: body past ~59 deg tilt (base contact cannot be
+# measured on hardware). Unchanged from v9.
+fall_gravity_z: -0.52
+# 200 ms without a fresh remote frame => command forced to zero.
+remote_timeout_ms: 200

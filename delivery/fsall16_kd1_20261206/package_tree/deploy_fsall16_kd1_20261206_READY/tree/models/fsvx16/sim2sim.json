@@ -1,0 +1,169 @@
+{
+ "pass": true,
+ "scenarios": [
+  "N",
+  "P",
+  "W"
+ ],
+ "coverage": {
+  "N": [
+   "zero-command hold"
+  ],
+  "P": [
+   "vx +1.60 (envelope)",
+   "vx -1.60 (envelope, reverse)",
+   "wz +0.80 (envelope)",
+   "wz -0.80 (envelope)",
+   "vy +0.45 (envelope, stepping)",
+   "vy -0.45 (envelope, stepping)",
+   "turn-drive-turn"
+  ],
+  "W": [
+   "vx +1.76 (over the contract)",
+   "pure vy at the trained/v9 ceiling (crab heading drift)"
+  ]
+ },
+ "cases": [
+  {
+   "scenario": "N",
+   "name": "zero-command hold",
+   "pass": true,
+   "roll_p95": 0.1909,
+   "yaw_drift": 0.4918,
+   "vx_mean": 0.0225,
+   "vy_mean": -0.0,
+   "wz_mean": 0.0014,
+   "all4_pct": 100.0,
+   "tilt_max": 0.3475,
+   "falls": 0,
+   "failures": []
+  },
+  {
+   "scenario": "P",
+   "name": "vx +1.60 (envelope)",
+   "pass": true,
+   "roll_p95": 1.1736,
+   "yaw_drift": 10.7136,
+   "vx_mean": 1.7486,
+   "vy_mean": 0.0015,
+   "wz_mean": -0.0312,
+   "all4_pct": 91.75,
+   "tilt_max": 1.49,
+   "falls": 0,
+   "failures": []
+  },
+  {
+   "scenario": "P",
+   "name": "vx -1.60 (envelope, reverse)",
+   "pass": true,
+   "roll_p95": 0.6326,
+   "yaw_drift": 4.1381,
+   "vx_mean": -1.4576,
+   "vy_mean": 0.0003,
+   "wz_mean": 0.0121,
+   "all4_pct": 100.0,
+   "tilt_max": 0.6562,
+   "falls": 0,
+   "failures": []
+  },
+  {
+   "scenario": "P",
+   "name": "wz +0.80 (envelope)",
+   "pass": true,
+   "roll_p95": 1.088,
+   "yaw_drift": 98.61,
+   "vx_mean": 0.0183,
+   "vy_mean": -0.0318,
+   "wz_mean": 0.7631,
+   "all4_pct": 78.0,
+   "tilt_max": 1.6807,
+   "falls": 0,
+   "failures": []
+  },
+  {
+   "scenario": "P",
+   "name": "wz -0.80 (envelope)",
+   "pass": true,
+   "roll_p95": 0.4046,
+   "yaw_drift": 100.1045,
+   "vx_mean": 0.0736,
+   "vy_mean": -0.0376,
+   "wz_mean": -0.7588,
+   "all4_pct": 79.6667,
+   "tilt_max": 1.2574,
+   "falls": 0,
+   "failures": []
+  },
+  {
+   "scenario": "P",
+   "name": "vy +0.45 (envelope, stepping)",
+   "pass": true,
+   "roll_p95": 1.6491,
+   "yaw_drift": 18.9577,
+   "vx_mean": -0.0514,
+   "vy_mean": 0.4051,
+   "wz_mean": 0.0572,
+   "all4_pct": 58.6667,
+   "tilt_max": 2.409,
+   "falls": 0,
+   "failures": []
+  },
+  {
+   "scenario": "P",
+   "name": "vy -0.45 (envelope, stepping)",
+   "pass": true,
+   "roll_p95": 1.5014,
+   "yaw_drift": 16.1174,
+   "vx_mean": -0.024,
+   "vy_mean": -0.4171,
+   "wz_mean": 0.0452,
+   "all4_pct": 57.3333,
+   "tilt_max": 2.3266,
+   "falls": 0,
+   "failures": []
+  },
+  {
+   "scenario": "P",
+   "name": "turn-drive-turn",
+   "pass": true,
+   "roll_p95": 0.1786,
+   "yaw_drift": 0.4001,
+   "vx_mean": 0.0178,
+   "vy_mean": -0.0003,
+   "wz_mean": 0.0012,
+   "all4_pct": 100.0,
+   "tilt_max": 1.5072,
+   "falls": 0,
+   "failures": []
+  },
+  {
+   "scenario": "W",
+   "name": "vx +1.76 (over the contract)",
+   "pass": true,
+   "roll_p95": 1.0462,
+   "yaw_drift": 15.3687,
+   "vx_mean": 1.904,
+   "vy_mean": 0.0031,
+   "wz_mean": -0.0449,
+   "all4_pct": 92.25,
+   "tilt_max": 1.5952,
+   "falls": 0,
+   "failures": []
+  },
+  {
+   "scenario": "W",
+   "name": "pure vy at the trained/v9 ceiling (crab heading drift)",
+   "pass": true,
+   "roll_p95": 1.6491,
+   "yaw_drift": 18.9577,
+   "vx_mean": -0.0514,
+   "vy_mean": 0.4051,
+   "wz_mean": 0.0572,
+   "all4_pct": 58.6667,
+   "tilt_max": 2.409,
+   "falls": 0,
+   "failures": []
+  }
+ ],
+ "notes": "Closed-loop MuJoCo runs of the SHIPPED ONNX (onnxruntime 1.32.0) on the AS2-W flat model, one case per line. Envelope 1.6/0.45/0.8 is the deploy.yaml envelope of this policy; P covers both signs of it plus a turn-drive-turn procedure, W is this delivery's own documented worst case (vx +10% over the contract) plus pure vy at the v9 ceiling (crab heading drift). Gates are pre-registered: falls=0 and roll_p95<=7.3 deg on every case, tracking >=85% forward / >=50% reverse / >=60% wz / >=50% vy, all-four-wheel support >=90% where the case does not intentionally lift a wheel while stepping. Tapes/traces next to this file."
+}

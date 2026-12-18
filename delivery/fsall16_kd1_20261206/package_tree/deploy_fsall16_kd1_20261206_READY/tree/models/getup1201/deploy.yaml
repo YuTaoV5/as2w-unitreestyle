@@ -1,0 +1,153 @@
+# GETUP1201 -- AS2-W fall recovery, dual slot, v1.2 (2026-12-01).
+# Delivery: 部署参考/1201_平地踏步行走/AS2W_FALLRECOVERY_DUAL_DEPLOY_v1.2_20261201
+#           (policy_id as2w-fallrecovery-dual-20261130, rev v1.2)
+# Every contract value below is the delivery's runtime/contract.py / action.py /
+# fsm.py ACTUAL value; deploy/robots/as2w/getup1201/getup1201_controller.cpp
+# hard-validates them at load (a mismatch throws -> startup audit fails).
+# v1.2 vs v1.1: ONLY the rise order changed + the retrained random_getup weight:
+#   action chain hip target 0 -> the official toe-in +-0.15 (staged_crouch and
+#   staged_final); pre-open is gather-only (thigh fold -> hip, calf untouched).
+# ONNX files are byte-identical to the delivery and SHA-256 pinned in code:
+#   random_getup/policy.onnx d9c3479f703fb0db4180566a50f4c15db001051a031d0391cfe9c316a907494c
+#   push_retry/policy.onnx   fa1bc7b481778e2a68e9eb4d58dd709d7c07c8ca0f5302bfa0c7b5876fdbedfd
+# Weights (not deployed): random_getup model_599.pt
+#   5aa74d3135621062bdad57b0cc9c3f7e10ae535518973af90ac1bb8e4df3037e,
+#   push_retry model_119.pt 22601d1f...d4f6b, parent model_179.pt 38fabea2...46e5a.
+model_version: getup1201-fallrecovery-dual-v12
+policy_file_random_getup: random_getup/policy.onnx
+policy_file_push_retry: push_retry/policy.onnx
+step_dt: 0.02
+observation_size: 42
+action_size: 12
+
+# Contract order, part-major (== config/r152_measured.map file order).
+joint_names: [FL_hip, FR_hip, RL_hip, RR_hip, FL_thigh, FR_thigh, RL_thigh, RR_thigh, FL_calf, FR_calf, RL_calf, RR_calf, FL_foot, FR_foot, RL_foot, RR_foot]
+# default_joint_pos: NOT the official stand pose, NOT the 55/2 walking contract.
+default_joint_pos: [0.0, 0.0, 0.0, 0.0, 0.8, 0.8, 0.8, 0.8, -1.6, -1.6, -1.6, -1.6, 0.0, 0.0, 0.0, 0.0]
+# Delivered Isaacs actuator table (legs 85/3.2, wheels 25/4). The wheel pair
+# actually PUBLISHED is wheel_hold_* below -- see the wheel note.
+stiffness: [85.0, 85.0, 85.0, 85.0, 85.0, 85.0, 85.0, 85.0, 85.0, 85.0, 85.0, 85.0, 25.0, 25.0, 25.0, 25.0]
+damping: [3.2, 3.2, 3.2, 3.2, 3.2, 3.2, 3.2, 3.2, 3.2, 3.2, 3.2, 3.2, 4.0, 4.0, 4.0, 4.0]
+# URDF effort; effort_fraction 0.90 -> the guard the command_safety budget uses
+# (hip 54 / thigh 54 / calf 81 Nm). The training physx cap was 0.55/0.90 of that
+# (33 / 33 / 49.5 Nm); LowCmd carries no torque cap, the firmware limits current.
+effort_limit_nm: [60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 90.0, 90.0, 90.0, 90.0, 15.0, 15.0, 15.0, 15.0]
+effort_fraction: 0.90
+
+# 0.90 URDF envelope (gains_table.json angle_limits_rad), the interval the
+# action chain clips against with the 0.06 rad margin.
+angle_lower_rad: [-0.7065, -0.7065, -0.7065, -0.7065, -1.72, -1.72, -1.09, -1.09, -2.65093, -2.65093, -2.65093, -2.65093]
+angle_upper_rad: [0.7065, 0.7065, 0.7065, 0.7065, 3.2228, 3.2228, 3.851, 3.851, -0.89197, -0.89197, -0.89197, -0.89197]
+
+action_scale: 0.35
+action_clip: 2.0
+# staged rise ramps are [start_s, duration_s]
+staged_entry_ramp_s: [0.22, 0.50]
+staged_plant_ramp_s: [0.22, 1.10]
+staged_extend_ramp_s: [1.45, 1.20]
+# v1.2 crouch anchor (normalized by action_scale at runtime): hip = official
+# toe-in +-0.15 (v1.1: 0), thigh 0.46, calf -0.72.
+staged_crouch: [-0.15, 0.15, -0.15, 0.15, 0.46, 0.46, 0.46, 0.46, -0.72, -0.72, -0.72, -0.72]
+# v1.2 post-extend hold: hips stay at +-0.15, every other joint 0 (v1.1 had no
+# such term). The controller hard-validates both vectors.
+staged_final: [-0.15, 0.15, -0.15, 0.15, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+staged_authority: 0.42
+righting_up_full: 0.82
+righting_up_span: 0.35
+stable_height: 0.27
+stable_speed: 0.08
+stable_spin: 0.18
+latch_quiet_s: 0.45
+latch_min_height: 0.25
+blend_tau_s: 0.85
+integral_min_height: 0.25
+integral_decay: 0.04
+integral_gain: 1.10
+integral_clip: 0.34
+command_margin: 0.06
+# command_safety layer (training --safe-torque-frac 0.5 --safe-vel-max 12).
+# safe_kd 3.2 = the delivered reference implementation (runtime/action.py feeds
+# the actuator kd into the budget); the training CLI logged 2.0 for the same
+# term. Following the reference keeps the parity tape exact.
+safe_torque_frac: 0.5
+safe_vel_max: 12.0
+safe_kd: 3.2
+
+# ── WHEELS (deployment deviation, deliberate) ───────────────────────────────
+# Delivery says q_target 0 / kp 25 / kd 4 -- the Isaacs `foot` actuator, whose
+# torque PhysX capped at 8.25 Nm. Two things make the literal recipe unusable on
+# the robot: LowCmd carries no torque cap, and the measured wheel angle at entry
+# is not 0 (25 * up to 3.14 rad of error = up to 78 Nm requested while the robot
+# lies on the ground). Field recipe (default) = pure damping kp 0 / kd 2 with
+# dq_target 0, the recipe every accepted rise/hold build on this robot uses
+# (getup1199 field log 20261116-161825: 25/4 diverged on the FL wheel into a
+# ~13.6 Nm limit cycle and tripped the board protection).
+# `wheel_position_hold: true` publishes the delivery 25/4 pair at the LATCHED
+# entry angle instead: a separate actuation contract, not accepted yet (no CLI
+# switch on purpose -- changing it is a deploy.yaml edit + a new acceptance).
+wheel_position_hold: false
+wheel_hold_kp: 0.0
+wheel_hold_kd: 2.0
+
+# ── deployment gates ────────────────────────────────────────────────────────
+# Entry gate (B from Passive): reject a standing start and an inverted robot.
+# up = -projected_gravity_b.z. The real scope is the prone family; the side
+# families are 0-4/8 in the delivery's own MuJoCo evidence (README_FIRST §4).
+entry_min_up_z: 0.30
+entry_max_height_est: 0.30
+entry_wheel_quiet_dq: 0.35
+# Delivered episode length; the chain also aborts on its own at 12 s.
+getup_cap_s: 12.0
+# Pre-open phase (deployment layer, v1.2 gather-only): P0 folds the thigh to
+# 1.53 over 0-35% of the ramp, P1/P2 drive the hip to +-0.15 over 35-100%, and
+# the calf is NOT moved (the 20261130 failure was hip-loaded-while-calf-moved).
+# The policy chain performs the extension. After the ramp the pose must be
+# settled (|q-target| < preopen_converge_rad AND max|dq_leg| <
+# preopen_converge_dq for preopen_converge_s) before the chain is armed; up to
+# preopen_hold_s of extra waiting, otherwise back to Passive (no rise attempt).
+preopen_seconds: 2.5
+preopen_hold_s: 1.5
+preopen_thigh_fold: 1.53
+preopen_hip_target: 0.15
+# 2026-12-01 field (session 20261201-150924): at the contract 85/3.2 the four
+# hips stall at +-0.10 with ~22 Nm of load, i.e. a static equilibrium 0.25 rad
+# short of the +-0.15 target (thigh/calf reached their targets). The pre-open
+# therefore uses its own factorystand-style gains (200/4) while the POLICY phase
+# keeps the training contract 85/3.2. The hip tolerance is 0.12 rad so a
+# torque-limited lag at 200/4 (22/200 = 0.11) can still arm; a hard-blocked hip
+# (0.25) still refuses. Thigh/calf keep the 0.05 rad tolerance.
+preopen_kp: 200.0
+preopen_kd: 4.0
+preopen_converge_rad: 0.05
+preopen_hip_converge_rad: 0.12
+preopen_converge_dq: 0.15
+preopen_converge_s: 0.20
+# Kept for the shared publisher code path / older tooling; the v1.2 gather-only
+# phase does not command the calf, so these two are documentation only.
+preopen_calf: -2.22
+preopen_hip: 0.50
+# Takeover ramp (publisher): for the first takeover_ramp_s after arming, the
+# published leg target moves from the settled entry pose toward the chain
+# command at <= takeover_step_rad per 20 ms tick. This absorbs the knee clip
+# step (real prone calf ~ -2.75 rad vs the -2.591 command bound) that would
+# otherwise appear as one 0.16 rad target jump at kp 85.
+takeover_ramp_s: 0.50
+takeover_step_rad: 0.05
+# Two-level joint guard: outside the 0.90 envelope = WARN; the delivered HARD
+# abort needs the same joint outside for this many consecutive frames (or one
+# frame outside the URDF hard stop, which is not configurable).
+guard_warn_frames: 5
+# Disturbance -> push_retry proxy (docs/entry_exit.md §3; NOT a training value).
+enable_retry: true
+retry_up_drop: 0.12
+retry_up_drop_window: 0.30
+retry_ang_vel: 2.5
+retry_height_lo: 0.16
+retry_height_hi: 0.42
+# Abort (docs/entry_exit.md §5). height_abort_min_up: the FK height assumes the
+# wheels carry the body and is meaningless on the side families (legs in the
+# air), so the h<0.10 abort only applies while up > 0.50.
+abort_height: 0.10
+abort_up: -0.55
+abort_overturn_s: 3.0
+height_abort_min_up: 0.50

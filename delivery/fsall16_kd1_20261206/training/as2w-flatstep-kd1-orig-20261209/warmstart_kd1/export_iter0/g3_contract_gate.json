@@ -1,0 +1,38 @@
+{
+ "flat_onnx": {
+  "path": "/home/robot/as2w-flatstep-kd1-orig-20261209/policy.onnx",
+  "sha256": "0a2af185a821c1523adfeb3f7f6b82e51788afcb5f6c2a7b621a260b373ab1bb",
+  "input": [
+   "batch",
+   57
+  ],
+  "output": [
+   "batch",
+   16
+  ]
+ },
+ "him_onnx": {
+  "path": "/home/robot/as2w-flatstep-kd1-orig-20261209/warmstart_kd1/export_iter0/policy.onnx",
+  "sha256": "199206a81d560a6254a290ef56dcf79892f7de35b78b9a24cb3ea9f7eb211984",
+  "input": [
+   "batch",
+   342
+  ],
+  "output": [
+   "batch",
+   16
+  ]
+ },
+ "frame": 57,
+ "history": 6,
+ "n_cases": 50,
+ "G3_max_abs_err": 0.0,
+ "G3_mean_abs_err": 0.0,
+ "G3_tolerance": 0.0001,
+ "G3_pass": true,
+ "V1_flat_onnx_vs_warmstart_actor_torch_64frames_max_abs_err": 2.384185791015625e-06,
+ "V1b_flat_onnx_vs_him_export_342_64frames_max_abs_err": 0.0,
+ "obs_sensitivity_angvel_abs_delta": 1.9879169464111328,
+ "obs_sensitivity_cmd_abs_delta": 1.0293998718261719,
+ "history_oldest_frame_abs_delta": 0.0
+}

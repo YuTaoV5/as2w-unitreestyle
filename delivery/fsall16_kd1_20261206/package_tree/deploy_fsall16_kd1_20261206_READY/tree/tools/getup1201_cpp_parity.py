@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""GETUP1201 C++ parity fixture generator.
+
+Renders the DELIVERY's own chain replay tape
+(`AS2W_FALLRECOVERY_DUAL_DEPLOY_v1.2_20261201/replay/tape_chain_synthetic.npz`,
+240 frames, real v1.2 weights + real v1.2 (hip015) chain, 2.00 s push
+disturbance -> push_retry switch, 4.78 s handoff) into the whitespace CSV that
+`as2w_getup1201_replay` consumes, so CTest can prove
+
+    our C++ controller  ==  the delivered reference implementation
+
+frame by frame on obs / raw / staged / output / command.
+
+The tape is `synthetic_kinematic`: q/height/up follow a scripted profile, the
+policy and the action chain are the real ones. It is a PARITY fixture, not
+performance evidence (the delivery says so in replay/tape_chain_synthetic_meta.json).
+
+Row layout (one row per frame, whitespace separated):
+    policy(1) gyro(3) grav(3) q12 dq12 height(1) up(1) wheels(1) speed(1) spin(1)
+    obs(42) raw(12) staged(12) output(12) command(12)
+
+Usage:
+    python tools/getup1201_cpp_parity.py              # regenerate + self-check
+    python tools/getup1201_cpp_parity.py --check      # self-check only
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import sys
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DEPLOY_ROOT = os.path.dirname(HERE)
+WORKSPACE = os.path.dirname(os.path.dirname(DEPLOY_ROOT))
+DEFAULT_PACKAGE = os.path.join(
+    WORKSPACE, "部署参考", "1201_平地踏步行走", "AS2W_FALLRECOVERY_DUAL_DEPLOY_v1.2_20261201")
+DEFAULT_OUT = os.path.join(DEPLOY_ROOT, "models", "getup1201", "fixture_tape.csv")
+
+# Column widths in the fixture (must match getup1201_replay.cpp).
+N_NUMERIC = 1 + 3 + 3 + 12 + 12 + 5 + 42 + 12 + 12 + 12 + 12
+
+
+def load_tape(package):
+    path = os.path.join(package, "replay", "tape_chain_synthetic.npz")
+    if not os.path.isfile(path):
+        raise SystemExit(f"missing chain tape: {path}")
+    with open(path, "rb") as fh:
+        sha = hashlib.sha256(fh.read()).hexdigest()
+    tape = dict(np.load(path, allow_pickle=False))
+    with open(path.replace(".npz", "_meta.json"), encoding="utf-8") as fh:
+        meta = json.load(fh)
+    return tape, meta, sha
+
+
+def reference_chain(package, tape):
+    """Re-run the delivered numpy reference chain on the tape's own signals.
+
+    This is the `--check` half: it proves (a) the package's reference runtime is
+    importable and self-consistent with its tape, and (b) the fixture we write
+    is the reference output, not a hand-copied table.
+    """
+    sys.path.insert(0, package)
+    from runtime import contract as C                       # noqa: E402
+    from runtime.action import RecoveryActionChain          # noqa: E402
+    from runtime.policy_runtime import load_policies        # noqa: E402
+
+    policies = load_policies(package)
+    chain = RecoveryActionChain(C.LOW_SUPPORT_HANDOFF)
+    chain.reset(tape["q"][0].astype(np.float32))
+    slots = list(C.POLICY_SLOTS)
+    prev = np.zeros(12, dtype=np.float32)
+    worst = {"raw": 0.0, "staged": 0.0, "output": 0.0, "command": 0.0}
+    for i in range(len(tape["command"])):
+        sensor = tape["sensor"][i].astype(np.float32)
+        obs = np.concatenate([sensor, prev])
+        slot = slots[int(tape["policy"][i])]
+        raw = policies[slot](obs)
+        out = chain.step(raw, tape["q"][i], tape["dq"][i], float(tape["height"][i]),
+                         float(tape["up"][i]), bool(tape["wheels"][i] > 0.5),
+                         float(tape["speed"][i]), float(tape["spin"][i]))
+        prev = out["output"]
+        worst["raw"] = max(worst["raw"], float(np.abs(raw - tape["raw"][i]).max()))
+        worst["staged"] = max(worst["staged"],
+                              float(np.abs(out["staged_target"] - tape["staged"][i]).max()))
+        worst["output"] = max(worst["output"],
+                              float(np.abs(out["output"] - tape["output"][i]).max()))
+        worst["command"] = max(worst["command"],
+                               float(np.abs(out["command_rad"] - tape["command"][i]).max()))
+    return worst
+
+
+def write_fixture(tape, out_path):
+    frames = len(tape["command"])
+    rows = []
+    for i in range(frames):
+        values = (
+            [float(tape["policy"][i])]
+            + tape["sensor"][i][0:3].tolist()   # gyro
+            + tape["sensor"][i][3:6].tolist()   # projected gravity
+            + tape["q"][i].tolist()
+            + tape["dq"][i].tolist()
+            + [float(tape["height"][i]), float(tape["up"][i]),
+               float(tape["wheels"][i]), float(tape["speed"][i]),
+               float(tape["spin"][i])]
+            + tape["obs"][i].tolist()
+            + tape["raw"][i].tolist()
+            + tape["staged"][i].tolist()
+            + tape["output"][i].tolist()
+            + tape["command"][i].tolist())
+        assert len(values) == N_NUMERIC, (len(values), N_NUMERIC)
+        rows.append(" ".join(f"{v:.9g}" for v in values))
+    header = (
+        "# GETUP1201 parity fixture, generated by tools/getup1201_cpp_parity.py\n"
+        "# source: AS2W_FALLRECOVERY_DUAL_DEPLOY_v1.2_20261201/replay/tape_chain_synthetic.npz\n"
+        "# columns: policy(1) gyro(3) grav(3) q12 dq12 height up wheels speed spin"
+        " obs42 raw12 staged12 output12 command12\n"
+        f"# frames: {frames}\n")
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    with open(out_path, "w", encoding="ascii", newline="\n") as fh:
+        fh.write(header)
+        fh.write("\n".join(rows))
+        fh.write("\n")
+    return frames
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--package", default=DEFAULT_PACKAGE)
+    ap.add_argument("--out", default=DEFAULT_OUT)
+    ap.add_argument("--check", action="store_true", help="only re-run the reference chain")
+    args = ap.parse_args()
+
+    tape, meta, tape_sha = load_tape(args.package)
+    print(f"tape  : {os.path.join(args.package, 'replay', 'tape_chain_synthetic.npz')}")
+    print(f"sha256: {tape_sha}")
+    print(f"kind  : {meta.get('kind')}  frames={len(tape['command'])}  "
+          f"events={[e['event'] for e in meta.get('events', [])]}")
+    worst = reference_chain(args.package, tape)
+    print("reference-chain vs tape: " +
+          "  ".join(f"max|{k}|={v:.3e}" for k, v in worst.items()))
+    if any(v > 1e-5 for v in worst.values()):
+        raise SystemExit("reference chain disagrees with its own tape -> stop")
+    if args.check:
+        return 0
+    frames = write_fixture(tape, args.out)
+    with open(args.out, "rb") as fh:
+        out_sha = hashlib.sha256(fh.read()).hexdigest()
+    print(f"wrote : {args.out}  frames={frames}  cols={N_NUMERIC}  sha256={out_sha}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

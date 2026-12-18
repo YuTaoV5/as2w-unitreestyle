@@ -1,0 +1,61 @@
+# Isolated 15 s B-hold deployment candidate; actor/runtime flags unchanged.
+# AS2W_V6.3_from0_model_2000 (delivery 2026-11-20, package
+# AS2W-V6.3-from0-model2000-handoff-v3.2-physx-arm64_20261120) deployment
+# contract.
+#
+# Every value below is an ACTUAL delivered value (manifest.yaml +
+# runtime/contract.json + runtime/actual_flags.csv). Changing any of them is a
+# NEW POLICY REVISION and requires the full offline chain again
+# (parity -> sim2sim -> x86/ARM64 builds + audit).
+policy_id: AS2W_V6.3_from0_model_2000-hold15-candidate-20261120
+model_version: AS2W_V6.3_from0_model_2000-20261120
+policy_file: policy.onnx
+step_dt: 0.02
+observation_size: 53
+action_size: 16
+# BY-TYPE joint order, i.e. the order used by every other policy in this tree
+# and by the shared publisher's hardcoded poses and FixSquat fold. The
+# delivered contract lists joints BY LEG (FR,FL,RR,RL x hip,thigh,calf); the
+# controller maps between the two internally (rise63_controller.hpp Pol2Cfg).
+joint_names: [FL_hip, FR_hip, RL_hip, RR_hip,
+              FL_thigh, FR_thigh, RL_thigh, RR_thigh,
+              FL_calf, FR_calf, RL_calf, RR_calf,
+              FL_foot, FR_foot, RL_foot, RR_foot]
+# Delivery reset / quadruped ready pose (RESET_LEGS): hips 0, thighs +0.65,
+# calves -1.3, wheels 0. Root height 0.423439545 m, all four wheels grounded.
+# This is also the A/FixStand target and the B-gate reference pose.
+default_joint_pos: [0.0, 0.0, 0.0, 0.0,
+                    0.65, 0.65, 0.65, 0.65,
+                    -1.3, -1.3, -1.3, -1.3,
+                    0.0, 0.0, 0.0, 0.0]
+# Leg position PD kp 40 / kd 1 (delivered nominal); wheels kp 0 / kd 1
+# (velocity servo => published as dq commands).
+stiffness: [40.0, 40.0, 40.0, 40.0, 40.0, 40.0, 40.0, 40.0,
+            40.0, 40.0, 40.0, 40.0, 0.0, 0.0, 0.0, 0.0]
+damping: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+          1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+# Action wrapper constants (validated against the source constants).
+leg_scale: 0.25            # rad per unit action
+wheel_scale: 5.0           # rad/s per unit action
+wheel_target_clip: 98.47   # rad/s joint-side
+action_clip: 100.0
+# No command channel: the delivery is trained and evaluated with a fixed
+# [vx,vy,wz]=[0,0,0] and supports no driving, braking or steering. All three
+# envelopes MUST stay 0; load_config() rejects anything else.
+vx_limit: 0.0
+vy_limit: 0.0
+wz_limit: 0.0
+# Deployment-layer reared-posture guard (the delivery has no fall detector;
+# the training termination "base contact" is unmeasurable on hardware).
+# Exempt for the first 1.2 s (the rise itself), then the body must stay within
+# ~30 deg of the reared posture with < ~37 deg of roll, otherwise the
+# controller disarms and the publisher goes to EmergencyDamping.
+posture_guard_delay_s: 1.2
+reared_gravity_x: -0.50
+max_roll_gravity_y: 0.60
+# Dismount (front legs first + a slow wheel roll, then rear legs to the stand
+# pose) is a DEPLOYMENT-LAYER maneuver implemented in
+# deploy/robots/as2w/common/as2w_publish.cpp (state RiseDescend). It is not
+# part of the policy and it is compiled in as fixed constants so that a
+# launcher cannot retune it: 0.5 s handoff, 15 s policy cap, front-leg blend
+# 1.5 s, wheel dq -2.5 rad/s with a 1 s ramp, rear/full blend 2.5 s.

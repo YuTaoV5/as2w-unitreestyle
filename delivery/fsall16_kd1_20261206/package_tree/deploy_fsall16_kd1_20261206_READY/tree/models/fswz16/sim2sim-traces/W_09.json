@@ -1,0 +1,14 @@
+{
+ "scenario": "W",
+ "name": "pure vy at the trained/v9 ceiling (crab heading drift)",
+ "metrics": {
+  "roll_p95": 1.1960219022215222,
+  "yaw_drift": 0.45142079609108443,
+  "vx_mean": -0.03252375806629781,
+  "vy_mean": 0.4408106512339671,
+  "wz_mean": 0.0015822416182002096,
+  "all4_pct": 52.5,
+  "tilt_max": 1.3860719522156173,
+  "falls": 0
+ }
+}

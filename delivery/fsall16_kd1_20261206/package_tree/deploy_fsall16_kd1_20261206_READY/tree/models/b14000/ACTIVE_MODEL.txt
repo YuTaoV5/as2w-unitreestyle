@@ -1,0 +1,18 @@
+rise (policy 1) model currently deployed to the four-in-one binary
+=================================================================
+weights package : AS2W-V7.5-24000-deployment-prep-v3.2_20261130
+                  policy_id AS2W-V7.5-24000
+activated       : 2026-11-30 (weights update over 2026-11-25 B14000 V6.6)
+policy.onnx     : 5d3984f239acd3ae3d15618cf2dea7b2480e849b9da8e48e8f0ad5afd4fdd000
+                  (776681 B, opset 17, observation[1,53] -> action[1,16])
+interface       : UNCHANGED vs B14000 V6.6 — runtime/contract.json byte-identical;
+                  obs 53 / act 16, legs 40/1, wheels 0/1, leg_scale 0.25,
+                  wheel_scale 5.0, clip +-100, front-wheel mask 12/13,
+                  SUPPORT_BIAS and the 0/0.65/-1.3 entry pose all unchanged.
+                  Only the ONNX weights and the slow-rise reward flags differ.
+deploy.yaml     : model_version = AS2W-V7.5-24000-20261130 (COMPILED key;
+                  b14000_controller.cpp kModelVersion MUST match).
+previous model : B14000 V6.6 (policy eeb3ead2..., deploy.yaml archived under
+                  models/b14000/archive/).
+publisher binary: MUST be rebuilt for this revision (the compiled stage label
+                  is V7.5 and the model_version key moved).

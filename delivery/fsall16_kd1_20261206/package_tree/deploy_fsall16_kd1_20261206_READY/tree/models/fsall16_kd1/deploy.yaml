@@ -1,0 +1,76 @@
+# FLATSTEP SPEED-UP fsall16_kd1 (as2w-fs-all16-kd1-20261206, delivery 2026-12-06,
+# package as2w-flatstep-onepolicy-kd1-20261204) deployment contract.
+# REVISION OF fsall16: same weight/ONNX, wheel kd 2.0 -> 1.0 (ONE variable).
+#
+# PEER of the flatstep v9 delivery (AS2W_FLATSTEP_v9_DEPLOY_20261126): the
+# 57-obs / 16-act contract, joint order, default pose, gains, action scales,
+# clip, fall detector and remote timeout are the v9 delivered values verbatim.
+# Changed here (by contract):
+#   * model_version / policy_file (this weight),
+#   * the deployment envelope (the axis this weight was accepted for),
+#   * the deployment-layer command shaper rates (start/brake transient
+#     acceptance requires a >= 0.1 s command ramp; see README_FIRST §4).
+# Any change to any value below is a NEW POLICY REVISION and requires the full
+# offline chain again (parity -> sim2sim -> x86 build + audit).
+model_version: as2w-fs-all16-kd1-20261206
+policy_file: policy.onnx
+step_dt: 0.02
+observation_size: 57
+action_size: 16
+# BY-TYPE joint order (the order the shared publisher's map and hardcoded poses
+# use). The controller converts to the policy's by-leg order internally
+# (Pol2Cfg), exactly like the v9 delivery.
+joint_names: [FL_hip, FR_hip, RL_hip, RR_hip,
+              FL_thigh, FR_thigh, RL_thigh, RR_thigh,
+              FL_calf, FR_calf, RL_calf, RR_calf,
+              FL_foot, FR_foot, RL_foot, RR_foot]
+# Official pigeon-toe ("内八") stand pose: the ONE reference used for the obs
+# subtraction, the action offset and the trained reset state (hips FL/RL =
+# -0.15, FR/RR = +0.15, thighs +0.60, calves -1.20, wheels 0).
+default_joint_pos: [-0.15, 0.15, -0.15, 0.15,
+                    0.60, 0.60, 0.60, 0.60,
+                    -1.20, -1.20, -1.20, -1.20,
+                    0.0, 0.0, 0.0, 0.0]
+# Legs kp 55 / kd 2 (UNCHANGED from training).
+# WHEEL CONTRACT DELTA of THIS revision: wheels kp 0 / kd 1.0 (velocity servo).
+# The reference weight was TRAINED with wheel kd = 2.0 (fsall16, 2026-12-04); the
+# real robot runs wheel kd = 1.0 (user-stated), so this package is a NEW policy
+# revision (fsall16_kd1) with its own kd=1.0 verification. The C++ load_config()
+# HARD-REJECTS any other value, so kd 1.0 cannot be silently reverted or widened.
+# DO NOT copy the fsall16 kd=2.0 acceptance numbers into this revision.
+stiffness: [55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0,
+            55.0, 55.0, 55.0, 55.0, 0.0, 0.0, 0.0, 0.0]
+# legs 2.0 (12) UNCHANGED; wheels 1.0 (4) = THE contract delta vs training
+damping: [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0,
+          2.0, 2.0, 2.0, 2.0, 1.0, 1.0, 1.0, 1.0]
+# Action wrapper constants (v9 delivered values). Leg scale is hip 0.125 and
+# thigh/calf 0.25; leg_scale carries the maximum and the controller compiles the
+# full 12-value table with an audit assertion.
+leg_scale: 0.25            # rad per unit action (thigh/calf; hip is 0.125)
+wheel_scale: 5.0           # rad/s per unit action
+wheel_target_clip: 98.47   # rad/s joint-side velocity limit
+action_clip: 100.0         # Isaac clip is +-100 => effectively no clipping
+# DEPLOYMENT ENVELOPE of this weight: the axis widened by the 2026-12-04
+# speed-up work, the other two kept at the trained v9 range (0.8 / 0.45 / 0.8).
+# The controller's compiled Hard*Cap must equal these; load_config() rejects a
+# wider yaml and the audit pins the exact numbers.
+#   FULL 2026-12-04 speed envelope: vx 1.6 / vy 0.6 / wz 1.6. THIS IS THE
+#   ONE-POLICY DELIVERY: the same weight is contracted for all three axes
+#   simultaneously (see README_FIRST.md per-axis acceptance table).
+vx_limit: 1.6
+vy_limit: 0.6
+wz_limit: 1.6
+# Deployment-layer fall detector (v9 delivered): projected gravity z < -0.52
+# (~59 deg tilt). The training termination is "base contact", unmeasurable on
+# hardware.
+fall_gravity_z: -0.52
+# Deployment-layer command intake: 200 ms without a fresh remote frame forces
+# the command to zero (the training contract has no timeout).
+remote_timeout_ms: 200
+# DEPLOYMENT-LAYER COMMAND SHAPER (2026-12-04): per-axis rate limit applied to
+# the command the network sees, after the envelope clamp. Rates are a deployment
+# addition required by the transient acceptance (a stick STEP is not physical;
+# the trained policy never saw one). accel while the command magnitude opens,
+# decel otherwise.
+command_accel: [4.0, 3.0, 6.0]
+command_decel: [5.0, 3.0, 6.0]

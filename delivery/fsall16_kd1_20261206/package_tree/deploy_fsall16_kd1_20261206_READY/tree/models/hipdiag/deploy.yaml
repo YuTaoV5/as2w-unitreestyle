@@ -1,0 +1,26 @@
+model_version: as2w-hipdiag-20261119
+# NO policy_file: hipdiag is a deterministic position-PD diagnostics
+# controller (task 部署测试/05_OpenCode交接/AS2W_悬空负载_官方站立与自定义PD
+# 对照_Hip扫角_Codex_Prompt_20261119_v2.md §6.2), not a learned policy.
+# The static P55 cells never step this controller at all: they run the
+# shared publisher's stand-trial flow (A -> FixStand -> FixedStand, which
+# is the same audited 55/2 T2 target set). The controller exists for the
+# hip-sweep cell: T2 + a single-hip plan offset.
+joint_names: [FL_hip, FR_hip, RL_hip, RR_hip, FL_thigh, FR_thigh, RL_thigh, RR_thigh, FL_calf, FR_calf, RL_calf, RR_calf, FL_foot, FR_foot, RL_foot, RR_foot]
+default_joint_pos: [0.0, 0.0, 0.0, 0.0, 0.8, 0.8, 0.8, 0.8, -1.6, -1.6, -1.6, -1.6, 0.0, 0.0, 0.0, 0.0]
+stiffness: [55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 0.0, 0.0, 0.0, 0.0]
+damping: [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0]
+step_dt: 0.02
+# Unused by hipdiag (commands are contract-zero); present so the shared
+# publisher's envelope plumbing compiles and the yaml stays comparable.
+vx_limit: 0.20
+wz_limit: 0.20
+# ---- frozen sweep contract (load_config hard-validates every value;
+# changing ANY of them is a new revision requiring the full offline chain:
+# planner + plan audit + rebuild + re-audit) ----
+sweep:
+  max_amplitude: 0.02    # rad cap; ±0.01 first round, ±0.02 same contract;
+                         # ±0.04 is out of scope and can never load
+  max_velocity: 0.05     # rad/s per-tick step bound
+  max_accel: 0.5         # rad/s^2 per-tick delta-delta bound
+  min_settle_seconds: 1.0  # held time at every waypoint (task: 1-2 s)

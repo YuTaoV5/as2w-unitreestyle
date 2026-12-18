@@ -1,0 +1,98 @@
+{
+  "schema": "as2w-deploy-package/1",
+  "created_at": "2026-12-06T17:48:40",
+  "created_by": "root",
+  "policy_id": "fsall16_kd1",
+  "display_name": "fsall16_kd1",
+  "deploy_name": "fsall16_kd1",
+  "package_status": "READY",
+  "base_tree": {
+    "name": "cpp_deploy-as2w",
+    "sha256_manifest": "154e017af023e76b603122b3b24e7ea9841a8e5cedf067180e802623d7b56a2d"
+  },
+  "model": {
+    "onnx": "tree/models/fsall16_kd1/policy.onnx",
+    "sha256": "0a2af185a821c1523adfeb3f7f6b82e51788afcb5f6c2a7b621a260b373ab1bb",
+    "bytes": 785078,
+    "deploy_yaml": "tree/models/fsall16_kd1/deploy.yaml",
+    "model_version": "as2w-fs-all16-kd1-20261206"
+  },
+  "build": {
+    "status": "passed",
+    "cmake_option": "AS2W_FSALL16_KD1=ON",
+    "build_dir_name": "build-fsall16_kd1",
+    "binary_rel": "deploy/robots/as2w/fsall16_kd1/as2w_fsall16_kd1_publish",
+    "binary_sha256": "5bf5f8497ada203bb65aa4af7d20aecc00908b991945071ea8563b7ff6b36e51",
+    "binary_bytes": 3003288,
+    "ctest_filter": "fsall16_kd1",
+    "ctest": "1/1",
+    "audit": "passed",
+    "audit_args": [
+      "--stand",
+      "t2",
+      "--zero-b-trial",
+      "--stand-trajectory",
+      "models/factorystand/stand_trajectory_official.csv",
+      "--stand-gain-transition-seconds",
+      "0",
+      "--stand-gain-transition-delay",
+      "0"
+    ],
+    "policy_audit": "present",
+    "model_yaml_rel": "models/fsall16_kd1/deploy.yaml",
+    "map_rel": "config/r152_measured.map",
+    "logs": [
+      "evidence/x86_build.log",
+      "evidence/x86_ctest.log",
+      "evidence/x86_audit.log"
+    ]
+  },
+  "parity": {
+    "status": "passed",
+    "file": "evidence/parity.json"
+  },
+  "sim2sim": {
+    "status": "passed",
+    "file": "evidence/sim2sim.json",
+    "scenarios": [
+      "N",
+      "P",
+      "W"
+    ],
+    "coverage": {
+      "N": [
+        "zero-command hold"
+      ],
+      "P": [
+        "vx +1.60 (envelope)",
+        "vx -1.60 (envelope, reverse)",
+        "wz +1.60 (envelope)",
+        "wz -1.60 (envelope)",
+        "vy +0.60 (envelope, stepping)",
+        "vy -0.60 (envelope, stepping)",
+        "turn-drive-turn"
+      ],
+      "W": [
+        "vx +1.76 (over the contract)",
+        "pure vy 0.45 (crab heading drift)"
+      ]
+    }
+  },
+  "kit": {
+    "dir": "kit",
+    "deploy_name": "fsall16_kd1"
+  },
+  "evidence": [
+    "parity.json",
+    "sim2sim.json",
+    "x86_audit.log",
+    "x86_build.log",
+    "x86_ctest.log"
+  ],
+  "motion_gate": "ready",
+  "notes": [
+    "只收源码+模型；不接受预编译 ARM64 二进制。",
+    "部署方必须重跑 收包验收.py + CPRO 构建/CTest/audit + dry-run。",
+    "package_status=READY 才允许申请运动；DRY_RUN_ONLY 只能 dry-run。"
+  ]
+}

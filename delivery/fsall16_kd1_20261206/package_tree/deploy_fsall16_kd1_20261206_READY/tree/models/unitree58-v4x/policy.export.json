@@ -1,0 +1,44 @@
+{
+  "ckpt": "/root/gpufree-data/as2w-runs/retrain-dr2b-20261122/dr2b_s1_seed42/train/model_400.pt",
+  "ckpt_sha256": "88cff1a264ad3ffe5e7b9fc61ddee4998d6101a1f30fa68d0218696e5bbf4802",
+  "ckpt_iter": 400,
+  "onnx": "/root/as2w/a400_export/policy.onnx",
+  "onnx_sha256": "acccdedba62312adc15732c8048ff49b2a5e9e12ceb91df730f2d8add3a1b715",
+  "onnx_bytes": 785123,
+  "obs_dim": 58,
+  "act_dim": 12,
+  "input": [
+    "obs",
+    [
+      "batch",
+      58
+    ],
+    "tensor(float)"
+  ],
+  "output": [
+    "act",
+    [
+      "batch",
+      12
+    ],
+    "tensor(float)"
+  ],
+  "opset": 17,
+  "tanh_baked": true,
+  "torch_ort_max_abs_err": 4.172325134277344e-06,
+  "parity_limit": 2e-05,
+  "deploy_note": "graph outputs tanh(raw) in (-1,1); set action_clip=1.0 so the deployment clamp is the identity",
+  "wheel_contract": {
+    "mode": "vx_wz_differential",
+    "track_width_m": 0.44,
+    "yaw_efficiency": 0.415,
+    "wheel_rate_clamp": 12.0,
+    "radius_m": 0.086
+  },
+  "action_contract": {
+    "leg_action_scale_rad": 0.25,
+    "leg_target_cutoff_hz": 5.0,
+    "wheel_target_cutoff_hz": 5.0,
+    "obs_height_m": 0.45
+  }
+}

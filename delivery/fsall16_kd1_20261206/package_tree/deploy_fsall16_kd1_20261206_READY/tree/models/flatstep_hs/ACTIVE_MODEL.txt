@@ -1,0 +1,43 @@
+AS2-W FLATSTEP / BANK5900 HIGH-SPEED  —  ACTIVE MODEL
+=====================================================
+Date            : 2026-11-28
+Deploy name     : v66glideland_flatstep_hs
+Build target    : build-v66glideland-flatstep-hs (AS2W_V66GLIDELAND_FLATSTEP=1 +
+                  AS2W_FLATSTEP_HS_ENVELOPE=1, the rest of the 4-in-1 macros)
+Model identity  : as2w-bank-5900-20261127 (delivery 01-AS2W-HS-bank5900_高速,
+                  status sim2sim_candidate, hardware_qualified=false)
+model_version   : as2w-flatstep-bank5900-hs-20261128   (COMPILE-TIME key)
+
+Files
+-----
+policy.onnx
+  sha256        101aaeb1b54e0fc3c0558e7272fc04bed69761c1ce764365096aaca792d58a54
+  size          785000 B
+  provenance    self-exported from model/bank_5900.torchscript
+                (sha256 268837e6719b027fbf3db81ed039a17709867b2d03ff1aaf4aeebafeb67d668d)
+                opset 17, ops Gemm+Elu, obs[·,57] -> action[·,16] f32
+                parity vs the delivery's replay/golden_vectors.npz:
+                  torchscript vs golden bank_action : 0.0
+                  onnx (ORT 1.22.0 / 1.28) vs golden : 1.91e-06
+deploy.yaml
+  role          contract + envelope (vx 2.175 / vy 0.45 / wz 1.05)
+
+What this build adds over the accepted 4-in-1 (binary a447b373…)
+---------------------------------------------------------------
+1. The policy 4 weights are the bank5900 ones (the v9 weights stay untouched
+   in models/flatstep/ and remain what build-v66glideland-flatstep-factory
+   loads).
+2. Envelope opened to the delivery's manoeuvre plateau (2.175 / 1.05).
+3. The stepping guard's wheel runaway catch scales with the effective envelope
+   (20 rad/s for a narrowed 1.0 m/s trial, ~37 rad/s at 2.175).
+4. Command shaper (4.0 m/s^2 up, 5.0 m/s^2 down, 6.0 rad/s^2 yaw) so a stick
+   release from 2 m/s is a 0.42 s ramp, not a step to zero.
+5. The run-time cap decelerates for up to 1.5 s before ReturnStand.
+Policies 1/2/3, the key map, the state machine and the rise/glide/land
+protection table are unchanged (same sources, same constants).
+
+Rollback
+--------
+The accepted 4-in-1 binary and its models are untouched: point the launcher
+back at build-v66glideland-flatstep-factory / models/flatstep/deploy.yaml
+(that combination is what 20261128-104119 ran).

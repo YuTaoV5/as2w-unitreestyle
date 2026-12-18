@@ -1,0 +1,31 @@
+model_version: armd-rolling-research
+policy_file: policy.onnx
+step_dt: 0.02
+observation_size: 65
+action_size: 16
+# Policy joint order: FL/FR/RL/RR x hip/thigh/calf/foot (part-major). The
+# hardware DDS slot/direction mapping comes from config/r152_measured.map.
+joint_names: [FL_hip, FR_hip, RL_hip, RR_hip, FL_thigh, FR_thigh, RL_thigh, RR_thigh, FL_calf, FR_calf, RL_calf, RR_calf, FL_foot, FR_foot, RL_foot, RR_foot]
+# Package default stance: hip 0.0 / thigh 0.8 / calf -1.6 / wheel 0.0.
+default_joint_pos: [0.0, 0.0, 0.0, 0.0, 0.8, 0.8, 0.8, 0.8, -1.6, -1.6, -1.6, -1.6, 0.0, 0.0, 0.0, 0.0]
+stiffness: [55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 0.0, 0.0, 0.0, 0.0]
+# LowCmd kd on wheels follows the field-validated R1199 velocity-mode
+# encoding (kd=2); the armD contract wheel servo (kd=6, +-13.5 Nm) is
+# precomputed inside the controller's dispatch law, not by the driver.
+damping: [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0]
+# Speed envelope backstop. Dual-simulator verified (2026-11-16 S2, this
+# project): hold, straight +-0.25, brake +-0.25, arc_right only. Pure turns
+# and arc_left FAIL on both simulators and are never allowed on hardware.
+# The zero-B build never issues nonzero commands.
+vx_limit: 0.25
+wz_limit: 0.05
+# armD wrapper constants (hard-validated by load_config; from the package
+# manifest/contracts, S1 parity-verified on this server).
+action_clip: 6.0
+leg_action_scale: 0.35
+wheel_action_scale: 16.0
+wheel_dispatch_kd: 6.0
+wheel_torque_limit: 13.5
+gyro_yaw_kp: 60.0
+gyro_ff_cap: 4.0
+clock_period: 0.62

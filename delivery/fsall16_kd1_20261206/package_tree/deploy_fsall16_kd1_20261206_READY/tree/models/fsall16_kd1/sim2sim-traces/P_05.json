@@ -1,0 +1,21 @@
+{
+ "scenario": "P",
+ "name": "vy +0.60 (envelope, stepping)",
+ "metrics": {
+  "wheel_kd": 1.0,
+  "seed": 1,
+  "roll_p95_deg": 1.0702,
+  "pitch_p95_deg": 1.0907,
+  "vx_mean": -0.0136,
+  "vy_mean": 0.6213,
+  "wz_mean": -0.0006,
+  "all4_pct": 49.6667,
+  "tilt_max_deg": 1.7078,
+  "falls": 0,
+  "scenario": "P",
+  "name": "vy +0.60 (envelope, stepping)",
+  "pass": true,
+  "axis": "vy",
+  "tracking_ratio": 1.0355
+ }
+}

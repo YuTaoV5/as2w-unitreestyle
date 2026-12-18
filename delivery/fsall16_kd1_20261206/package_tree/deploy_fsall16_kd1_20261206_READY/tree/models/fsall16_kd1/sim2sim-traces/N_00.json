@@ -1,0 +1,19 @@
+{
+ "scenario": "N",
+ "name": "zero-command hold",
+ "metrics": {
+  "wheel_kd": 1.0,
+  "seed": 1,
+  "roll_p95_deg": 0.1588,
+  "pitch_p95_deg": 0.2241,
+  "vx_mean": 0.004,
+  "vy_mean": 0.0,
+  "wz_mean": -0.0002,
+  "all4_pct": 100.0,
+  "tilt_max_deg": 0.4339,
+  "falls": 0,
+  "scenario": "N",
+  "name": "zero-command hold",
+  "pass": true
+ }
+}

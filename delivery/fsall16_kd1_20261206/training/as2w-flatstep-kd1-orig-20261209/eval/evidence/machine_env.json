@@ -1,0 +1,63 @@
+{
+ "generated_at_utc": "2026-12-09T12:00:58Z",
+ "hostname": "robot-ThinkStation-P3-Tower-Gen-2",
+ "machine": "P3",
+ "gpu": "NVIDIA RTX PRO 4500 Blackwell, 32623 MiB, 620.73.04",
+ "gpu_busy_at_fingerprint": "18 MiB, 0 %",
+ "training_processes_at_fingerprint": "0",
+ "isaac_venv": {
+  "python": "/home/robot/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+  "versions": "3.12.16 2.11.0+cu130 2.5.5",
+  "onnx": "1.24.0rc1",
+  "onnxruntime": "1.26.0"
+ },
+ "mujoco_venv": {
+  "python": "/home/robot/venvs/mujoco-l40match/bin/python",
+  "versions": "3.12.3 3.2.3 1.26.4 1.23.2"
+ },
+ "kd1_assets": {
+  "model_6800.pt": {
+   "bytes": 4720181,
+   "sha256": "010ce1600a4df19724ccc25fd3f72fd168a00e8d12644860e02cda2ee31d2384"
+  },
+  "policy.onnx": {
+   "bytes": 785078,
+   "sha256": "0a2af185a821c1523adfeb3f7f6b82e51788afcb5f6c2a7b621a260b373ab1bb"
+  },
+  "env.yaml": {
+   "bytes": 62693,
+   "sha256": "ec7279b30b288e5ca9b66b0a7820fea42bd9d78341f5c03af5619a505f348ce1"
+  },
+  "agent.yaml": {
+   "bytes": 1629,
+   "sha256": "8879cbb3657ed01aa9580c79031cd7746bf105f517ea6e1a4ff2165c2a04975b"
+  },
+  "run.json": {
+   "bytes": 211,
+   "sha256": "9d502b2b12fa6acb032d34266fb9bed61931d1824f588ad9bd163817b5d56307"
+  }
+ },
+ "him_stack": {
+  "contract.py": "4741c8997266721143e6e27884a6ea830a23e5e637154a40db1d9603246dad10",
+  "strict_env_flat_multicmd.py": "75ded1303d827e8d3bdc92e31760c230d26f48d3036c5585730758b0daf15beb",
+  "train_flat_multicmd.py": "70c1f7ef8c21db832091d0d80b6921479ba042d72ad5b8b43a6a93a26f1dc16b",
+  "export_onnx.py": "f40a2f020647ceeb3eb3c9a37f20a27117dced596bb42d5f5cb3fac339b93115",
+  "cmdblind.py": "51d203854b200a7bb85c5da9eaf417c9036cc76eacf8454e9d039a932f0897a9",
+  "step_terrain_lib.py": "ec344e768a0369454f11517286c3e910c092bed821f66c2067d812bb8fde61a6",
+  "mj_strict_flatstep.py": "341e6a8b742f3557f8b4212d7ac9f778e4c69cd9e690d235f35e6c7cc6ce5c75"
+ },
+ "him_rsl": {
+  "path": "/home/robot/as2w-l40-migrate-20261209/himloco-go2w/rsl_rl",
+  "him_actor_critic.py": "e4da7572b5b48e3be671af2b3ae2e286e8a55f31520ee0e9a0fb667910bc653e",
+  "him_estimator.py": "b750b2a1571c4d54ab443e58c9b61cd88b1f29c9f3445dc80ae02f81158c376e"
+ },
+ "mujoco_eval": {
+  "asset_mjcf": "/home/robot/as2w-evalmj-20261209/assets/mjcf/as2w_strict_cylwheel.xml",
+  "asset_mjcf_sha": "5320e2f38ba5c1a4018ed151dd02717dec9cfaa1d2dec7b73d109eb005919d4b",
+  "multicap_eval_mj.py": "d54b0916fbb9bc15886afa00136d33ba334f36e0be4eb1d9765d2a898c229167",
+  "private_57_adapter": "f4aab9ea54c84747a2fce00fd13f36c92986a26c5dd3160ec0d90755a968e734",
+  "flat_walk_runner": "497774dba0e427e76acb89d93cdeb8ab20f83359f8f922735d0f3bf5890e66d6",
+  "flat_robust_runner": "0c6f08059fed0137e7b1620d1b5763066870909755ee7483b106e771c5f8fd9c",
+  "flat_multicmd_runner": "33106dd94c6dd02bdd88cecfd8a905c67fefc17059f2efc98ead5ac1969be1a0"
+ }
+}

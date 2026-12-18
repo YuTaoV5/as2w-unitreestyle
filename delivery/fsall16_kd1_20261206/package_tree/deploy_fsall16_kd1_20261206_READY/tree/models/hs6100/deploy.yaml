@@ -1,0 +1,68 @@
+# AS2W HS6100 — bank_6100 平地高速启停（候选 D，delivery
+# 高速-as2w-bank6100-hsctl-d-20261130，policy_id
+# as2w-bank6100-hsctl-d-20261130）部署合同。
+#
+# 每个值都是交付包 ACTUAL 值（manifest.yaml + runtime/s2s_common.py +
+# runtime/runtime_flags.yaml + model/gains_table.json）。改动任一值 = 新策略
+# 版本，必须重走完整离线链（parity -> sim2sim -> x86/ARM64 构建 + audit）。
+#
+# 权重：model/d1_6100.torchscript 导出为 policy.onnx（opset 17，input "obs"
+# [batch,57] / output "action" [batch,16]，Gemm+Elu）。TorchScript SHA
+# 1f7fb59f…67e、ONNX SHA d25c069e…b89、torch-vs-onnx 对照见
+# model/parity_onnx.json（tape 550 帧 max|Δraw| 3.57e-6）。
+#
+# ★ 本策略的关键合同：**控制层（半锁腿）在训练环路里**。d1 从 model_5900 续训
+#   200 iter 时就把 runtime/hs_layer_torch.py 放进环境，部署侧必须同样跑
+#   runtime/hs_control.py 的 C++ 移植（deploy/robots/as2w/hs6100/hs_control.*，
+#   逐字节来自交付 cpp/）。只做"策略 + 解码"会得到没有高速启停行为、零速
+#   蠕行、反向抬头、2–4 Hz 泵腿的裸模型。半锁腿 = ROLL 段腿目标 50% 站姿 +
+#   50% 策略（roll_leg_blend 0.5，|wz| >= 0.3 时关掉）——即"策略没学会前先用
+#   控制层压住泵腿"（操作员 2026-11-30 备注）。
+model_version: as2w-bank6100-hsctl-d-20261130
+policy_file: policy.onnx
+step_dt: 0.02
+observation_size: 57
+action_size: 16
+# 按腿分组（FL,FR,RL,RR x hip,thigh,calf）再四轮 FL,FR,RL,RR —— 交付
+# POLICY_ORDER（s2s_common.ALL_JOINT_NAMES），与 r2000a/himstrict/stair20 相同。
+# 共享发布端按关节名重排 factory 起身磁带，两侧都不需要额外槽位映射。
+joint_names: [FL_hip, FL_thigh, FL_calf, FR_hip, FR_thigh, FR_calf,
+              RL_hip, RL_thigh, RL_calf, RR_hip, RR_thigh, RR_calf,
+              FL_foot, FR_foot, RL_foot, RR_foot]
+# 交付 default_joint_pos（Isaac robot.data.default_joint_pos）：臀 FL/RL -0.15、
+# FR/RR +0.15（官方内八站姿，2026-11-23 实机确认的 map 帧约定），thigh +0.60、
+# calf -1.20、轮 0。观测减参考、动作偏置、reset 初值都是同一套。
+default_joint_pos: [-0.15, 0.60, -1.20,
+                     0.15, 0.60, -1.20,
+                    -0.15, 0.60, -1.20,
+                     0.15, 0.60, -1.20,
+                     0.0, 0.0, 0.0, 0.0]
+# 交付增益：腿 kp 55 / kd 2（位置伺服），轮 kp 0 / kd 2（速度伺服）。
+# ★ 轮 kd 2.0 是交付值，也是 2026-11-24 a400 实机 PolicyWalk 实测值；本构建
+#   因此**不**套用 factorystand 给轮子统一压 0/0.5 的那条覆盖（见发布端
+#   AS2W_POLICY_HS6100 分支）。改 kd 会改变速度环带宽与刹停距离 = 新版本。
+stiffness: [55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0,
+            55.0, 55.0, 55.0, 55.0, 0.0, 0.0, 0.0, 0.0]
+damping: [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0,
+          2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0]
+# 命令包络。vx：交付验证到"直线 1.98 m/s 稳态 / 2.175 指令 6 seed"为止，取
+# 1.98 为上限（2.0 是控制器硬上界）。wz：交付**不宣称**转向（|wz|>=0.3 时
+# 混合被门控关掉、转弯中刹车后轴仍会抬），故上限取 0.30 = 半锁腿仍生效的
+# 边界；首场 wz 用 0。vy：**锁死 0** —— AS2-W 没有横向速度估计，层里的
+# vy_corr 积分会饱和（HOST_PATCH_SPEC.md §4），解锁需先有可用侧向估计。
+# 会话脚本只能把这三项**收紧**，不能放宽。
+vx_limit: 1.98
+vy_limit: 0.0
+wz_limit: 0.30
+# 部署层倾角保护：projected_gravity_z > -0.5 == 倾斜 60°。交付策略与控制层
+# 都没有内部跌倒检测（README §4），这是部署侧唯一的姿态闸。
+fall_gravity_z: -0.5
+# 轮半径（URDF 0.086 m）——vx 轮速里程计与层内 vx_ref/wheel_r 共用同一值。
+# 训练包 wheel_track 0.2108 未经实测（AGENTS §4.1），本层不使用 wheel_track。
+wheel_radius: 0.086
+# 部署层轮 dq_target 外限：层内最后一道限幅是 ±60 rad/s（hs_control.cpp），
+# 编译期常量 LayerWheelClip，启动 audit 断言；此 yaml 值仅作文档。
+wheel_field_cap: 60.0
+# 遥控命令超时：200 ms 无新遥控帧 → 共享发布端强制零命令（摇杆失联不等于
+# 继续跑）。策略合同自身没有超时。
+remote_timeout_ms: 200

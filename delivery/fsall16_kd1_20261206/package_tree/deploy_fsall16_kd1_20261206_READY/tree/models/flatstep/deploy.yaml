@@ -1,0 +1,70 @@
+# AS2W_FLATSTEP_v9 (delivery 2026-11-26, package
+# AS2W_FLATSTEP_v9_DEPLOY_20261126) deployment contract.
+#
+# Every value below is an ACTUAL delivered value (README_FIRST.md §4 +
+# 02_参考实现/gains_table.json + 00_合同/AS2W-16动作合同说明-20261126.md).
+# Changing any of them is a NEW POLICY REVISION and requires the full offline
+# chain again (parity -> sim2sim -> x86/ARM64 builds + audit).
+model_version: as2w-flatstep-v9-20261126
+policy_file: policy.onnx
+step_dt: 0.02
+observation_size: 57
+action_size: 16
+# BY-TYPE joint order, i.e. the order used by every other policy in this tree
+# and by the shared publisher's hardcoded poses and FixSquat fold. The delivered
+# contract lists joints BY LEG (FL,FR,RL,RR x hip,thigh,calf) then the four
+# wheels; the controller maps between the two internally
+# (flatstep_controller.hpp Pol2Cfg).
+joint_names: [FL_hip, FR_hip, RL_hip, RR_hip,
+              FL_thigh, FR_thigh, RL_thigh, RR_thigh,
+              FL_calf, FR_calf, RL_calf, RR_calf,
+              FL_foot, FR_foot, RL_foot, RR_foot]
+# Official pigeon-toe ("内八") stand pose, the ONE reference used for the obs
+# subtraction, the action offset and the trained reset state
+# (02_参考实现/default_joint_pos.json; hips FL/RL = -0.15, FR/RR = +0.15,
+# thighs +0.60, calves -1.20, wheels 0). Listed in BY-TYPE order, i.e. mapped
+# from the delivered FL,FR,RL,RR x (h,t,c) listing.
+default_joint_pos: [-0.15, 0.15, -0.15, 0.15,
+                    0.60, 0.60, 0.60, 0.60,
+                    -1.20, -1.20, -1.20, -1.20,
+                    0.0, 0.0, 0.0, 0.0]
+# Leg position PD kp 55 / kd 2 (delivered gains; NOT the 200/4 the factory
+# LowCmd claims -- the measured hip equivalent stiffness is ~66 Nm/rad, see
+# BLOCKERS #3). Wheels kp 0 / kd 2.0 => velocity servo, so the shared
+# fill_targets() publishes them as dq commands with kp == 0.
+stiffness: [55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0,
+            55.0, 55.0, 55.0, 55.0, 0.0, 0.0, 0.0, 0.0]
+damping: [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0,
+          2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0]
+# Action wrapper constants. The delivered per-axis leg scale is hip 0.125 and
+# thigh/calf 0.25; `leg_scale` carries the maximum so a silent widening is
+# still caught, and the controller compiles the full 12-value table with an
+# audit assertion (`kLegScalePolicy`).
+leg_scale: 0.25            # rad per unit action (thigh/calf; hip is 0.125)
+wheel_scale: 5.0           # rad/s per unit action
+wheel_target_clip: 98.47   # rad/s joint-side velocity limit
+action_clip: 100.0         # Isaac clip is +-100 => effectively no clipping
+# DEPLOYMENT ENVELOPE. Operator decision 2026-11-26: OPEN to the delivery's
+# full trained range so forward/backward walking AND left/right stepping can be
+# tested. These numbers equal HardVxCap/HardVyCap/HardWzCap in the controller,
+# i.e. the envelope can only be narrowed by editing this file; going wider than
+# the trained domain is rejected at load time.
+#   vx 0.8 m/s  forward/backward (rolling, 0% wheel lift in the delivery)
+#   vy 0.45 m/s lateral (forces wheel lift 8-17%; vy=-0.45 has -0.204 rad/m
+#               parasitic yaw, spec <0.15 -- EXPECT heading drift while strafing)
+#   wz 0.8 rad/s yaw (forces wheel lift 9-16%)
+# The OUT-OF-ENVELOPE behaviour is a clamp (command capped, WARN logged), not a
+# disarm, so a stick pushed to the stop does not drop the robot mid-walk.
+vx_limit: 0.8
+vy_limit: 0.45
+wz_limit: 0.8
+# Deployment-layer fall detector. The delivered termination is "base contact",
+# which hardware cannot measure; the shared controller family uses projected
+# gravity z instead (r2000a/unitree58: -0.52 ~= 59 deg tilt). BLOCKERS #8 has
+# no fall criterion at all, so this is the only automatic attitude stop.
+fall_gravity_z: -0.52
+# Deployment-layer command intake: 200 ms without a fresh remote frame => the
+# command is forced to zero (the training contract has no timeout; a stale
+# joystick must not keep driving). Value is the shared publisher's
+# remote_timeout_ms.
+remote_timeout_ms: 200

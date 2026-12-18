@@ -1,0 +1,45 @@
+# as2w_residual_run2000a (delivery 2026-11-20, bundle
+# as2w-rolling-full-bundle-20261120) deployment contract.
+#
+# Every value below is the ACTUAL run-2000-a training/runtime value from the
+# v3.1 delivery package (manifest.yaml + runtime/contract.py). Changing any of
+# them is a NEW POLICY REVISION and requires the full offline chain again
+# (parity -> sim2sim -> x86/ARM64 builds + audit).
+model_version: as2w-residual-rolling-run2000a-delivery-20261120
+policy_file: policy.onnx
+step_dt: 0.02
+observation_size: 58
+action_size: 12            # legs only; wheels are the analytic vx/0.086 chain
+# Contract order: legs (FL,FR,RL,RR) x (hip,thigh,calf), then wheels (FL,FR,RL,RR).
+joint_names: [FL_hip, FL_thigh, FL_calf, FR_hip, FR_thigh, FR_calf,
+              RL_hip, RL_thigh, RL_calf, RR_hip, RR_thigh, RR_calf,
+              FL_foot, FR_foot, RL_foot, RR_foot]
+# DEFAULT_JOINT_POS: hips 0, thighs +0.8, calves -1.6 (by-leg order), wheels 0.
+default_joint_pos: [0.0, 0.8, -1.6, 0.0, 0.8, -1.6, 0.0, 0.8, -1.6, 0.0, 0.8, -1.6,
+                    0.0, 0.0, 0.0, 0.0]
+# Leg position PD kp 55 / kd 2; wheels velocity servo kd 2 (kp 0 => dq mode).
+stiffness: [55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0,
+            0.0, 0.0, 0.0, 0.0]
+damping: [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0,
+          2.0, 2.0, 2.0, 2.0]
+# Wrapper constants validated by load_config() against the source constants
+# (10 Hz leg / 5 Hz wheel one-poles, 0.25 rad leg scale, vx/0.086 wheel chain,
+# 0.02 rad/s deadband, 0.37 height slot, -0.52 gravity_z kill switch).
+leg_scale: 0.25
+leg_lowpass_hz: 10.0
+wheel_lowpass_hz: 5.0
+wheel_radius_m: 0.086
+wheel_max_radps: 12.0
+wheel_deadband_radps: 0.02
+height_obs: 0.37
+fall_gravity_z: -0.52
+# Speed envelope. The training envelope is |vx|<=0.8 / |vy|<=0.45 / |wz|<=0.8,
+# but the delivery README's real-robot R1 order is fwd/rev <= 0.30 m/s and
+# lateral <= 0.20 m/s — those are the ceilings here (CLI --vx-limit may only
+# restrict further). YAW IS CONTRACT-LOCKED OFF: pure-yaw and mixed commands
+# diverge in roll in the delivered MuJoCo sim2sim (YAWL/YAWR/MIX fall in
+# 5.2-7.3 s; evidence/sim2sim_gap_report_20261120.md) and handoff.md gates yaw
+# off on hardware until retrained. wz_limit MUST stay 0.0.
+vx_limit: 0.30
+vy_limit: 0.20
+wz_limit: 0.0

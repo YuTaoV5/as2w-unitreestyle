@@ -1,0 +1,69 @@
+# 运行时开关与实际生效值（policy_id: as2w-bank6100-hsctl-d-20261130）
+
+本文件是 AGENTS §1.2 / 交付清单 C4 要求的“变量名 → 代码默认值 → 本 run 实值”表。
+**本包所有实值 = 代码默认值**（没有用环境变量覆盖任何一项）；`hs_control.py` 的 `HSConfig` 默认值即交付值。
+
+## 1. 策略与速率
+
+| 变量 | 代码默认 | 本 run 实值 | 说明 |
+|---|---|---|---|
+| 策略权重 | `d1_6100.torchscript` | 同 | **层在环重训**（从 model_5900 续训 200 iter），SHA `1f7fb59f38c397b49122bd1adf90f914603579de5d18752db3c48e7aada8867e` |
+| 策略混合 | 无 | 无 | 单一模型，**没有 prep 混合**；训练环境同样从 t=0 用 d1 |
+| 控制频率 | 50 Hz | 50 Hz | `POLICY_DT=0.02` |
+| 观测维数 | 57 | 57 | 见 `observation_contract.md` |
+| 动作维数 | 16 | 16 | 12 腿位置 + 4 轮速度 |
+
+## 2. 增益与限幅（部署侧必须一致）
+
+| 变量 | 值 | 备注 |
+|---|---|---|
+| `KP_LEG` / `KD_LEG` | 55 / 2 | effort 60/60/90 Nm |
+| `KP_WHEEL` / `KD_WHEEL` | 0 / 2 | effort 15 Nm，速度上限 98.47 rad/s |
+| `q_tgt_rate_max` | 8 rad/s | 最终目标变化率 |
+| `dq_tgt_rate_max` | 40 rad/s² | 轮目标变化率 |
+
+## 3. 控制层几何与整形
+
+| 变量 | 默认 | 实值 | 说明 |
+|---|---|---|---|
+| `wheel_track` | 0.2108 m | 0.2108 | **URDF 推导、未实测**（AGENTS §4.1；旧的 0.331 无来源） |
+| `wheel_r` | 0.086 m | 0.086 | URDF |
+| `wz_scale_from` | 0.15 rad/s | 0.15 | 偏航通道门控 |
+| `side_ratio` | 1.5 | 1.5 | 侧移主导判据 |
+| `vy_corr_gain` / `vy_corr_clip` | 0.9 / 0.15 | 同 | vy 整形 |
+| `vy_eff_min` / `vy_eff_max` | 0.10 / 0.60 | 同 | vy_eff 夹紧 |
+| `vy_min_eff` | 0.22 | 0.22 | 侧移最小有效 vy |
+
+## 4. 候选 C 的关键改动（相对发布包纯透传）
+
+| 变量 | 默认 | 实值 | 作用 |
+|---|---|---|---|
+| `roll_leg_blend` | **0.5** | 0.5 | 直线 ROLL 段腿目标混 50% 标定站姿。**本值在 d1 训练时就在环里**（`runtime/hs_layer_torch.py`），不是事后调参 |
+| `roll_blend_wz_gate` | **0.3** | 0.3 | \|wz\|≥0.3 rad/s 时关掉混合（转向交给策略） |
+| `pitch_kp` | 0.01 | 0.01 | 站姿俯仰保持（rad per deg） |
+| `pitch_kd` | 0.0 | 0.0 | 未用 |
+| `accel_ff` | 0.0 | 0.0 | 加速度前馈关闭（实测无收益/会翻车） |
+| `accel_ff_start_only` | True | True | 若启用只作用于 START |
+
+## 5. 启停时序参数
+
+| 变量 | 值 |
+|---|---|
+| `hold_enter_v` / `hold_enter_w` | 0.03 m/s / 0.05 rad/s |
+| `hold_exit_v` / `hold_exit_w` | 0.06 m/s / 0.10 rad/s |
+| `hold_confirm_s` / `hold_ramp_s` / `wheel_zero_ramp_s` | 0.25 / 0.20 / 0.40 s |
+| `hold_thigh_d` / `hold_calf_d` | −0.07 / +0.14 rad（站姿在默认位上的偏移） |
+| `start_accel` / `start_pitch_gain` / `start_accel_floor` | 2.0 m/s² / 0.25 / 0.3 |
+| `start_p_gain` / `start_cmd_margin` / `start_handover_s` | 0.5 / 0.05 / 0.25 s |
+| `start_leg_v0` / `start_leg_v1` | 0.50 / 0.90 m/s（腿授权交还窗口） |
+| `brake_decel` / `brake_decel_floor` | 2.72 m/s² / 0.25 |
+| `brake_drop` / `brake_cmd_margin` / `brake_engage_vdrop` | 0.20 / 0.10 / 0.05 |
+| `brake_leg_authority` / `brake_pitch_gain` | 1.0 / 0.2 |
+| `brake_quiet_v` / `brake_leg_low_v` / `brake_leg_done_v` | 0.5 / 0.5 / 0.2 m/s |
+| `stop_v` / `mode_min_dwell` / `mode_confirm_s` / `brake_cooldown_s` | 0.15 / 0.15 / 0.15 / 0.8 s |
+| `step_stop` / `step_lift` / `step_time_s` | False / 0.05 / 0.12 s |
+
+## 6. 无环境变量、无隐藏开关
+
+`hs_control.py` / `s2s_common.py` 不读任何环境变量，没有 `--flag` 分支。
+本包内**唯一**的运行时开关就是 `HSConfig` 字段；改任何一个 = 新版本（AGENTS §1.2）。

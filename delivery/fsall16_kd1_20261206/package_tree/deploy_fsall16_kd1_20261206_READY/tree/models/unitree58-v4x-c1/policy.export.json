@@ -1,0 +1,44 @@
+{
+  "ckpt": "/root/as2w/C1_s42_200_delivery_stage/training/checkpoints/c1_s42_model_199.pt",
+  "ckpt_sha256": "572898f0e9897f5d03d32febb1bed60952a727662a074269bcc36f370550b3fb",
+  "ckpt_iter": 199,
+  "onnx": "/root/as2w/C1_s42_200_delivery_stage/models/unitree58-v4x/policy.onnx",
+  "onnx_sha256": "e5e81fe0ad34a69f688d3107c4a3787944063546736e77e4e227b2c4d39a2074",
+  "onnx_bytes": 785123,
+  "obs_dim": 58,
+  "act_dim": 12,
+  "input": [
+    "obs",
+    [
+      "batch",
+      58
+    ],
+    "tensor(float)"
+  ],
+  "output": [
+    "act",
+    [
+      "batch",
+      12
+    ],
+    "tensor(float)"
+  ],
+  "opset": 17,
+  "tanh_baked": true,
+  "torch_ort_max_abs_err": 4.76837158203125e-06,
+  "parity_limit": 2e-05,
+  "deploy_note": "graph outputs tanh(raw) in (-1,1); set action_clip=1.0 so the deployment clamp is the identity",
+  "wheel_contract": {
+    "mode": "vx_wz_differential",
+    "track_width_m": 0.44,
+    "yaw_efficiency": 0.415,
+    "wheel_rate_clamp": 12.0,
+    "radius_m": 0.086
+  },
+  "action_contract": {
+    "leg_action_scale_rad": 0.25,
+    "leg_target_cutoff_hz": 5.0,
+    "wheel_target_cutoff_hz": 5.0,
+    "obs_height_m": 0.45
+  }
+}

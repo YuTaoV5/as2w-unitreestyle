@@ -1,0 +1,10 @@
+
+$ ctest --test-dir /root/gpufree-data/as2w-kd1-20261206/work/输出/_work/fsall16_kd1/build-fsall16_kd1 --output-on-failure -R fsall16_kd1
+Internal ctest changing into directory: /root/gpufree-data/as2w-kd1-20261206/work/输出/_work/fsall16_kd1/build-fsall16_kd1
+Test project /root/gpufree-data/as2w-kd1-20261206/work/输出/_work/fsall16_kd1/build-fsall16_kd1
+    Start 8: fsall16_kd1-startup-audit
+1/1 Test #8: fsall16_kd1-startup-audit ........   Passed    0.04 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.05 sec

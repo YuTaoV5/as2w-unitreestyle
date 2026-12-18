@@ -1,0 +1,18 @@
+land (policy 3) model currently deployed to the four-in-one binary
+=================================================================
+weights package : AS2W-landing-19a.10-31800_20261130   policy_id AS2W-landing-19a.10-31800
+activated       : 2026-11-30 (weights update over 2026-11-28 19a.7-25600)
+actor.onnx      : 8a063e3f73dd69793938e2cd9247cdd9c0441361e6c3a9c40c9a997a9b887eb4
+                  (776689 B, opset 17, observation[1,53] -> raw_action[1,16])
+interface       : UNCHANGED vs 19a.7-25600 — runtime/observations.json,
+                  policy.py, bank_envelope.json byte-identical; joints.json only
+                  gains metadata keys (no changed runtime value). New sensor
+                  tape 602ef1aa...
+deploy.yaml     : model_version = as2w-landing-19a10-31800-20261130 (COMPILED key;
+                  land_controller.cpp kModelVersion MUST match; a rebuild was
+                  done with this revision).
+previous models : 19a.7-25600 (actor 79f5c008...) and 18b.9-19000 (actor
+                  5af5c96d...), archived under models/land/archive/.
+publisher binary: MUST be rebuilt for this revision. The 2026-11-28 binary
+                  a447b373... was compiled with the 19000 model_version and
+                  does NOT accept this deploy.yaml.

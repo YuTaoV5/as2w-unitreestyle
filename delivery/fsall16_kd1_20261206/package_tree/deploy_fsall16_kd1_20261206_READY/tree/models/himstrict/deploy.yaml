@@ -1,0 +1,67 @@
+# AS2W HIMSTRICT 15600 (delivery 2026-11-27, package
+# AS2W_HIMSTRICT_15600_DEPLOY_20261127) deployment contract.
+#
+# Every value below is an ACTUAL delivered value (manifest.yaml policy_id +
+# runtime/contract.py + runtime/observation.py + runtime/action.py). Changing
+# any of them is a NEW POLICY REVISION and requires the full offline chain
+# again (parity -> sim2sim -> x86/ARM64 builds + audit).
+#
+# MODEL SAFETY: policy_contract.onnx ONLY (permutation baked into the graph).
+# policy_raw.onnx is FORBIDDEN on hardware (known_failures F1: raw deployment
+# drives legs with wheel actions and falls in 1-2 s).
+model_version: as2w-himstrict-15600-contract-20261127
+policy_file: policy_contract.onnx
+step_dt: 0.02
+observation_size: 342
+action_size: 16
+# BY-LEG joint order, i.e. the delivered POLICY_ORDER (FL,FR,RL,RR x
+# hip,thigh,calf) then wheels FL,FR,RL,RR — the same order r2000a uses. The
+# shared publisher reindexes the factory stand tape into this order by joint
+# NAME, so no slot mapping is needed anywhere.
+joint_names: [FL_hip, FL_thigh, FL_calf, FR_hip, FR_thigh, FR_calf,
+              RL_hip, RL_thigh, RL_calf, RR_hip, RR_thigh, RR_calf,
+              FL_foot, FR_foot, RL_foot, RR_foot]
+# Delivered default_joint_pos (runtime/contract.py): hips FL/RL -0.15,
+# FR/RR +0.15 (the official pigeon-toe stance — hardware-confirmed 2026-11-23
+# as the map-frame convention), thighs +0.60, calves -1.20, wheels 0. This is
+# EXACTLY the factorystand A end pose, so B switches on the trained stance.
+default_joint_pos: [-0.15, 0.60, -1.20,
+                     0.15, 0.60, -1.20,
+                    -0.15, 0.60, -1.20,
+                     0.15, 0.60, -1.20,
+                     0.0, 0.0, 0.0, 0.0]
+# Delivered gains: legs kp 55 / kd 2 (position mode), wheels kp 0 / kd 2
+# (velocity servo).
+stiffness: [55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0,
+            55.0, 55.0, 55.0, 55.0, 0.0, 0.0, 0.0, 0.0]
+damping: [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0,
+          2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0]
+# DEPLOYMENT ENVELOPE — walking field trial (operator request 2026-11-28;
+# supersedes the 2026-11-27 first-flight vx 0.10 / wz 0.10):
+#   vx <= 0.50 — INSIDE the delivered closed-loop eval domain (tape fwd
+#   +0.72 / rev -0.64); the stick crosses the training deadzone (|vx,vy| <=
+#   0.2 -> zeroed, strict_env.py:598 PRESERVED) past ~17% deflection, so
+#   small stick = stand, push further = walk.
+#   wz <= 0.30 — inside the tape yaw domain (+0.72).
+#   vy LOCKED 0 — lateral unverified (known_failures F6); the delivered tape
+#   contains no lateral command. Unlocking vy is a NEW policy revision.
+# The controller rejects any yaml value outside the training range
+# (|vx|<=1.0, |wz|<=1.0) and any nonzero vy_limit.
+vx_limit: 0.50
+vy_limit: 0.0
+wz_limit: 0.30
+# Deployment-layer fall detector: projected gravity z > -0.5 == 60 deg tilt
+# (docs/entry_exit.md §2 failure definition). The policy has NO internal
+# emergency stop (known_failures §2).
+fall_gravity_z: -0.5
+# Deployment-layer wheel dq_target cap (known_failures §2). The +-6
+# first-flight cap was lifted 2026-11-28 for the walking envelope: the
+# delivered tape commands up to ~35 rad/s at vx 0.72, so a 6 rad/s cap
+# would clip the policy mid-walk. 40 = the project's RISE63-class safety
+# stage. Compiled as WheelFieldCap and asserted by the startup audit; this
+# yaml value is documentation of that constant.
+wheel_field_cap: 40.0
+# Deployment-layer command intake: 200 ms without a fresh remote frame => the
+# command is forced to zero (the training contract has no timeout; a stale
+# joystick must not keep driving).
+remote_timeout_ms: 200

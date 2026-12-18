@@ -1,0 +1,80 @@
+# AS2W_V7.5_24000 (delivery 2026-11-30, package
+# AS2W-V7.5-24000-deployment-prep-v3.2_20261130) deployment contract.
+#
+# 2026-11-30: WEIGHTS-ONLY update over AS2W-V6.6-B14000 (2026-11-25).
+# runtime/contract.json is BYTE-IDENTICAL to the B14000 package, and the only
+# runtime/reference.py change is its docstring. Obs 53 / act 16, the 40/1 leg
+# and 0/1 wheel gains, the 0.25/5.0 action scales, the +-100 clip, the front
+# wheel mask 12/13, the SUPPORT_BIAS and the 0/0.65/-1.3 entry pose are all
+# unchanged. Only model/actor.onnx (776681 B) differs:
+#   B14000  eeb3ead2... -> V7.5  5d3984f2...
+# The trained behaviour is the slow-rise V7.5 profile (reward adds
+# slow-rise-v72 / rise-pitch-roll / slow-pitch-progress / stance-refinement);
+# the delivered evidence window is still 5 s.
+#
+# Every value below is an ACTUAL delivered value. Changing any of them is a
+# NEW POLICY REVISION and requires the full offline chain again
+# (parity -> sim2sim -> x86/ARM64 builds + audit).
+model_version: AS2W-V7.5-24000-20261130
+policy_file: policy.onnx
+step_dt: 0.02
+observation_size: 53
+action_size: 16
+# BY-TYPE joint order, i.e. the order used by every other policy in this tree
+# and by the shared publisher's hardcoded poses and FixSquat fold. The
+# delivered contract lists joints BY LEG (FR,FL,RR,RL x hip,thigh,calf); the
+# controller maps between the two internally (b14000_controller.hpp Pol2Cfg).
+joint_names: [FL_hip, FR_hip, RL_hip, RR_hip,
+              FL_thigh, FR_thigh, RL_thigh, RR_thigh,
+              FL_calf, FR_calf, RL_calf, RR_calf,
+              FL_foot, FR_foot, RL_foot, RR_foot]
+# Delivery reset / quadruped ready pose (RESET_LEGS): hips 0, thighs +0.65,
+# calves -1.3, wheels 0. Root height 0.423439545 m, all four wheels grounded.
+# This is the policy's trained entry pose and the frame-0 reference for the
+# q observation. Under the factorystand contract A ends on the measured
+# ai_stand_up tape and the B gate compares against THAT factory pose
+# (publish.cpp: fixed_pose = stand_pose), not this reset pose; the 0.5 s
+# handoff absorbs the difference.
+default_joint_pos: [0.0, 0.0, 0.0, 0.0,
+                    0.65, 0.65, 0.65, 0.65,
+                    -1.3, -1.3, -1.3, -1.3,
+                    0.0, 0.0, 0.0, 0.0]
+# Leg position PD kp 40 / kd 1 (delivered nominal); wheels kp 0 / kd 1
+# (velocity servo => published as dq commands). The V6.6 front-wheel mask
+# (masked_action_indices 12/13) zeroes the front wheel ACTIONS inside the
+# controller wrapper, so the published front-wheel dq target is always 0.
+stiffness: [40.0, 40.0, 40.0, 40.0, 40.0, 40.0, 40.0, 40.0,
+            40.0, 40.0, 40.0, 40.0, 0.0, 0.0, 0.0, 0.0]
+damping: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+          1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+# Action wrapper constants (validated against the source constants).
+leg_scale: 0.25            # rad per unit action
+wheel_scale: 5.0           # rad/s per unit action
+wheel_target_clip: 98.47   # rad/s joint-side
+action_clip: 100.0
+# V6.6 explicit front-wheel action mask (policy order 12/13 = FR/FL foot):
+# zeroed after the clip, before the action history and the targets. This is
+# the ONE contract element that differs from RISE63; load_config() rejects
+# anything else, and --offline-audit asserts the published front targets 0.
+masked_action_indices: [12, 13]
+# No command channel: the delivery is trained and evaluated with a fixed
+# [vx,vy,wz]=[0,0,0] and supports no driving, braking or steering. All three
+# envelopes MUST stay 0; load_config() rejects anything else.
+vx_limit: 0.0
+vy_limit: 0.0
+wz_limit: 0.0
+# Deployment-layer reared-posture guard (the delivery has no fall detector;
+# the training termination "base contact" is unmeasurable on hardware).
+# Exempt for the first 1.2 s (the rise itself), then the body must stay within
+# ~30 deg of the reared posture with < ~37 deg of roll, otherwise the
+# controller disarms and the publisher goes to EmergencyDamping.
+posture_guard_delay_s: 1.2
+reared_gravity_x: -0.50
+max_roll_gravity_y: 0.60
+# Dismount (front legs first + a slow wheel roll, then rear legs to the stand
+# pose) is a DEPLOYMENT-LAYER maneuver implemented in
+# deploy/robots/as2w/common/as2w_publish.cpp (state RiseDescend), identical to
+# the validated RISE63 shape. It is not part of the policy and it is compiled
+# in as fixed constants so that a launcher cannot retune it: 0.5 s handoff,
+# 10 s policy cap, front-leg blend 1.5 s, wheel dq -2.5 rad/s with a 1 s ramp,
+# rear/full blend 2.5 s.

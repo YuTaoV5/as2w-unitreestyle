@@ -1,0 +1,21 @@
+{
+ "scenario": "P",
+ "name": "vx -1.60 (envelope, reverse)",
+ "metrics": {
+  "wheel_kd": 1.0,
+  "seed": 1,
+  "roll_p95_deg": 0.5594,
+  "pitch_p95_deg": 0.225,
+  "vx_mean": -1.5091,
+  "vy_mean": -0.0,
+  "wz_mean": 0.0078,
+  "all4_pct": 100.0,
+  "tilt_max_deg": 0.637,
+  "falls": 0,
+  "scenario": "P",
+  "name": "vx -1.60 (envelope, reverse)",
+  "pass": true,
+  "axis": "vx",
+  "tracking_ratio": 0.9432
+ }
+}

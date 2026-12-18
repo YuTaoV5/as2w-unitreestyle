@@ -1,0 +1,32 @@
+{
+ "tag": "fsall16_kd1",
+ "ckpt": "/root/gpufree-data/as2w-vy06-20261204/logs/rsl_rl/unitree_as2w_flat/2026-12-04_20-42-59_vy06_range060/model_6800.pt",
+ "ckpt_sha256": "010ce1600a4df19724ccc25fd3f72fd168a00e8d12644860e02cda2ee31d2384",
+ "ckpt_iter": 6800,
+ "onnx": "/root/gpufree-data/as2w-onepolicy-20261204/export/fsall16_kd1/policy.onnx",
+ "onnx_bytes": 785078,
+ "single_file": true,
+ "n_external_tensors": 0,
+ "n_params_in_onnx": 195984,
+ "onnxruntime_version": "1.32.0",
+ "input": {
+  "name": "obs",
+  "shape": [
+   "batch",
+   57
+  ],
+  "type": "tensor(float)"
+ },
+ "output": {
+  "name": "action",
+  "shape": [
+   "batch",
+   16
+  ],
+  "type": "tensor(float)"
+ },
+ "parity_real_scale_max_abs_err": 9.5367431640625e-06,
+ "parity_extreme_scale_max_abs_err": 1.71661376953125e-05,
+ "pass_threshold": 1e-05,
+ "pass": true
+}

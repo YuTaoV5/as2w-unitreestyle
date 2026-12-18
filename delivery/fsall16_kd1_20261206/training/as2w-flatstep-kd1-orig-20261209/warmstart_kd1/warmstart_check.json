@@ -1,0 +1,96 @@
+{
+ "flat_ckpt": {
+  "path": "/home/robot/as2w-flatstep-kd1-orig-20261209/model_6800.pt",
+  "sha256": "010ce1600a4df19724ccc25fd3f72fd168a00e8d12644860e02cda2ee31d2384",
+  "iter": 6800,
+  "actor_layers": {
+   "distribution.std_param": [
+    16
+   ],
+   "mlp.0.weight": [
+    512,
+    57
+   ],
+   "mlp.0.bias": [
+    512
+   ],
+   "mlp.2.weight": [
+    256,
+    512
+   ],
+   "mlp.2.bias": [
+    256
+   ],
+   "mlp.4.weight": [
+    128,
+    256
+   ],
+   "mlp.4.bias": [
+    128
+   ],
+   "mlp.6.weight": [
+    16,
+    128
+   ],
+   "mlp.6.bias": [
+    16
+   ]
+  },
+  "critic_in": 60,
+  "std_scalar_parameterisation": "std_type=scalar => std_param IS std (rsl_rl 5.5.1 GaussianDistribution.update: std=std_param.clamp(min,max))",
+  "std": [
+   0.256041,
+   0.374187,
+   0.337854,
+   0.257112,
+   0.369035,
+   0.325196,
+   0.258064,
+   0.307815,
+   0.352591,
+   0.253788,
+   0.306227,
+   0.342787,
+   0.22784,
+   0.227567,
+   0.229332,
+   0.228725
+  ]
+ },
+ "him_warmstart": {
+  "ckpt": "/home/robot/as2w-flatstep-kd1-orig-20261209/warmstart_kd1/model_0.pt",
+  "sha256": "db55e2c1027dd96022cbc5f707206f49b57957bc4830d1965f75c7ce081f98b2",
+  "actor_in_dim": 76,
+  "actor_frame_cols": [
+   0,
+   57
+  ],
+  "actor_zeroed_cols": [
+   57,
+   76
+  ],
+  "critic_in_dim": 262,
+  "critic_zeroed_fields": [
+   "disturbance(60:63)",
+   "heights(63:250)",
+   "contact(250:262)"
+  ],
+  "estimator": "fresh random init seed 0 (HIMEstimator 342->128->64->19, target 57->128->64->16, 32 protos)"
+ },
+ "verification": {
+  "C1_copied_57_actor_columns_max_abs_diff": 0.0,
+  "C1_nonzero_values_in_the_19_new_columns": 0,
+  "C2_std_transfer_max_abs_diff": 0.0,
+  "V2_actor_invariance_to_vel_latent_max_abs_diff": 0.0,
+  "V3_critic_remap_on_flat_states_max_abs_diff": 5.9604644775390625e-06,
+  "V1_note": "actor(57 frame) equality vs the SHIPPED kd1 ONNX is checked in the G3 step (needs onnxruntime; same interpreter has it: ort 1.26)"
+ },
+ "verdict": {
+  "C1_actor_57_columns_bit_identical": true,
+  "C2_std_bit_identical": true,
+  "V2_actor_independent_of_vel_latent": true,
+  "V3_critic_equivalent_on_flat_state": true,
+  "continuation_of_robotlab_run": false,
+  "warm_start_not_continuation_reason": "estimator + 19 actor input columns + critic new fields are new; the HIM observation is a 6-frame history while robot_lab used a single frame"
+ }
+}

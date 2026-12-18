@@ -1,0 +1,204 @@
+{
+ "checks": [
+  {
+   "item": "term order",
+   "kd1": [
+    "ang_vel",
+    "gravity",
+    "command",
+    "dof_err",
+    "dof_vel",
+    "last_action"
+   ],
+   "him": [
+    "ang_vel",
+    "gravity",
+    "command",
+    "dof_err",
+    "dof_vel",
+    "last_action"
+   ],
+   "match": true
+  },
+  {
+   "item": "scale.ang_vel",
+   "kd1": 0.25,
+   "him": 0.25,
+   "match": true
+  },
+  {
+   "item": "scale.gravity",
+   "kd1": 1.0,
+   "him": 1.0,
+   "match": true
+  },
+  {
+   "item": "scale.command",
+   "kd1": 1.0,
+   "him": 1.0,
+   "match": true
+  },
+  {
+   "item": "scale.dof_err",
+   "kd1": 1.0,
+   "him": 1.0,
+   "match": true
+  },
+  {
+   "item": "scale.dof_vel",
+   "kd1": 0.05,
+   "him": 0.05,
+   "match": true
+  },
+  {
+   "item": "scale.last_action",
+   "kd1": 1.0,
+   "him": 1.0,
+   "match": true
+  },
+  {
+   "item": "16-dof policy order",
+   "kd1": [
+    "FL_hip",
+    "FL_thigh",
+    "FL_calf",
+    "FR_hip",
+    "FR_thigh",
+    "FR_calf",
+    "RL_hip",
+    "RL_thigh",
+    "RL_calf",
+    "RR_hip",
+    "RR_thigh",
+    "RR_calf",
+    "FL_foot",
+    "FR_foot",
+    "RL_foot",
+    "RR_foot"
+   ],
+   "him": [
+    "FL_hip",
+    "FL_thigh",
+    "FL_calf",
+    "FR_hip",
+    "FR_thigh",
+    "FR_calf",
+    "RL_hip",
+    "RL_thigh",
+    "RL_calf",
+    "RR_hip",
+    "RR_thigh",
+    "RR_calf",
+    "FL_foot",
+    "FR_foot",
+    "RL_foot",
+    "RR_foot"
+   ],
+   "match": true
+  },
+  {
+   "item": "action scales (policy order)",
+   "kd1": [
+    0.125,
+    0.25,
+    0.25,
+    0.125,
+    0.25,
+    0.25,
+    0.125,
+    0.25,
+    0.25,
+    0.125,
+    0.25,
+    0.25,
+    5.0,
+    5.0,
+    5.0,
+    5.0
+   ],
+   "him": [
+    0.125,
+    0.25,
+    0.25,
+    0.125,
+    0.25,
+    0.25,
+    0.125,
+    0.25,
+    0.25,
+    0.125,
+    0.25,
+    0.25,
+    5.0,
+    5.0,
+    5.0,
+    5.0
+   ],
+   "match": true
+  },
+  {
+   "item": "default joint pos (act offset)",
+   "kd1": [
+    -0.15,
+    0.6,
+    -1.2,
+    0.15,
+    0.6,
+    -1.2,
+    -0.15,
+    0.6,
+    -1.2,
+    0.15,
+    0.6,
+    -1.2,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "him": [
+    -0.15,
+    0.6,
+    -1.2,
+    0.15,
+    0.6,
+    -1.2,
+    -0.15,
+    0.6,
+    -1.2,
+    0.15,
+    0.6,
+    -1.2,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "match": true
+  },
+  {
+   "item": "gain contract kp_leg/kd_leg/kp_wheel/kd_wheel",
+   "kd1": "55/2.0/0/1.0",
+   "him": [
+    55.0,
+    2.0,
+    0.0,
+    1.0
+   ],
+   "match": true
+  },
+  {
+   "item": "frame/history",
+   "kd1": [
+    57,
+    1
+   ],
+   "him": [
+    57,
+    6
+   ],
+   "match": true
+  }
+ ],
+ "all_match": true
+}

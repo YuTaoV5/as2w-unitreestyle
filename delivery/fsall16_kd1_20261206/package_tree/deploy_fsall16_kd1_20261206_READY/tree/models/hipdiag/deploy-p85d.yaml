@@ -1,0 +1,33 @@
+model_version: as2w-hipdiag-p85d-20261119
+# NO policy_file: hipdiag is a deterministic position-PD diagnostics
+# controller (task 部署测试/05_OpenCode交接/AS2W_悬空负载_官方站立与自定义PD
+# 对照_Hip扫角_Codex_Prompt_20261119_v2.md), not a learned policy.
+# P85D variant (MODE_CONTROL_CONTRACT row P85D-S): legs 85/3.2 — the only
+# high-gain pairing with real-robot precedent on this machine (getup1199
+# rev2 rise chain, 2026-11-13..16; T15-STIFF stand holds 2026-11-17; 85/2
+# has no precedent and is never built). This yaml loads ONLY in the
+# as2w_hipdiag_publish_p85d binary (AS2W_HIPDIAG_P85D); the 55/2 yaml fails
+# its gain audit there and vice versa. The P85D build runs the static
+# stand-trial cells only (A -> FixStand -> FixedStand 85/3.2 T2 hold ->
+# auto squat); the hip-sweep contract stays 55/2 and is compile-time
+# disabled here. Field safety: leg tau/pd warn 45 Nm / hard 50 Nm (the
+# getup1199廓线, see kFieldSafety).
+joint_names: [FL_hip, FR_hip, RL_hip, RR_hip, FL_thigh, FR_thigh, RL_thigh, RR_thigh, FL_calf, FR_calf, RL_calf, RR_calf, FL_foot, FR_foot, RL_foot, RR_foot]
+default_joint_pos: [0.0, 0.0, 0.0, 0.0, 0.8, 0.8, 0.8, 0.8, -1.6, -1.6, -1.6, -1.6, 0.0, 0.0, 0.0, 0.0]
+stiffness: [85.0, 85.0, 85.0, 85.0, 85.0, 85.0, 85.0, 85.0, 85.0, 85.0, 85.0, 85.0, 0.0, 0.0, 0.0, 0.0]
+damping: [3.2, 3.2, 3.2, 3.2, 3.2, 3.2, 3.2, 3.2, 3.2, 3.2, 3.2, 3.2, 2.0, 2.0, 2.0, 2.0]
+step_dt: 0.02
+# Unused by hipdiag (commands are contract-zero); present so the shared
+# publisher's envelope plumbing compiles and the yaml stays comparable.
+vx_limit: 0.20
+wz_limit: 0.20
+# ---- frozen sweep contract (load_config hard-validates every value;
+# changing ANY of them is a new revision requiring the full offline chain:
+# planner + plan audit + rebuild + re-audit). Not reachable in this build
+# (sweep is 55/2-only); kept identical so the auditor stays one contract. ----
+sweep:
+  max_amplitude: 0.02    # rad cap; ±0.01 first round, ±0.02 same contract;
+                         # ±0.04 is out of scope and can never load
+  max_velocity: 0.05     # rad/s per-tick step bound
+  max_accel: 0.5         # rad/s^2 per-tick delta-delta bound
+  min_settle_seconds: 1.0  # held time at every waypoint (task: 1-2 s)

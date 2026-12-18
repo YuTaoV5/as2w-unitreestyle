@@ -1,0 +1,32 @@
+{
+ "source_torchscript": "model/d1_6100.torchscript",
+ "source_torchscript_sha256": "1f7fb59f38c397b49122bd1adf90f914603579de5d18752db3c48e7aada8867e",
+ "onnx": "model/d1_6100.onnx",
+ "onnx_sha256": "d25c069e00f6a294db20d66a7ff38467d998787cec3b9b5ac74cf76358f90b89",
+ "onnx_bytes": 785368,
+ "onnxruntime": "1.31.1",
+ "opset": 17,
+ "input": {
+  "name": "obs",
+  "shape": [
+   "batch",
+   57
+  ]
+ },
+ "output": {
+  "name": "action",
+  "shape": [
+   "batch",
+   16
+  ]
+ },
+ "op_types": [
+  "Constant",
+  "Elu",
+  "Gemm"
+ ],
+ "max_abs_delta_random512_torch_vs_onnx": 7.62939453125e-06,
+ "max_abs_delta_tape550_onnx_vs_delivered_raw": 3.5733306886776006e-06,
+ "max_abs_delta_tape550_torchscript_vs_delivered_raw": 3.5733306886776006e-06,
+ "tape_rows": 550
+}

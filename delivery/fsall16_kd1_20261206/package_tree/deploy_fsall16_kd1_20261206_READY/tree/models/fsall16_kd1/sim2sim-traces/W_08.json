@@ -1,0 +1,19 @@
+{
+ "scenario": "W",
+ "name": "vx +1.76 (over the contract)",
+ "metrics": {
+  "wheel_kd": 1.0,
+  "seed": 1,
+  "roll_p95_deg": 0.6066,
+  "pitch_p95_deg": 0.4176,
+  "vx_mean": 1.8931,
+  "vy_mean": -0.0016,
+  "wz_mean": 0.0204,
+  "all4_pct": 98.3333,
+  "tilt_max_deg": 1.5548,
+  "falls": 0,
+  "scenario": "W",
+  "name": "vx +1.76 (over the contract)",
+  "pass": true
+ }
+}

@@ -1,0 +1,51 @@
+model_version: as2w-layered-t15-20261117
+policy_file: as2w_layered_t15.onnx
+# The ONNX keeps its weights in an external data sidecar; both files must
+# sit next to each other under the ORIGINAL names (the model references
+# the sidecar by name). load_config verifies both SHA256s.
+onnx_external_data: as2w_layered_t15.onnx.data
+onnx_sha256: ec7b9dcf2c39f039492af2b43aa9e45aad8422e33663f4eaf1e2638c42535a3f
+onnx_data_sha256: d1909d07ffda88f66c7668cbf24c27b609d2a96e99ab943b40fee2a2c188ec5e
+step_dt: 0.02
+observation_size: 65
+action_size: 14
+joint_names: [FL_hip, FR_hip, RL_hip, RR_hip, FL_thigh, FR_thigh, RL_thigh, RR_thigh, FL_calf, FR_calf, RL_calf, RR_calf, FL_foot, FR_foot, RL_foot, RR_foot]
+# Training init_state.joint_pos (obs reference AND action offset AND
+# reset pose -- one reference for all three, verified against the
+# training env source snapshot 2026-11-17).
+default_joint_pos: [0.0, 0.0, 0.0, 0.0, 0.8, 0.8, 0.8, 0.8, -1.6, -1.6, -1.6, -1.6, 0.0, 0.0, 0.0, 0.0]
+stiffness: [55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 0.0, 0.0, 0.0, 0.0]
+damping: [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0]
+# Speed envelope: the training-declared domain, verified dual-engine
+# (MuJoCo 154/154 incl. +-0.12 arcs, PhysX 26/26 yaw in band). CLI may
+# only restrict further. Forward-speed precision is a known PhysX-side
+# gap (20-49%); do not use forward-speed accuracy as an early field gate.
+vx_limit: 0.20
+wz_limit: 0.12
+# ---- frozen wrapper contract (load_config hard-validates every value;
+# changing ANY of them is a new revision requiring the full offline
+# chain: parity + sim2sim + rebuild) ----
+leg_action_scale: 0.35        # legs = default + 0.35 * action (NO clip)
+semantic_k: 4.0               # wheel channel gain K
+wheel_radius: 0.086
+wheel_speed_limit: 98.47
+command_offset: 0.4          # obs command vx-0.4 bias
+command_gain: 8.0            # AS2W_COMMAND_GAIN run value (reproduce.sh:62)
+phase_period: 0.62
+zero_speed_scale: 0.20
+zero_speed_clip: 3.0
+wheel_kp: 3.0                # LayeredWheelController yaw-loop kp
+bound_factor: 1.17
+zero_decay: 0.75
+deadband: 0.004
+watchdog_steps: 250          # 5 s without set_command -> decay to zero
+common_slew_mps2: 1.0
+# Training contract has NO gyro filter (all delivered matrices ran
+# unfiltered). The delivery's "10-20 Hz on hardware" note is an
+# un-validated option: any nonzero value is rejected here and requires
+# a separate candidate build with its own offline chain.
+gyro_filter_hz: 0.0
+# Steady pre-tanh yaw channel per |wz_cmd| (measured teacher table,
+# oracle/teacher_proportional.json; u_yaw sign is INVERTED vs wz_cmd).
+# Sequence of [magnitude, channel] pairs, ascending magnitude.
+teacher_channel: [[0.04, 0.38], [0.06, 0.42], [0.08, 0.46], [0.10, 0.50], [0.12, 0.48]]

@@ -1,0 +1,57 @@
+# AS2W STAIR20 — 20 cm x 9 直线连续台阶轮足策略（delivery
+# AS2W_STAIR_20CM_H20LF_DEPLOY_20261130, policy_id
+# as2w-stair-20cm-h20lf-10380-20261130）部署合同。
+#
+# 每个值都是交付包 ACTUAL 值（manifest.yaml + runtime/contract.py +
+# runtime/observation.py + runtime/action.py）。改动任一值 = 新策略版本，
+# 必须重走完整离线链（parity -> sim2sim -> x86/ARM64 构建 + audit）。
+#
+# 入口姿态 = 交付默认站姿（髋 FL/RL -0.15、FR/RR +0.15，大腿 0.60，小腿
+# -1.20，轮 0），与 factorystand A（实测 ai_stand_up 磁带 200/4）末端姿态
+# 在 map 帧（髋符号 +1）完全一致，所以 B 直接在训练站姿上接管。
+model_version: as2w-stair-20cm-h20lf-10380-20261130
+policy_file: policy_20cm.onnx
+step_dt: 0.02
+observation_size: 342
+action_size: 16
+# 按腿分组（FL,FR,RL,RR x hip,thigh,calf）再四轮 FL,FR,RL,RR —— 即交付
+# POLICY_ORDER，与 r2000a/himstrict 相同。共享发布端按关节名重排 factory
+# 起身磁带，因此任何一侧都不需要额外槽位映射。
+joint_names: [FL_hip, FL_thigh, FL_calf, FR_hip, FR_thigh, FR_calf,
+              RL_hip, RL_thigh, RL_calf, RR_hip, RR_thigh, RR_calf,
+              FL_foot, FR_foot, RL_foot, RR_foot]
+# 交付 default_joint_pos（runtime/contract.py）：hips FL/RL -0.15、FR/RR
+# +0.15（官方内八站姿，2026-11-23 实机确认其为 map 帧约定），thigh +0.60、
+# calf -1.20、wheels 0。这同时是 obs 减参考、动作偏置与 reset 的同一套值。
+default_joint_pos: [-0.15, 0.60, -1.20,
+                     0.15, 0.60, -1.20,
+                    -0.15, 0.60, -1.20,
+                     0.15, 0.60, -1.20,
+                     0.0, 0.0, 0.0, 0.0]
+# 交付增益：腿 kp 55 / kd 2（位置伺服），轮 kp 0 / kd 2（速度伺服）。
+stiffness: [55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0,
+            55.0, 55.0, 55.0, 55.0, 0.0, 0.0, 0.0, 0.0]
+damping: [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0,
+          2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0]
+# 命令域（交付 docs/entry_exit.md）：只接受 cmd=(vx,0,0)，训练/验收
+# vx in [0.45,0.55]。vy/wz 合同锁死为 0（转向/侧移/倒车未声明、未验收）。
+# vx_limit 是控制器接受的上界；command_vx 是发布端实际喂给策略的固定前向
+# 命令（见下面的说明）。
+vx_limit: 0.55
+vy_limit: 0.0
+wz_limit: 0.0
+# 发布端固定前向命令。为什么不用摇杆线性映射：训练只采样 vx∈[0.45,0.55]
+# 并在 env 侧把 |vx,vy|<=0.2 归零，中间档位（0.2–0.45）从未训练过。现场
+# 因此只给两个点：B 后 1.2 s 静置（cmd=0，与交付回放带 settle 段一致）→
+# 之后固定 0.50 m/s 前进；松杆不会改变命令（避免落到未训练档位）。
+command_vx: 0.50
+# 部署层倾角保护：projected_gravity_z > -0.5 == 倾斜 60°
+# （docs/entry_exit.md §2 失败定义）。策略本身无内部急停。
+fall_gravity_z: -0.5
+# 部署层轮 dq_target 外限。交付 ONNX 图内已按 0.65 m/s 钳位
+# （|a_wheel|<=0.7558 -> 7.558 rad/s），8.0 只是"图已被改动"的断言。
+# 编译期常量 WheelFieldCap，由启动 audit 断言；此 yaml 值仅作文档。
+wheel_field_cap: 8.0
+# 部署层命令超时：本策略不用摇杆命令（固定 command_vx），保留该字段以与
+# 其他部署一致；200 ms 无新遥控帧仍由共享发布端强制零命令。
+remote_timeout_ms: 200

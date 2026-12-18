@@ -1,0 +1,636 @@
+{
+ "source": "/home/robot/as2w-flatstep-kd1-orig-20261209/env.yaml",
+ "source_sha256": "ec7279b30b288e5ca9b66b0a7820fea42bd9d78341f5c03af5619a505f348ce1",
+ "task": "RobotLab-Isaac-Velocity-Flat-Unitree-AS2W-v0",
+ "policy_obs_terms_in_order": [
+  {
+   "term": "base_ang_vel",
+   "func": "isaaclab.envs.mdp.observations:base_ang_vel",
+   "scale": 0.25,
+   "noise": {
+    "func": "isaaclab.utils.noise.noise_model:uniform_noise",
+    "operation": "add",
+    "n_min": -0.2,
+    "n_max": 0.2
+   },
+   "slice": [
+    0,
+    3
+   ],
+   "dim": 3,
+   "joint_names": null
+  },
+  {
+   "term": "projected_gravity",
+   "func": "isaaclab.envs.mdp.observations:projected_gravity",
+   "scale": 1.0,
+   "noise": {
+    "func": "isaaclab.utils.noise.noise_model:uniform_noise",
+    "operation": "add",
+    "n_min": -0.05,
+    "n_max": 0.05
+   },
+   "slice": [
+    3,
+    6
+   ],
+   "dim": 3,
+   "joint_names": null
+  },
+  {
+   "term": "velocity_commands",
+   "func": "isaaclab.envs.mdp.observations:generated_commands",
+   "scale": 1.0,
+   "noise": null,
+   "slice": [
+    6,
+    9
+   ],
+   "dim": 3,
+   "joint_names": null
+  },
+  {
+   "term": "joint_pos",
+   "func": "robot_lab.tasks.manager_based.locomotion.velocity.mdp.observations:joint_pos_rel_without_wheel",
+   "scale": 1.0,
+   "noise": {
+    "func": "isaaclab.utils.noise.noise_model:uniform_noise",
+    "operation": "add",
+    "n_min": -0.01,
+    "n_max": 0.01
+   },
+   "slice": [
+    9,
+    25
+   ],
+   "dim": 16,
+   "joint_names": [
+    "FL_hip",
+    "FL_thigh",
+    "FL_calf",
+    "FR_hip",
+    "FR_thigh",
+    "FR_calf",
+    "RL_hip",
+    "RL_thigh",
+    "RL_calf",
+    "RR_hip",
+    "RR_thigh",
+    "RR_calf",
+    "FL_foot",
+    "FR_foot",
+    "RL_foot",
+    "RR_foot"
+   ]
+  },
+  {
+   "term": "joint_vel",
+   "func": "isaaclab.envs.mdp.observations:joint_vel_rel",
+   "scale": 0.05,
+   "noise": {
+    "func": "isaaclab.utils.noise.noise_model:uniform_noise",
+    "operation": "add",
+    "n_min": -1.5,
+    "n_max": 1.5
+   },
+   "slice": [
+    25,
+    41
+   ],
+   "dim": 16,
+   "joint_names": [
+    "FL_hip",
+    "FL_thigh",
+    "FL_calf",
+    "FR_hip",
+    "FR_thigh",
+    "FR_calf",
+    "RL_hip",
+    "RL_thigh",
+    "RL_calf",
+    "RR_hip",
+    "RR_thigh",
+    "RR_calf",
+    "FL_foot",
+    "FR_foot",
+    "RL_foot",
+    "RR_foot"
+   ]
+  },
+  {
+   "term": "actions",
+   "func": "isaaclab.envs.mdp.observations:last_action",
+   "scale": 1.0,
+   "noise": null,
+   "slice": [
+    41,
+    57
+   ],
+   "dim": 16,
+   "joint_names": null
+  }
+ ],
+ "policy_obs_total_dim": 57,
+ "obs57_columns": [
+  {
+   "index": 0,
+   "term": "base_ang_vel",
+   "channel": "gyro body x,y,z [0]",
+   "scale": 0.25
+  },
+  {
+   "index": 1,
+   "term": "base_ang_vel",
+   "channel": "gyro body x,y,z [1]",
+   "scale": 0.25
+  },
+  {
+   "index": 2,
+   "term": "base_ang_vel",
+   "channel": "gyro body x,y,z [2]",
+   "scale": 0.25
+  },
+  {
+   "index": 3,
+   "term": "projected_gravity",
+   "channel": "projected gravity body [0]",
+   "scale": 1.0
+  },
+  {
+   "index": 4,
+   "term": "projected_gravity",
+   "channel": "projected gravity body [1]",
+   "scale": 1.0
+  },
+  {
+   "index": 5,
+   "term": "projected_gravity",
+   "channel": "projected gravity body [2]",
+   "scale": 1.0
+  },
+  {
+   "index": 6,
+   "term": "velocity_commands",
+   "channel": "vx",
+   "scale": 1.0
+  },
+  {
+   "index": 7,
+   "term": "velocity_commands",
+   "channel": " vy",
+   "scale": 1.0
+  },
+  {
+   "index": 8,
+   "term": "velocity_commands",
+   "channel": " wz command (AFTER envelope clamp; kd1 deploy: raw command)",
+   "scale": 1.0
+  },
+  {
+   "index": 9,
+   "term": "joint_pos",
+   "channel": "q(FL_hip) - default",
+   "scale": 1.0
+  },
+  {
+   "index": 10,
+   "term": "joint_pos",
+   "channel": "q(FL_thigh) - default",
+   "scale": 1.0
+  },
+  {
+   "index": 11,
+   "term": "joint_pos",
+   "channel": "q(FL_calf) - default",
+   "scale": 1.0
+  },
+  {
+   "index": 12,
+   "term": "joint_pos",
+   "channel": "q(FR_hip) - default",
+   "scale": 1.0
+  },
+  {
+   "index": 13,
+   "term": "joint_pos",
+   "channel": "q(FR_thigh) - default",
+   "scale": 1.0
+  },
+  {
+   "index": 14,
+   "term": "joint_pos",
+   "channel": "q(FR_calf) - default",
+   "scale": 1.0
+  },
+  {
+   "index": 15,
+   "term": "joint_pos",
+   "channel": "q(RL_hip) - default",
+   "scale": 1.0
+  },
+  {
+   "index": 16,
+   "term": "joint_pos",
+   "channel": "q(RL_thigh) - default",
+   "scale": 1.0
+  },
+  {
+   "index": 17,
+   "term": "joint_pos",
+   "channel": "q(RL_calf) - default",
+   "scale": 1.0
+  },
+  {
+   "index": 18,
+   "term": "joint_pos",
+   "channel": "q(RR_hip) - default",
+   "scale": 1.0
+  },
+  {
+   "index": 19,
+   "term": "joint_pos",
+   "channel": "q(RR_thigh) - default",
+   "scale": 1.0
+  },
+  {
+   "index": 20,
+   "term": "joint_pos",
+   "channel": "q(RR_calf) - default",
+   "scale": 1.0
+  },
+  {
+   "index": 21,
+   "term": "joint_pos",
+   "channel": "0 (wheel pos structurally zeroed)",
+   "scale": 1.0
+  },
+  {
+   "index": 22,
+   "term": "joint_pos",
+   "channel": "0 (wheel pos structurally zeroed)",
+   "scale": 1.0
+  },
+  {
+   "index": 23,
+   "term": "joint_pos",
+   "channel": "0 (wheel pos structurally zeroed)",
+   "scale": 1.0
+  },
+  {
+   "index": 24,
+   "term": "joint_pos",
+   "channel": "0 (wheel pos structurally zeroed)",
+   "scale": 1.0
+  },
+  {
+   "index": 25,
+   "term": "joint_vel",
+   "channel": "dq(FL_hip) * 0.05",
+   "scale": 0.05
+  },
+  {
+   "index": 26,
+   "term": "joint_vel",
+   "channel": "dq(FL_thigh) * 0.05",
+   "scale": 0.05
+  },
+  {
+   "index": 27,
+   "term": "joint_vel",
+   "channel": "dq(FL_calf) * 0.05",
+   "scale": 0.05
+  },
+  {
+   "index": 28,
+   "term": "joint_vel",
+   "channel": "dq(FR_hip) * 0.05",
+   "scale": 0.05
+  },
+  {
+   "index": 29,
+   "term": "joint_vel",
+   "channel": "dq(FR_thigh) * 0.05",
+   "scale": 0.05
+  },
+  {
+   "index": 30,
+   "term": "joint_vel",
+   "channel": "dq(FR_calf) * 0.05",
+   "scale": 0.05
+  },
+  {
+   "index": 31,
+   "term": "joint_vel",
+   "channel": "dq(RL_hip) * 0.05",
+   "scale": 0.05
+  },
+  {
+   "index": 32,
+   "term": "joint_vel",
+   "channel": "dq(RL_thigh) * 0.05",
+   "scale": 0.05
+  },
+  {
+   "index": 33,
+   "term": "joint_vel",
+   "channel": "dq(RL_calf) * 0.05",
+   "scale": 0.05
+  },
+  {
+   "index": 34,
+   "term": "joint_vel",
+   "channel": "dq(RR_hip) * 0.05",
+   "scale": 0.05
+  },
+  {
+   "index": 35,
+   "term": "joint_vel",
+   "channel": "dq(RR_thigh) * 0.05",
+   "scale": 0.05
+  },
+  {
+   "index": 36,
+   "term": "joint_vel",
+   "channel": "dq(RR_calf) * 0.05",
+   "scale": 0.05
+  },
+  {
+   "index": 37,
+   "term": "joint_vel",
+   "channel": "dq(FL_foot) * 0.05",
+   "scale": 0.05
+  },
+  {
+   "index": 38,
+   "term": "joint_vel",
+   "channel": "dq(FR_foot) * 0.05",
+   "scale": 0.05
+  },
+  {
+   "index": 39,
+   "term": "joint_vel",
+   "channel": "dq(RL_foot) * 0.05",
+   "scale": 0.05
+  },
+  {
+   "index": 40,
+   "term": "joint_vel",
+   "channel": "dq(RR_foot) * 0.05",
+   "scale": 0.05
+  },
+  {
+   "index": 41,
+   "term": "actions",
+   "channel": "last raw action [FL_hip]",
+   "scale": 1.0
+  },
+  {
+   "index": 42,
+   "term": "actions",
+   "channel": "last raw action [FL_thigh]",
+   "scale": 1.0
+  },
+  {
+   "index": 43,
+   "term": "actions",
+   "channel": "last raw action [FL_calf]",
+   "scale": 1.0
+  },
+  {
+   "index": 44,
+   "term": "actions",
+   "channel": "last raw action [FR_hip]",
+   "scale": 1.0
+  },
+  {
+   "index": 45,
+   "term": "actions",
+   "channel": "last raw action [FR_thigh]",
+   "scale": 1.0
+  },
+  {
+   "index": 46,
+   "term": "actions",
+   "channel": "last raw action [FR_calf]",
+   "scale": 1.0
+  },
+  {
+   "index": 47,
+   "term": "actions",
+   "channel": "last raw action [RL_hip]",
+   "scale": 1.0
+  },
+  {
+   "index": 48,
+   "term": "actions",
+   "channel": "last raw action [RL_thigh]",
+   "scale": 1.0
+  },
+  {
+   "index": 49,
+   "term": "actions",
+   "channel": "last raw action [RL_calf]",
+   "scale": 1.0
+  },
+  {
+   "index": 50,
+   "term": "actions",
+   "channel": "last raw action [RR_hip]",
+   "scale": 1.0
+  },
+  {
+   "index": 51,
+   "term": "actions",
+   "channel": "last raw action [RR_thigh]",
+   "scale": 1.0
+  },
+  {
+   "index": 52,
+   "term": "actions",
+   "channel": "last raw action [RR_calf]",
+   "scale": 1.0
+  },
+  {
+   "index": 53,
+   "term": "actions",
+   "channel": "last raw action [FL_foot]",
+   "scale": 1.0
+  },
+  {
+   "index": 54,
+   "term": "actions",
+   "channel": "last raw action [FR_foot]",
+   "scale": 1.0
+  },
+  {
+   "index": 55,
+   "term": "actions",
+   "channel": "last raw action [RL_foot]",
+   "scale": 1.0
+  },
+  {
+   "index": 56,
+   "term": "actions",
+   "channel": "last raw action [RR_foot]",
+   "scale": 1.0
+  }
+ ],
+ "actions": {
+  "joint_pos": {
+   "joint_names": [
+    "FL_hip",
+    "FL_thigh",
+    "FL_calf",
+    "FR_hip",
+    "FR_thigh",
+    "FR_calf",
+    "RL_hip",
+    "RL_thigh",
+    "RL_calf",
+    "RR_hip",
+    "RR_thigh",
+    "RR_calf"
+   ],
+   "dim": 12,
+   "scale": {
+    ".*_hip": 0.125,
+    "^(?!.*_hip).*": 0.25
+   },
+   "offset": 0.0,
+   "use_default_offset": true,
+   "clip": {
+    ".*": [
+     -100.0,
+     100.0
+    ]
+   },
+   "class_type": "isaaclab.envs.mdp.actions.joint_actions:JointPositionAction"
+  },
+  "joint_vel": {
+   "joint_names": [
+    "FL_foot",
+    "FR_foot",
+    "RL_foot",
+    "RR_foot"
+   ],
+   "dim": 4,
+   "scale": 5.0,
+   "offset": 0.0,
+   "use_default_offset": true,
+   "clip": {
+    ".*": [
+     -100.0,
+     100.0
+    ]
+   },
+   "class_type": "isaaclab.envs.mdp.actions.joint_actions:JointVelocityAction"
+  },
+  "concatenation_order": [
+   "joint_pos(12)",
+   "joint_vel(4)"
+  ],
+  "policy_action_order": [
+   "FL_hip",
+   "FL_thigh",
+   "FL_calf",
+   "FR_hip",
+   "FR_thigh",
+   "FR_calf",
+   "RL_hip",
+   "RL_thigh",
+   "RL_calf",
+   "RR_hip",
+   "RR_thigh",
+   "RR_calf",
+   "FL_foot",
+   "FR_foot",
+   "RL_foot",
+   "RR_foot"
+  ],
+  "raw_action_range": [
+   -100.0,
+   100.0
+  ]
+ },
+ "init_state": {
+  "pos": [
+   0.0,
+   0.0,
+   0.45
+  ],
+  "joint_pos": {
+   "FL_hip": -0.15,
+   "FR_hip": 0.15,
+   "RL_hip": -0.15,
+   "RR_hip": 0.15,
+   "FL_thigh": 0.6,
+   "FR_thigh": 0.6,
+   "RL_thigh": 0.6,
+   "RR_thigh": 0.6,
+   "FL_calf": -1.2,
+   "FR_calf": -1.2,
+   "RL_calf": -1.2,
+   "RR_calf": -1.2,
+   "FL_foot": 0.0,
+   "FR_foot": 0.0,
+   "RL_foot": 0.0,
+   "RR_foot": 0.0
+  },
+  "joint_vel": {
+   ".*": 0.0
+  }
+ },
+ "command_ranges": {
+  "lin_vel_x": [
+   -1.6,
+   1.6
+  ],
+  "lin_vel_y": [
+   -0.6,
+   0.6
+  ],
+  "ang_vel_z": [
+   -1.6,
+   1.6
+  ],
+  "heading": [
+   -3.141592653589793,
+   3.141592653589793
+  ]
+ },
+ "heading_command": true,
+ "heading_control_stiffness": 0.5,
+ "rel_standing_envs": 0.2,
+ "rel_heading_envs": 1.0,
+ "debug_vis": true,
+ "resampling_time_range_s": [
+  10.0,
+  10.0
+ ],
+ "obs_noise_training_only": {
+  "base_ang_vel": {
+   "func": "isaaclab.utils.noise.noise_model:uniform_noise",
+   "operation": "add",
+   "n_min": -0.2,
+   "n_max": 0.2
+  },
+  "projected_gravity": {
+   "func": "isaaclab.utils.noise.noise_model:uniform_noise",
+   "operation": "add",
+   "n_min": -0.05,
+   "n_max": 0.05
+  },
+  "joint_pos": {
+   "func": "isaaclab.utils.noise.noise_model:uniform_noise",
+   "operation": "add",
+   "n_min": -0.01,
+   "n_max": 0.01
+  },
+  "joint_vel": {
+   "func": "isaaclab.utils.noise.noise_model:uniform_noise",
+   "operation": "add",
+   "n_min": -1.5,
+   "n_max": 1.5
+  }
+ }
+}
