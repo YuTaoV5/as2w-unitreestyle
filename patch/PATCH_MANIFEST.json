@@ -1,0 +1,77 @@
+{
+  "clone_root": "/home/robot/as2w-quiet-flat-20261210/robot_lab_quiet",
+  "assets_data": {
+    "symlink": "/home/robot/as2w-quiet-flat-20261210/robot_lab_quiet/robot_lab/assets/data",
+    "target": "/home/robot/robotlab-p3-20261208/source/robot_lab/robot_lab/assets/data",
+    "is_symlink": true
+  },
+  "task_id": "RobotLab-Isaac-Velocity-Flat-Quiet-Unitree-AS2W-v0",
+  "files": [
+    {
+      "path": "/home/robot/as2w-quiet-flat-20261210/robot_lab_quiet/robot_lab/tasks/manager_based/locomotion/velocity/config/wheeled/unitree_as2w/quiet.py",
+      "bytes": 12414,
+      "sha256": "c25f22be3e07350ea9e0ca0b28362036c3e1aa2773a5a7906fc2cde26d1abc10"
+    },
+    {
+      "path": "/home/robot/as2w-quiet-flat-20261210/robot_lab_quiet/robot_lab/tasks/manager_based/locomotion/velocity/config/wheeled/unitree_as2w/quiet_env_cfg.py",
+      "bytes": 8209,
+      "sha256": "eef40fa3a91a20f65035a7f6b43f159a6bf9c443f9ca444b1b011296a0a4f4b7"
+    },
+    {
+      "path": "/home/robot/as2w-quiet-flat-20261210/robot_lab_quiet/robot_lab/tasks/manager_based/locomotion/velocity/config/wheeled/unitree_as2w/quiet_balanced_env_cfg.py",
+      "bytes": 2479,
+      "sha256": "6be200f82dca21178158a4b5743a15895816d2fbcebeffdb5596d96c5a7b7953"
+    },
+    {
+      "path": "/home/robot/as2w-quiet-flat-20261210/robot_lab_quiet/robot_lab/tasks/manager_based/locomotion/velocity/config/wheeled/unitree_as2w/quiet_balancedlift_env_cfg.py",
+      "bytes": 3279,
+      "sha256": "963ab7e27ced5ef504cd4bf9a16f1f92d5d43d3e0c8c62c5fb7f30fd756651c0"
+    },
+    {
+      "path": "/home/robot/as2w-quiet-flat-20261210/robot_lab_quiet/robot_lab/tasks/manager_based/locomotion/velocity/config/wheeled/unitree_as2w/quiet_impact_env_cfg.py",
+      "bytes": 2472,
+      "sha256": "af6f7baece730699e4a3f1bd8d63fdad69fd8aa6ce7a440bd7d80d2847ed63a8"
+    },
+    {
+      "path": "/home/robot/as2w-quiet-flat-20261210/robot_lab_quiet/robot_lab/tasks/manager_based/locomotion/velocity/config/wheeled/unitree_as2w/quiet_nolift_env_cfg.py",
+      "bytes": 5339,
+      "sha256": "3cf32fad601cf13cce5470d34fb2bc3b8d9704110b063c87f4db1cd1f863ef44"
+    },
+    {
+      "path": "/home/robot/as2w-quiet-flat-20261210/robot_lab_quiet/robot_lab/tasks/manager_based/locomotion/velocity/config/wheeled/unitree_as2w/quiet_slow_env_cfg.py",
+      "bytes": 5927,
+      "sha256": "6fc4d459709cfbf8eb4c15a1a3a0ee5b48aa7543c662fadfca4f240f5dab5a28"
+    },
+    {
+      "path": "/home/robot/as2w-quiet-flat-20261210/robot_lab_quiet/robot_lab/tasks/manager_based/locomotion/velocity/config/wheeled/unitree_as2w/slow_command.py",
+      "bytes": 1736,
+      "sha256": "9136864e68a7adb7343377e7a79ea6e62bf0296bd71bbdcf361aa73875cbcb75"
+    },
+    {
+      "path": "/home/robot/as2w-quiet-flat-20261210/robot_lab_quiet/robot_lab/tasks/manager_based/locomotion/velocity/config/wheeled/unitree_as2w/acoustic.py",
+      "bytes": 11881,
+      "sha256": "21db8ea5a09d8c29577f055ddcbb371cce9c5e77b5de647077e333ab758a30bd"
+    },
+    {
+      "path": "/home/robot/as2w-quiet-flat-20261210/robot_lab_quiet/robot_lab/tasks/manager_based/locomotion/velocity/config/wheeled/unitree_as2w/quiet_acoustic_env_cfg.py",
+      "bytes": 9165,
+      "sha256": "ae8e52d07d68a3f76d073910f31d9b7426f0c93b7265511714890e2168b56b63"
+    },
+    {
+      "path": "/home/robot/as2w-quiet-flat-20261210/robot_lab_quiet/robot_lab/tasks/manager_based/locomotion/velocity/config/wheeled/unitree_as2w/quiet_floor_env_cfg.py",
+      "bytes": 2412,
+      "sha256": "5f6c5aeedb43d215a690ffaa6db2315768fea5580becdd23b4485abbb663090d"
+    },
+    {
+      "path": "/home/robot/as2w-quiet-flat-20261210/robot_lab_quiet/robot_lab/tasks/manager_based/locomotion/velocity/config/wheeled/unitree_as2w/agents/rsl_rl_ppo_quiet_cfg.py",
+      "bytes": 941,
+      "sha256": "4025b7656a959b698ed3df33661f3316b77f5362ad2168004134f2fce38a9c0c"
+    },
+    {
+      "path": "/home/robot/as2w-quiet-flat-20261210/robot_lab_quiet/robot_lab/tasks/manager_based/locomotion/velocity/config/wheeled/unitree_as2w/__init__.py",
+      "bytes": 38715,
+      "sha256": "8f5c40e39bb8dc9b1040308bcd35fa3717bd94d7781eb5d67e3f0b50842f24ea",
+      "status": "registered"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -uo pipefail
+export OMNI_KIT_ACCEPT_EULA=YES
+export PYTHONPATH=/home/robot/as2w-quiet-flat-20261210/robot_lab_quiet
+cd /home/robot/as2w-quiet-flat-20261210/run/calib_v1
+/home/robot/IsaacLab/.venv/bin/python /home/robot/as2w-quiet-flat-20261210/patch/quiet_train.py \
+  --rl_library rsl_rl \
+  --task RobotLab-Isaac-Velocity-Flat-Quiet-Unitree-AS2W-v0 \
+  --num_envs 1024 --max_iterations 60 \
+  --checkpoint /home/robot/as2w-archive-kd1-20261210/training/as2w-flatstep-kd1-orig-20261209/model_6800.pt \
+  --seed 123 --run_name calib_v1 --logger tensorboard --device cuda:0 \
+  > calib.log 2>&1
+echo "CALIB_RC=$?" >> calib.log

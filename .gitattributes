@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.cmd -text
+*.bat -text
+*.pt binary
+*.npz binary
+*.mp4 binary
+*.png binary
+*.onnx binary
+*.tar.gz binary
+*.STL binary

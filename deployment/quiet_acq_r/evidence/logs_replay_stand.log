@@ -1,0 +1,6 @@
+QUIET_ACQ_R_TAPE_PARITY frames=60 skipped=0
+  (tape raw_action16 vs ONNX(clean) = 0.000e+00 -- the tape action was produced from the NOISY obs; informational)
+  obs    max|d| = 1.099e-07  (threshold 1e-5)  worst frame 9
+  action max|d| = 3.278e-07  (threshold 1e-5)  worst frame 14
+  target max|d| = 1.252e-06  (threshold 1e-5, float32 rounding)
+QUIET_ACQ_R_TAPE_PARITY PASS

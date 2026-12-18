@@ -1,0 +1,35 @@
+# AS2-W factorystand: fixed stand-up controller contract (2026-11-23).
+#
+# The rise itself is fixed in the publisher (compile-time): the measured
+# factory ai_stand_up tape at legs kp=200/kd=4, wheels kp=0/kd=0.5, on the
+# factory stand pose (hip +-0.15, thigh +0.60, calf -1.20 model coords).
+# Only the END gains of the B-triggered blend are configurable here (or at the
+# command line with --stand-target-kp/--stand-target-kd).
+policy_id: AS2W_FACTORY_STAND-20261123
+model_version: AS2W_FACTORY_STAND-20261123
+# BY-TYPE joint order, identical to every other policy in this tree.
+joint_names: [FL_hip, FR_hip, RL_hip, RR_hip,
+              FL_thigh, FR_thigh, RL_thigh, RR_thigh,
+              FL_calf, FR_calf, RL_calf, RR_calf,
+              FL_foot, FR_foot, RL_foot, RR_foot]
+# Not used by the stand FSM (no policy). Kept at the T2 training pose so the
+# file stays comparable with the other contracts.
+default_joint_pos: [0.0, 0.0, 0.0, 0.0,
+                    0.8, 0.8, 0.8, 0.8,
+                    -1.6, -1.6, -1.6, -1.6,
+                    0.0, 0.0, 0.0, 0.0]
+# Rise PD = measured factory ai_stand_up (must match exactly; load_config
+# rejects anything else). Wheels are velocity-mode 0/0.5.
+stiffness: [200.0, 200.0, 200.0, 200.0, 200.0, 200.0, 200.0, 200.0,
+            200.0, 200.0, 200.0, 200.0, 0.0, 0.0, 0.0, 0.0]
+damping: [4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0,
+          4.0, 4.0, 4.0, 4.0, 0.5, 0.5, 0.5, 0.5]
+step_dt: 0.02
+# No command channel; the values only keep the shared envelope plumbing happy.
+vx_limit: 0.2
+wz_limit: 0.2
+# === Configurable interface: final FixedStand leg PD after the B blend ===
+# Default is the audited 55/2 standing contract. Allowed ranges:
+#   stand_target_kp in (0, 300], stand_target_kd in [0, 10].
+stand_target_kp: 55.0
+stand_target_kd: 2.0

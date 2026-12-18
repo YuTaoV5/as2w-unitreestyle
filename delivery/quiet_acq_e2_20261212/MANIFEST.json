@@ -1,0 +1,153 @@
+{
+  "schema": "as2w-deploy-package/1",
+  "created_at": "2026-12-12T12:30:00",
+  "created_by": "lead",
+  "policy_id": "quiet_acq_e2",
+  "display_name": "quiet_acoustic_e2 (静音档 A+B+E+E2)",
+  "deploy_name": "quiet_acq_e2",
+  "package_status": "DRY_RUN_ONLY",
+  "policy_status_reason": "new weight under an unchanged contract: the C++ chain (parity tape / x86 build / CTest / audit) and any real-robot check have NOT been run.  Per the fsall16_kd1 deploy.yaml rule a new weight is a new policy revision, so motion is not allowed from this package.",
+  "model": {
+    "path": "models/quiet_acq_e2/policy.onnx",
+    "sha256": "9aba0f54a612eef16b2759a5abb458ea8c2c738a2688b1e90755847f731c2c85",
+    "bytes": 785078,
+    "deploy_yaml": "models/quiet_acq_e2/deploy.yaml",
+    "model_version": "as2w-quiet-acoustic-e2-20261212",
+    "obs_size": 57,
+    "act_size": 16
+  },
+  "contract": {
+    "changed_vs_fsall16_kd1": false,
+    "note": "57 obs / 16 act, by-type joint order, official stance, leg kp55/kd2, wheel kp0/kd1, action scales, fall detector, remote timeout: identical."
+  },
+  "envelope": {
+    "vx": 0.8,
+    "vy": 0.45,
+    "wz": 0.8,
+    "note": "validated in MuJoCo; NOT the 1.6/0.6/1.6 speed-up envelope"
+  },
+  "provenance": {
+    "base_weight": "fsall16_kd1 model_6800.pt",
+    "base_sha256": "010ce1600a4df19724ccc25fd3f72fd168a00e8d12644860e02cda2ee31d2384",
+    "stage_a": {
+      "task": "RobotLab-Isaac-Velocity-Flat-AcousticQuiet-Unitree-AS2W-v0",
+      "iters": 400,
+      "envelope": {
+        "vx": 0.4,
+        "vy": 0.3,
+        "wz": 0.5
+      }
+    },
+    "stage_b": {
+      "task": "RobotLab-Isaac-Velocity-Flat-AcousticSpeed-Unitree-AS2W-v0",
+      "iters": 400,
+      "envelope": {
+        "vx": 0.8,
+        "vy": 0.45,
+        "wz": 0.8
+      }
+    },
+    "stage_e": {
+      "task": "RobotLab-Isaac-Velocity-Flat-AcousticLat-Unitree-AS2W-v0",
+      "iters": 400,
+      "note": "tracking hinge lateral band 0.12 -> 0.07"
+    },
+    "stage_e2": {
+      "task": "RobotLab-Isaac-Velocity-Flat-AcousticLat-Unitree-AS2W-v0",
+      "iters": 800,
+      "note": "resume of stage E; this is the shipped weight"
+    },
+    "train_configs": [
+      "evidence/training/stageA_env.yaml",
+      "evidence/training/stageB_env.yaml"
+    ]
+  },
+  "gates": {
+    "onnx_export_selfcheck": {
+      "status": "passed",
+      "detail": "max|d|=5.72e-06 over 256 frames"
+    },
+    "export_vs_shipped_onnx_path": {
+      "status": "passed",
+      "detail": "the exporter reproduces the fsall16_kd1 policy.onnx bit-exactly (max|d|=0.0)"
+    },
+    "mujoco_sim2sim": {
+      "status": "passed",
+      "file": "evidence/mujoco_audit.json",
+      "scenarios": [
+        "stand",
+        "fwd 0.3",
+        "fwd 0.5",
+        "turn 0.5",
+        "lateral 0.4"
+      ]
+    },
+    "capability_envelope": {
+      "status": "passed",
+      "file": "evidence/envelope_sweep.json"
+    },
+    "acoustic_model": {
+      "status": "model_only",
+      "file": "evidence/acoustic_eval.json",
+      "detail": "three-channel proxy, coefficients NOT calibrated to a sound level meter"
+    },
+    "cpp_build_candidate": {
+      "status": "passed",
+      "detail": "controller + offline replay built with gcc 13.3 / cmake 3.28 / ORT 1.23.2 / yaml-cpp 0.8",
+      "file": "evidence/cpp_parity_build.log"
+    },
+    "cpp_parity_tape": {
+      "status": "passed",
+      "detail": "stand tape: obs 1.10e-07 / act 3.73e-07 / tgt 1.13e-06; commanded-envelope tape (225 frames): obs 1.19e-07 / act 6.56e-07 / tgt 3.34e-06",
+      "file": "evidence/cpp_parity_replay.log",
+      "file_commanded": "evidence/cpp_parity_replay_rollout.log",
+      "tape_stand": "evidence/cpp_parity_tape_stand.csv",
+      "tape_commanded": "evidence/cpp_parity_tape_rollout.csv",
+      "source_delta": "evidence/cpp_parity_source_delta.diff"
+    },
+    "x86_build": {
+      "status": "passed",
+      "detail": "FULL tree built incl. the field publisher (unitree_sdk2 built from source; ORT 1.23.2)",
+      "file": "evidence/cpp_full_build.log",
+      "binary_sha256": "8e364ad9f5cedefa7f63ee036c5ef05f15a02dce38b5bb50c75eed8a472aae60",
+      "binary": "deploy/robots/as2w/fsall16_kd1/as2w_fsall16_kd1_publish"
+    },
+    "x86_ctest": {
+      "status": "passed",
+      "detail": "1/1 fsall16_kd1-startup-audit",
+      "file": "evidence/cpp_ctest_audit.log"
+    },
+    "x86_audit": {
+      "status": "passed",
+      "detail": "AS2W_FSALL16_KD1 AUDIT PASS + FACTORY-STAND + GUARD INJECTION PASS, offline (see log)",
+      "file": "evidence/cpp_ctest_audit.log"
+    },
+    "real_robot": {
+      "status": "not_run"
+    },
+    "acoustic_calibration": {
+      "status": "not_run",
+      "detail": "needs a sound level meter; see report Sec. 11.5"
+    }
+  },
+  "offline_chain": "complete",
+  "motion_gate": "closed",
+  "evidence": [
+    "evidence/mujoco_audit.json",
+    "evidence/envelope_sweep.json",
+    "evidence/envelope.png",
+    "evidence/acoustic_eval.json",
+    "evidence/acoustic_bar.png",
+    "evidence/报告-静音平地策略-奖励设计与续训.md"
+  ],
+  "alternates": {
+    "quiet_acq_b": "alternates/quiet_acq_b/policy.onnx （组合命令更静音、横移更弱）"
+  },
+  "notes": [
+    "package_status=DRY_RUN_ONLY: the OFFLINE chain now passes end to end (export / sim2sim / envelope / build / ctest / audit / parity x2), but the weight has never been on hardware and the acoustic model is uncalibrated, so motion is not released by this package.",
+    "The deploy team must still run their own receive-check, dry-run and field acceptance before requesting motion.",
+    "The contract is unchanged, so the existing C++ deploy tree applies -- but the weight is a new revision.",
+    "Acoustic dB figures are relative model estimates, not SPL.",
+    "Envelope is 0.8/0.45/0.8; the yaml hard limits are set to these values."
+  ]
+}

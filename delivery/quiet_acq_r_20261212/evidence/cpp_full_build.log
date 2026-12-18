@@ -1,0 +1,23 @@
+[  6%] Building CXX object CMakeFiles/as2w_policy.dir/src/policy.cpp.o
+[ 12%] Building CXX object deploy/robots/as2w/fsall16_kd1/CMakeFiles/as2w_fsall16_kd1_publish.dir/fsall16_kd1_controller.cpp.o
+[ 18%] Building CXX object deploy/robots/as2w/fsall16_kd1/CMakeFiles/as2w_fsall16_kd1_publish.dir/__/common/as2w_publish.cpp.o
+[ 25%] Building CXX object deploy/robots/as2w/fsall16_kd1/CMakeFiles/as2w_fsall16_kd1_replay.dir/fsall16_kd1_replay.cpp.o
+[ 31%] Building CXX object deploy/robots/as2w/fsall16_kd1/CMakeFiles/as2w_fsall16_kd1_replay.dir/fsall16_kd1_controller.cpp.o
+[ 37%] Building CXX object deploy/robots/as2w/fsall16_kd1/CMakeFiles/as2w_fsall16_kd1_controller.dir/fsall16_kd1_controller.cpp.o
+[ 43%] Linking CXX static library libas2w_policy.a
+[ 43%] Built target as2w_policy
+[ 62%] Building CXX object CMakeFiles/as2w_deploy.dir/src/main.cpp.o
+[ 62%] Building CXX object CMakeFiles/as2w_bench.dir/src/benchmark.cpp.o
+[ 62%] Building CXX object CMakeFiles/as2w_controller_test.dir/src/controller_test.cpp.o
+[ 68%] Linking CXX executable as2w_controller_test
+[ 68%] Built target as2w_controller_test
+[ 75%] Linking CXX executable as2w_deploy
+[ 81%] Linking CXX executable as2w_bench
+[ 81%] Built target as2w_deploy
+[ 81%] Built target as2w_bench
+[ 87%] Linking CXX static library libas2w_fsall16_kd1_controller.a
+[ 87%] Built target as2w_fsall16_kd1_controller
+[ 93%] Linking CXX executable as2w_fsall16_kd1_replay
+[ 93%] Built target as2w_fsall16_kd1_replay
+[100%] Linking CXX executable as2w_fsall16_kd1_publish
+[100%] Built target as2w_fsall16_kd1_publish

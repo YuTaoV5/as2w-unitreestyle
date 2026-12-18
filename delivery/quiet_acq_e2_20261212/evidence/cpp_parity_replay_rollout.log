@@ -1,0 +1,6 @@
+FSALL16_KD1_TAPE_PARITY frames=225 skipped=0
+  (tape raw_action16 vs ONNX(clean) = 0.000e+00 -- the tape action was produced from the NOISY obs; informational)
+  obs    max|d| = 1.192e-07  (threshold 1e-5)  worst frame 199
+  action max|d| = 6.557e-07  (threshold 1e-5)  worst frame 47
+  target max|d| = 3.338e-06  (threshold 1e-5, float32 rounding)
+FSALL16_KD1_TAPE_PARITY PASS

@@ -1,0 +1,121 @@
+/home/robot/IsaacLab/.venv/lib/python3.12/site-packages/gymnasium/envs/registration.py:636: UserWarning: [33mWARN: Overriding environment RobotLab-Isaac-Velocity-Flat-Quiet-Unitree-AS2W-v0 already in registry.[0m
+  logger.warn(f"Overriding environment {new_spec.id} already in registry.")
+/home/robot/IsaacLab/.venv/lib/python3.12/site-packages/gymnasium/envs/registration.py:636: UserWarning: [33mWARN: Overriding environment RobotLab-Isaac-Velocity-Flat-QuietBalanced-Unitree-AS2W-v0 already in registry.[0m
+  logger.warn(f"Overriding environment {new_spec.id} already in registry.")
+/home/robot/IsaacLab/.venv/lib/python3.12/site-packages/gymnasium/envs/registration.py:636: UserWarning: [33mWARN: Overriding environment RobotLab-Isaac-Velocity-Flat-QuietBalancedLift-Unitree-AS2W-v0 already in registry.[0m
+  logger.warn(f"Overriding environment {new_spec.id} already in registry.")
+/home/robot/IsaacLab/.venv/lib/python3.12/site-packages/gymnasium/envs/registration.py:636: UserWarning: [33mWARN: Overriding environment RobotLab-Isaac-Velocity-Flat-QuietImpact-Unitree-AS2W-v0 already in registry.[0m
+  logger.warn(f"Overriding environment {new_spec.id} already in registry.")
+/home/robot/IsaacLab/.venv/lib/python3.12/site-packages/gymnasium/envs/registration.py:636: UserWarning: [33mWARN: Overriding environment RobotLab-Isaac-Velocity-Flat-QuietNoLift-Unitree-AS2W-v0 already in registry.[0m
+  logger.warn(f"Overriding environment {new_spec.id} already in registry.")
+/home/robot/IsaacLab/.venv/lib/python3.12/site-packages/gymnasium/envs/registration.py:636: UserWarning: [33mWARN: Overriding environment RobotLab-Isaac-Velocity-Flat-QuietSlow-Unitree-AS2W-v0 already in registry.[0m
+  logger.warn(f"Overriding environment {new_spec.id} already in registry.")
+[INFO]: Parsing configuration from: robot_lab.tasks.manager_based.locomotion.velocity.config.wheeled.unitree_as2w.quiet_acoustic_env_cfg:UnitreeAS2WAcousticQuietEnvCfg
+[INFO]: Parsing configuration from: robot_lab.tasks.manager_based.locomotion.velocity.config.wheeled.unitree_as2w.agents.rsl_rl_ppo_quiet_cfg:UnitreeAS2WQuietFlatPPORunnerCfg
+
+╭─ Isaac Lab · train ────────────────────────────╮      [0m
+│ Task          RobotLab-Isaac-Velocity-Flat-Aco │      [0m
+│               usticQuiet-Unitree-AS2W-v0       │      [0m          [38;2;118;185;0m\[0m   [38;2;118;185;0m/[0m
+│ Workflow      manager-based                    │      [0m        [38;2;232;228;214m.-------.[0m
+│ RL library    rsl_rl                           │      [0m        [38;2;232;228;214m|[0m [38;2;77;217;232mo[0m   [38;2;77;217;232mo[0m [38;2;232;228;214m|[0m
+│ Physics       newton_mjwarp                    │      [0m        [38;2;232;228;214m|[0m   [38;2;232;228;214m_[0m   [38;2;232;228;214m|[0m
+│ Renderer      n/a (no camera sensors)          │      [0m        [38;2;232;228;214m'-------'[0m
+│ Visualizer    none (headless)                  │      [0m
+│ Device        cuda:0                           │      [0m[38;2;150;154;160mWelcome[0m [38;2;150;154;160mto[0m [38;2;150;154;160mIsaac[0m [38;2;150;154;160mLab[0m [38;2;150;154;160m3![0m
+│ Environments  1024                             │      [0m
+╰────────────────────────────────────────────────╯      [0m
+                                                        [0m
+
+[1/3] Launching simulation
+[INFO] Logging experiment in directory: /home/robot/as2w-quiet-flat-20261210/run/acq_a/logs/rsl_rl/unitree_as2w_flat_quiet
+Exact experiment name requested from command line: 2026-12-11_20-34-39
+[2/3] Creating environment
+Visual material specified for ground plane but no diffuse color found. Preserving the ground plane's authored material.
+I: Initializing Version 2.74.0-release.7316+gl.ec99a64b
+I: Client ID: R76FBP4X
+I: ThreadId(02) hub_client::client::Client::new Launching client mode=Shared with_cleaner=false cache_path=None cache_size=None
+I: ThreadId(03) launch self=Launcher { discovery_lock: RwLock { lock: RwLock { inner: File { fd: 53, path: "/tmp/hub-robot.lock", read: false, write: true } } }, mode: Shared, with_cleaner: false, config_file: "/tmp/hub-robot-936A72A3.config.json" } cmd="hub" "--mode=shared" "--write-config" "/tmp/hub-robot-936A72A3.config.json" "--"
+I: Not using Hub: Hub not found
+I: Successfully created S3 provider for https://omniverse-content-production.s3-us-west-2.amazonaws.com
+I: Using CloudFront http://dcb18d6mfegct.cloudfront.net/, List = No
+...
+             Episode_Reward/motor_noise: -0.9255
+           Episode_Reward/contact_noise: -0.1578
+    Episode_Reward/self_collision_noise: 0.0000
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1322
+    Metrics/base_velocity/error_vel_yaw: 0.1253
+           Episode_Termination/time_out: 0.9918
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0082
+--------------------------------------------------------------------------------
+                         Iteration time: 1.13s
+                           Time elapsed: 0:07:16
+                                    ETA: 0:00:01
+
+################################################################################
+[1m                          Learning iteration 7499/7500                          [0m 
+
+                               Run name: acq_a
+                            Total steps: 9830400 
+                       Steps per second: 21412 
+                        Collection time: 0.968s 
+                          Learning time: 0.180s 
+                        Mean value loss: 0.1369
+                    Mean surrogate loss: -0.0119
+                      Mean entropy loss: -2.5368
+                            Mean reward: 31.49
+                    Mean episode length: 989.78
+                        Mean action std: 0.21
+            Episode_Reward/lin_vel_z_l2: -0.0055
+           Episode_Reward/ang_vel_xy_l2: -0.0073
+     Episode_Reward/flat_orientation_l2: -0.0003
+          Episode_Reward/base_height_l2: -0.0001
+        Episode_Reward/joint_torques_l2: -0.0146
+            Episode_Reward/joint_acc_l2: -0.0107
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0005
+             Episode_Reward/stand_still: -0.2009
+       Episode_Reward/joint_pos_penalty: -0.1705
+       Episode_Reward/wheel_vel_penalty: -0.0324
+          Episode_Reward/action_rate_l2: -0.1356
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0130
+    Episode_Reward/track_lin_vel_xy_exp: 2.8121
+     Episode_Reward/track_ang_vel_z_exp: 1.8407
+           Episode_Reward/feet_air_time: 0.0118
+  Episode_Reward/feet_air_time_variance: -0.0988
+        Episode_Reward/feet_height_body: -0.0010
+                  Episode_Reward/upward: 0.9997
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0435
+                    Episode_Reward/tilt: -0.0852
+       Episode_Reward/wheel_action_rate: -0.2504
+            Episode_Reward/roll_penalty: -0.0007
+         Episode_Reward/hip_action_rate: -0.2376
+          Episode_Reward/step_clearance: -0.0055
+                 Episode_Reward/anomaly: -0.0000
+      Episode_Reward/wheel_lift_ceiling: -0.0103
+      Episode_Reward/wheel_impact_speed: -0.0015
+      Episode_Reward/wheel_impact_force: -0.0178
+             Episode_Reward/wheel_scrub: -0.2244
+                Episode_Reward/airborne: -0.0013
+       Episode_Reward/track_error_hinge: -1.0645
+             Episode_Reward/motor_noise: -0.8848
+           Episode_Reward/contact_noise: -0.1436
+    Episode_Reward/self_collision_noise: 0.0000
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1086
+    Metrics/base_velocity/error_vel_yaw: 0.1190
+           Episode_Termination/time_out: 0.9912
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0088
+--------------------------------------------------------------------------------
+                         Iteration time: 1.15s
+                           Time elapsed: 0:07:17
+                                    ETA: 0:00:00
+
+Training time: 447.61 seconds
+ACQ_A end 2026-12-11T12:42:15Z rc=0

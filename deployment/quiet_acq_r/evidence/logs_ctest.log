@@ -1,0 +1,8 @@
+Internal ctest changing into directory: /root/quiet_acq_r_20261214/build-quiet_acq_r
+Test project /root/quiet_acq_r_20261214/build-quiet_acq_r
+    Start 8: quiet_acq_r-startup-audit
+1/1 Test #8: quiet_acq_r-startup-audit ........   Passed    0.11 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.11 sec

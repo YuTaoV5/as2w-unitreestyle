@@ -1,0 +1,57 @@
+# QUIET ACOUSTIC flat policy (as2w-quiet-acoustic-b-20261212) -- deployment contract.
+#
+# This is a NEW POLICY REVISION of the fsall16_kd1 family: the *contract* below is
+# byte-identical to the 2026-12-06 delivery (57 obs / 16 act, by-type joint order,
+# official stance, leg kp55/kd2, wheel kp0/kd1, action scales, fall detector,
+# remote timeout).  What changed is ONLY the weight and the validated envelope:
+#
+#   * training: reward continuation of fsall16_kd1 model_6800 with a three-channel
+#     simulated acoustic objective (motor / wheel impact / link collision) plus a
+#     tracking hinge; two stages (quiet first, then speed).
+#   * envelope: validated to vx 0.8 / vy 0.45 / wz 0.8 -- NOT the 1.6/0.6/1.6 of
+#     the 2026-12-04 speed-up revision.  Do not widen without a new acceptance.
+#
+# Any change to any value below is a NEW POLICY REVISION and requires the full
+# offline chain again (parity -> sim2sim -> x86 build + audit).
+model_version: as2w-quiet-acoustic-b-20261212
+policy_file: policy.onnx
+step_dt: 0.02
+observation_size: 57
+action_size: 16
+# BY-TYPE joint order (the controller converts to the policy's by-leg order internally).
+joint_names: [FL_hip, FR_hip, RL_hip, RR_hip,
+              FL_thigh, FR_thigh, RL_thigh, RR_thigh,
+              FL_calf, FR_calf, RL_calf, RR_calf,
+              FL_foot, FR_foot, RL_foot, RR_foot]
+# Official pigeon-toe ("nei ba") stand pose: the ONE reference for obs subtraction,
+# action offset and the trained reset state.
+default_joint_pos: [-0.15, 0.15, -0.15, 0.15,
+                    0.60, 0.60, 0.60, 0.60,
+                    -1.20, -1.20, -1.20, -1.20,
+                    0.0, 0.0, 0.0, 0.0]
+# Legs kp 55 / kd 2; wheels kp 0 / kd 1.0 (velocity servo) -- UNCHANGED.
+stiffness: [55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0, 55.0,
+            55.0, 55.0, 55.0, 55.0, 0.0, 0.0, 0.0, 0.0]
+damping: [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0,
+          2.0, 2.0, 2.0, 2.0, 1.0, 1.0, 1.0, 1.0]
+# Action wrapper constants.  Leg scale: hip 0.125, thigh/calf 0.25; wheel 5.0.
+leg_scale: 0.25            # rad per unit action (thigh/calf; hip is 0.125)
+wheel_scale: 5.0           # rad/s per unit action
+wheel_target_clip: 98.47   # rad/s joint-side velocity limit
+action_clip: 100.0         # Isaac clip is +-100 => effectively no clipping
+# VALIDATED DEPLOYMENT ENVELOPE of THIS weight (MuJoCo strict asset, 2 seeds,
+# 6-8 s per scenario; see evidence/envelope_sweep.json and evidence/mujoco_audit.json).
+# Measured tracking at the limit: vx 0.8 -> 0.79, wz 0.8 -> 0.78-0.80, vy 0.45 -> 0.34-0.36.
+# Everything above these limits is OUT OF CONTRACT for this weight.
+vx_limit: 0.8
+vy_limit: 0.45
+wz_limit: 0.8
+# Deployment-layer fall detector (v9 delivered, unchanged).
+fall_gravity_z: -0.52
+# Deployment-layer command intake: 200 ms without a fresh remote frame zeroes the command.
+remote_timeout_ms: 200
+# Deployment-layer command shaper (unchanged).  NOTE: this policy is more sensitive to
+# command steps than the 2026-12-06 weight because the acoustic objective shapes the
+# landing pattern; keep the >= 0.1 s ramp.
+command_accel: [4.0, 3.0, 6.0]
+command_decel: [5.0, 3.0, 6.0]

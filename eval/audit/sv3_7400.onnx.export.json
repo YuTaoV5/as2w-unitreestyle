@@ -1,0 +1,14 @@
+{
+  "ckpt": "/home/robot/as2w-quiet-flat-20261210/run/slow_v3/logs/rsl_rl/unitree_as2w_flat_quiet/2026-12-11_18-47-08_slow_v3_resume/model_7400.pt",
+  "ckpt_iter": 7400,
+  "onnx": "/home/robot/as2w-quiet-flat-20261210/eval/audit/sv3_7400.onnx",
+  "onnx_bytes": 785078,
+  "obs_dim": 57,
+  "action_dim": 16,
+  "opset": 17,
+  "self_check": {
+    "frames": 256,
+    "max_abs": 8.58306884765625e-06,
+    "pass": true
+  }
+}

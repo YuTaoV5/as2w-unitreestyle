@@ -1,0 +1,32 @@
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /root/quiet_acq_r_20261214/build-quiet_acq_r
+gmake[2]: Warning: File '../deploy/robots/as2w/quiet_acq_r/quiet_acq_r_controller.cpp' has modification time 837769 s in the future
+gmake[2]: Warning: File '../deploy/robots/as2w/quiet_acq_r/quiet_acq_r_replay.cpp' has modification time 837769 s in the future
+gmake[2]: Warning: File '../deploy/robots/as2w/common/as2w_publish.cpp' has modification time 837769 s in the future
+[ 12%] Building CXX object CMakeFiles/as2w_policy.dir/src/policy.cpp.o
+[ 12%] Building CXX object deploy/robots/as2w/quiet_acq_r/CMakeFiles/as2w_quiet_acq_r_controller.dir/quiet_acq_r_controller.cpp.o
+[ 18%] Building CXX object deploy/robots/as2w/quiet_acq_r/CMakeFiles/as2w_quiet_acq_r_publish.dir/quiet_acq_r_controller.cpp.o
+[ 25%] Building CXX object deploy/robots/as2w/quiet_acq_r/CMakeFiles/as2w_quiet_acq_r_replay.dir/quiet_acq_r_controller.cpp.o
+[ 37%] Building CXX object deploy/robots/as2w/quiet_acq_r/CMakeFiles/as2w_quiet_acq_r_publish.dir/__/common/as2w_publish.cpp.o
+[ 37%] Building CXX object deploy/robots/as2w/quiet_acq_r/CMakeFiles/as2w_quiet_acq_r_replay.dir/quiet_acq_r_replay.cpp.o
+[ 43%] Linking CXX static library libas2w_policy.a
+[ 43%] Built target as2w_policy
+[ 50%] Building CXX object CMakeFiles/as2w_deploy.dir/src/main.cpp.o
+[ 56%] Building CXX object CMakeFiles/as2w_bench.dir/src/benchmark.cpp.o
+[ 62%] Building CXX object CMakeFiles/as2w_controller_test.dir/src/controller_test.cpp.o
+[ 68%] Linking CXX executable as2w_controller_test
+[ 68%] Built target as2w_controller_test
+[ 75%] Linking CXX executable as2w_deploy
+[ 81%] Linking CXX executable as2w_bench
+[ 81%] Built target as2w_deploy
+[ 81%] Built target as2w_bench
+[ 87%] Linking CXX static library libas2w_quiet_acq_r_controller.a
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[ 87%] Built target as2w_quiet_acq_r_controller
+[ 93%] Linking CXX executable as2w_quiet_acq_r_replay
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[ 93%] Built target as2w_quiet_acq_r_replay
+[100%] Linking CXX executable as2w_quiet_acq_r_publish
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[100%] Built target as2w_quiet_acq_r_publish

@@ -1,0 +1,9 @@
+[ 12%] Built target as2w_policy
+[ 25%] Built target as2w_fsall16_kd1_controller
+[ 31%] Building CXX object deploy/robots/as2w/fsall16_kd1/CMakeFiles/as2w_fsall16_kd1_publish.dir/__/common/as2w_publish.cpp.o
+[ 50%] Built target as2w_fsall16_kd1_replay
+[ 62%] Built target as2w_controller_test
+[ 87%] Built target as2w_deploy
+[ 87%] Built target as2w_bench
+[ 93%] Linking CXX executable as2w_fsall16_kd1_publish
+[100%] Built target as2w_fsall16_kd1_publish

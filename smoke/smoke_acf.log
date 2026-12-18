@@ -1,0 +1,382 @@
+/home/robot/IsaacLab/.venv/lib/python3.12/site-packages/gymnasium/envs/registration.py:636: UserWarning: [33mWARN: Overriding environment RobotLab-Isaac-Velocity-Flat-Quiet-Unitree-AS2W-v0 already in registry.[0m
+  logger.warn(f"Overriding environment {new_spec.id} already in registry.")
+/home/robot/IsaacLab/.venv/lib/python3.12/site-packages/gymnasium/envs/registration.py:636: UserWarning: [33mWARN: Overriding environment RobotLab-Isaac-Velocity-Flat-QuietBalanced-Unitree-AS2W-v0 already in registry.[0m
+  logger.warn(f"Overriding environment {new_spec.id} already in registry.")
+/home/robot/IsaacLab/.venv/lib/python3.12/site-packages/gymnasium/envs/registration.py:636: UserWarning: [33mWARN: Overriding environment RobotLab-Isaac-Velocity-Flat-QuietBalancedLift-Unitree-AS2W-v0 already in registry.[0m
+  logger.warn(f"Overriding environment {new_spec.id} already in registry.")
+/home/robot/IsaacLab/.venv/lib/python3.12/site-packages/gymnasium/envs/registration.py:636: UserWarning: [33mWARN: Overriding environment RobotLab-Isaac-Velocity-Flat-QuietImpact-Unitree-AS2W-v0 already in registry.[0m
+  logger.warn(f"Overriding environment {new_spec.id} already in registry.")
+/home/robot/IsaacLab/.venv/lib/python3.12/site-packages/gymnasium/envs/registration.py:636: UserWarning: [33mWARN: Overriding environment RobotLab-Isaac-Velocity-Flat-QuietNoLift-Unitree-AS2W-v0 already in registry.[0m
+  logger.warn(f"Overriding environment {new_spec.id} already in registry.")
+/home/robot/IsaacLab/.venv/lib/python3.12/site-packages/gymnasium/envs/registration.py:636: UserWarning: [33mWARN: Overriding environment RobotLab-Isaac-Velocity-Flat-QuietSlow-Unitree-AS2W-v0 already in registry.[0m
+  logger.warn(f"Overriding environment {new_spec.id} already in registry.")
+/home/robot/IsaacLab/.venv/lib/python3.12/site-packages/gymnasium/envs/registration.py:636: UserWarning: [33mWARN: Overriding environment RobotLab-Isaac-Velocity-Flat-AcousticQuiet-Unitree-AS2W-v0 already in registry.[0m
+  logger.warn(f"Overriding environment {new_spec.id} already in registry.")
+/home/robot/IsaacLab/.venv/lib/python3.12/site-packages/gymnasium/envs/registration.py:636: UserWarning: [33mWARN: Overriding environment RobotLab-Isaac-Velocity-Flat-AcousticSpeed-Unitree-AS2W-v0 already in registry.[0m
+  logger.warn(f"Overriding environment {new_spec.id} already in registry.")
+/home/robot/IsaacLab/.venv/lib/python3.12/site-packages/gymnasium/envs/registration.py:636: UserWarning: [33mWARN: Overriding environment RobotLab-Isaac-Velocity-Flat-AcousticTrack-Unitree-AS2W-v0 already in registry.[0m
+  logger.warn(f"Overriding environment {new_spec.id} already in registry.")
+[INFO]: Parsing configuration from: robot_lab.tasks.manager_based.locomotion.velocity.config.wheeled.unitree_as2w.quiet_acoustic_env_cfg:UnitreeAS2WAcousticFastEnvCfg
+[INFO]: Parsing configuration from: robot_lab.tasks.manager_based.locomotion.velocity.config.wheeled.unitree_as2w.agents.rsl_rl_ppo_quiet_cfg:UnitreeAS2WQuietFlatPPORunnerCfg
+
+╭─ Isaac Lab · train ────────────────────────────╮      [0m         [0m[38;2;118;185;0m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄[0m
+│ Task          RobotLab-Isaac-Velocity-Flat-Aco │      [0m      [0m[38;2;118;185;0m▄▄▄▛▀[0m[38;2;118;185;0m[48;2;118;185;0m             [0m
+│               usticFast-Unitree-AS2W-v0        │      [0m  [0m[38;2;118;185;0m▗▄[0m[38;2;118;185;0m[48;2;118;185;0m  [0m[38;2;118;185;0m▀▀▜[0m[38;2;118;185;0m[48;2;118;185;0m   [0m[38;2;118;185;0m▄▄▀▜[0m[38;2;118;185;0m[48;2;118;185;0m        [0m
+│ Workflow      manager-based                    │      [0m[38;2;118;185;0m▄[0m[38;2;118;185;0m[48;2;118;185;0m  [0m[38;2;118;185;0m▀▚▄[0m[38;2;118;185;0m[48;2;118;185;0m  [0m[38;2;118;185;0m▀▙▖[0m [0m[38;2;118;185;0m▀[0m[38;2;118;185;0m[48;2;118;185;0m  [0m[38;2;118;185;0m▄[0m [0m[38;2;118;185;0m▀[0m[38;2;118;185;0m[48;2;118;185;0m      [0m
+│ RL library    rsl_rl                           │      [0m[38;2;118;185;0m▝[0m[38;2;118;185;0m[48;2;118;185;0m  [0m[38;2;118;185;0m▖▝[0m[38;2;118;185;0m[48;2;118;185;0m [0m[38;2;118;185;0m▙[0m  [0m[38;2;118;185;0m[48;2;118;185;0m  [0m[38;2;118;185;0m▙▟[0m[38;2;118;185;0m[48;2;118;185;0m [0m[38;2;118;185;0m▛▘▄[0m[38;2;118;185;0m[48;2;118;185;0m       [0m
+│ Physics       newton_mjwarp                    │      [0m [0m[38;2;118;185;0m▝[0m[38;2;118;185;0m[48;2;118;185;0m  [0m[38;2;118;185;0m▄▝▜[0m[38;2;118;185;0m[48;2;118;185;0m [0m[38;2;118;185;0m▄[0m[38;2;118;185;0m[48;2;118;185;0m  [0m[38;2;118;185;0m▛▀▚▄[0m[38;2;118;185;0m[48;2;118;185;0m  [0m[38;2;118;185;0m▛▘[0m [0m[38;2;118;185;0m▝▜[0m[38;2;118;185;0m[48;2;118;185;0m  [0m
+│ Renderer      n/a (no camera sensors)          │      [0m   [0m[38;2;118;185;0m▀[0m[38;2;118;185;0m[48;2;118;185;0m  [0m[38;2;118;185;0m▄▄[0m[38;2;118;185;0m[48;2;118;185;0m     [0m[38;2;118;185;0m▛▀▀▗▄▄▟[0m[38;2;118;185;0m[48;2;118;185;0m    [0m
+│ Visualizer    none (headless)                  │      [0m      [0m[38;2;118;185;0m▀▀▀▙▄▄▄▟[0m[38;2;118;185;0m[48;2;118;185;0m          [0m
+│ Device        cuda:0                           │      [0m         [0m[38;2;118;185;0m▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀[0m
+│ Environments  8                                │
+╰────────────────────────────────────────────────╯
+
+[1/3] Launching simulation
+[INFO] Logging experiment in directory: /home/robot/as2w-quiet-flat-20261210/smoke/logs/rsl_rl/unitree_as2w_flat_quiet
+Exact experiment name requested from command line: 2026-12-12_20-10-29
+[2/3] Creating environment
+Visual material specified for ground plane but no diffuse color found. Preserving the ground plane's authored material.
+I: Initializing Version 2.74.0-release.7316+gl.ec99a64b
+I: Client ID: 6Z8ZOXCN
+I: ThreadId(02) hub_client::client::Client::new Launching client mode=Shared with_cleaner=false cache_path=None cache_size=None
+I: ThreadId(03) launch self=Launcher { discovery_lock: RwLock { lock: RwLock { inner: File { fd: 52, path: "/tmp/hub-robot.lock", read: false, write: true } } }, mode: Shared, with_cleaner: false, config_file: "/tmp/hub-robot-E92C4B0F.config.json" } cmd="hub" "--mode=shared" "--write-config" "/tmp/hub-robot-E92C4B0F.config.json" "--"
+I: Not using Hub: Hub not found
+I: Successfully created S3 provider for https://omniverse-content-production.s3-us-west-2.amazonaws.com
+I: Using CloudFront http://dcb18d6mfegct.cloudfront.net/, List = No
+Serving remote assets from the local cache under '/tmp'. Each copy is checked against the server before use; delete the directory to force a full re-download.
+/home/robot/IsaacLab/source/isaaclab_newton/isaaclab_newton/cloner/newton_clone_utils.py:165: FutureWarning: Newton shape color replacement is enabled; this workaround will be deprecated in a future release.
+  replace_newton_builder_shape_colors(builder, stage)
+/home/robot/IsaacLab/source/isaaclab/isaaclab/envs/mdp/events.py:497: UserWarning: In Newton, body com pose always has unit quaternion. Consider using body_com_pos_b instead.Querying this property requires appending a unit quaternion to the position which is expensive.
+  self.default_com = self.asset.data.body_com_pose_b.torch.clone()
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : 123
+	Physics step-size     : 0.005
+	Rendering step-size   : 0.02
+	Environment step-size : 0.02
+[INFO]: Time taken for scene creation Last: 2.982576 s, Mean: 2.982576 s, Std: 0.000000 s, N: 1
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 8
+	Environment spacing   : 2.5
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : ['/World/ground']
+	Replicate physics     : True
+Finalize builder took: Last: 0.108034 s, Mean: 0.108034 s, Std: 0.000000 s, N: 1
+Contact sensor construction took: Last: 0.004291 s, Mean: 0.004291 s, Std: 0.000000 s, N: 1
+Initialize solver took: Last: 0.814566 s, Mean: 0.814566 s, Std: 0.000000 s, N: 1
+[INFO]: Time taken for simulation start Last: 1.280959 s, Mean: 1.280959 s, Std: 0.000000 s, N: 1
+[INFO] Command Manager:  <CommandManager> contains 1 active terms.
++------------------------------------------------------+
+|                 Active Command Terms                 |
++-------+---------------+------------------------------+
+| Index | Name          |             Type             |
++-------+---------------+------------------------------+
+|   0   | base_velocity | SlowThresholdVelocityCommand |
++-------+---------------+------------------------------+
+
+[INFO] Event Manager:  <EventManager> contains 3 active terms.
++------------------------------------------+
+|  Active Event Terms in Mode: 'startup'   |
++-------+----------------------------------+
+| Index | Name                             |
++-------+----------------------------------+
+|   0   | randomize_rigid_body_material    |
+|   1   | randomize_rigid_body_mass_base   |
+|   2   | randomize_rigid_body_mass_others |
+|   3   | randomize_com_positions          |
++-------+----------------------------------+
++-----------------------------------------------+
+|      Active Event Terms in Mode: 'reset'      |
++-------+---------------------------------------+
+| Index | Name                                  |
++-------+---------------------------------------+
+|   0   | randomize_apply_external_force_torque |
+|   1   | randomize_reset_joints                |
+|   2   | randomize_actuator_gains              |
+|   3   | randomize_reset_base                  |
++-------+---------------------------------------+
++--------------------------------------------------------+
+|         Active Event Terms in Mode: 'interval'         |
++-------+----------------------+-------------------------+
+| Index | Name                 | Interval time range (s) |
++-------+----------------------+-------------------------+
+|   0   | randomize_push_robot |       (6.0, 10.0)       |
++-------+----------------------+-------------------------+
+
+[INFO] Recorder Manager:  <RecorderManager> contains 0 active terms.
++-----------------------+
+| Active Recorder Terms |
++------------+----------+
+|   Index    | Name     |
++------------+----------+
++------------+----------+
+
+[INFO] Action Manager:  <ActionManager> contains 2 active terms.
++---------------------------------+
+| Active Action Terms (shape: 16) |
++-------+-----------+-------------+
+| Index | Name      |   Dimension |
++-------+-----------+-------------+
+|   0   | joint_pos |          12 |
+|   1   | joint_vel |           4 |
++-------+-----------+-------------+
+
+[INFO] Observation Manager: <ObservationManager> contains 2 groups.
++------------------------------------------------------------+
+| Active Observation Terms in Group: 'policy' (shape: (57,)) |
++-----------+----------------------------------+-------------+
+|   Index   | Name                             |    Shape    |
++-----------+----------------------------------+-------------+
+|     0     | base_ang_vel                     |     (3,)    |
+|     1     | projected_gravity                |     (3,)    |
+|     2     | velocity_commands                |     (3,)    |
+|     3     | joint_pos                        |    (16,)    |
+|     4     | joint_vel                        |    (16,)    |
+|     5     | actions                          |    (16,)    |
++-----------+----------------------------------+-------------+
++------------------------------------------------------------+
+| Active Observation Terms in Group: 'critic' (shape: (60,)) |
++-----------+----------------------------------+-------------+
+|   Index   | Name                             |    Shape    |
++-----------+----------------------------------+-------------+
+|     0     | base_lin_vel                     |     (3,)    |
+|     1     | base_ang_vel                     |     (3,)    |
+|     2     | projected_gravity                |     (3,)    |
+|     3     | velocity_commands                |     (3,)    |
+|     4     | joint_pos                        |    (16,)    |
+|     5     | joint_vel                        |    (16,)    |
+|     6     | actions                          |    (16,)    |
++-----------+----------------------------------+-------------+
+
+[INFO] Termination Manager:  <TerminationManager> contains 4 active terms.
++------------------------------------------+
+|         Active Termination Terms         |
++-------+-----------------------+----------+
+| Index | Name                  | Time Out |
++-------+-----------------------+----------+
+|   0   | time_out              |   True   |
+|   1   | terrain_out_of_bounds |   True   |
+|   2   | illegal_contact       |  False   |
+|   3   | bad_orientation       |  False   |
++-------+-----------------------+----------+
+
+[INFO] Reward Manager:  <RewardManager> contains 37 active terms.
++-------------------------------------------+
+|            Active Reward Terms            |
++-------+------------------------+----------+
+| Index | Name                   |   Weight |
++-------+------------------------+----------+
+|   0   | lin_vel_z_l2           |     -2.0 |
+|   1   | ang_vel_xy_l2          |    -0.05 |
+|   2   | flat_orientation_l2    |     -0.5 |
+|   3   | base_height_l2         |     -2.0 |
+|   4   | joint_torques_l2       | -2.5e-05 |
+|   5   | joint_acc_l2           |   -8e-07 |
+|   6   | joint_pos_limits       |     -5.0 |
+|   7   | joint_power            |   -2e-05 |
+|   8   | stand_still            |     -2.0 |
+|   9   | joint_pos_penalty      |     -1.0 |
+|   10  | wheel_vel_penalty      |    -0.02 |
+|   11  | action_rate_l2         |     -0.1 |
+|   12  | undesired_contacts     |     -1.0 |
+|   13  | contact_forces         | -0.00025 |
+|   14  | track_lin_vel_xy_exp   |      3.0 |
+|   15  | track_ang_vel_z_exp    |      2.0 |
+|   16  | feet_air_time          |      2.0 |
+|   17  | feet_air_time_variance |     -3.0 |
+|   18  | feet_height_body       |     -5.0 |
+|   19  | upward                 |     0.25 |
+|   20  | joint_acc_wheel_l2     | -2.5e-09 |
+|   21  | posture_hold           |     -0.5 |
+|   22  | tilt                   |     -4.0 |
+|   23  | wheel_action_rate      |     -0.8 |
+|   24  | roll_penalty           |     -2.0 |
+|   25  | hip_action_rate        |     -0.6 |
+|   26  | step_clearance         |     -2.0 |
+|   27  | anomaly                |     -2.0 |
+|   28  | wheel_lift_ceiling     |     -6.0 |
+|   29  | wheel_impact_speed     |     -2.5 |
+|   30  | wheel_impact_force     |     -0.4 |
+|   31  | wheel_scrub            |     -0.2 |
+|   32  | airborne               |     -2.0 |
+|   33  | track_error_hinge      |     -1.0 |
+|   34  | motor_noise            |     -0.6 |
+|   35  | contact_noise          |     -2.0 |
+|   36  | self_collision_noise   |     -4.0 |
++-------+------------------------+----------+
+
+[INFO] Curriculum Manager:  <CurriculumManager> contains 0 active terms.
++-------------------------+
+| Active Curriculum Terms |
++-------------+-----------+
+|    Index    | Name      |
++-------------+-----------+
++-------------+-----------+
+
+[INFO]: Completed setting up the environment...
+[3/3] Preparing agent
+/home/robot/IsaacLab/.venv/lib/python3.12/site-packages/rsl_rl/utils/utils.py:235: UserWarning: The observation configuration dictionary 'obs_groups' is empty and thus likely not configured. Consider configuring the 'obs_groups' dictionary explicitly
+  warnings.warn(
+/home/robot/IsaacLab/.venv/lib/python3.12/site-packages/rsl_rl/utils/utils.py:266: UserWarning: The observation configuration dictionary 'obs_groups' does not contain the 'actor' key. As an observation group with the name 'policy' was found, this is assumed to be the appropriate observation. Consider adding the 'actor' key to the 'obs_groups' dictionary for clarity. This behavior will be removed in a future version.
+  warnings.warn(
+/home/robot/IsaacLab/.venv/lib/python3.12/site-packages/rsl_rl/utils/utils.py:258: UserWarning: The observation configuration dictionary 'obs_groups' does not contain the 'critic' key. As an observation group with the name 'critic' was found, this is assumed to be the appropriate observation. Consider adding the 'critic' key to the 'obs_groups' dictionary for clarity. This behavior will be removed in a future version.
+  warnings.warn(
+--------------------------------------------------------------------------------
+Resolved observation sets: 
+	 actor :  ['policy']
+	 critic :  ['critic']
+--------------------------------------------------------------------------------
+Actor Model: MLPModel(
+  (obs_normalizer): Identity()
+  (distribution): GaussianDistribution()
+  (mlp): MLP(
+    (0): Linear(in_features=57, out_features=512, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=512, out_features=256, bias=True)
+    (3): ELU(alpha=1.0)
+    (4): Linear(in_features=256, out_features=128, bias=True)
+    (5): ELU(alpha=1.0)
+    (6): Linear(in_features=128, out_features=16, bias=True)
+  )
+)
+Critic Model: MLPModel(
+  (obs_normalizer): Identity()
+  (mlp): MLP(
+    (0): Linear(in_features=60, out_features=512, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=512, out_features=256, bias=True)
+    (3): ELU(alpha=1.0)
+    (4): Linear(in_features=256, out_features=128, bias=True)
+    (5): ELU(alpha=1.0)
+    (6): Linear(in_features=128, out_features=1, bias=True)
+  )
+)
+[INFO]: Loading model checkpoint from: /home/robot/as2w-archive-kd1-20261210/training/as2w-flatstep-kd1-orig-20261209/model_6800.pt
+Storing git diff for 'IsaacLab' in: /home/robot/as2w-quiet-flat-20261210/smoke/logs/rsl_rl/unitree_as2w_flat_quiet/2026-12-12_20-10-29_smoke_acf/git/IsaacLab.diff
+CUDA graph took: Last: 0.322142 s, Mean: 0.322142 s, Std: 0.000000 s, N: 1
+################################################################################
+[1m                          Learning iteration 6800/6802                          [0m 
+
+                               Run name: smoke_acf
+                            Total steps: 192 
+                       Steps per second: 76 
+                        Collection time: 2.219s 
+                          Learning time: 0.296s 
+                        Mean value loss: 22.3128
+                    Mean surrogate loss: -0.0869
+                      Mean entropy loss: 2.6972
+                        Mean action std: 0.29
+            Episode_Reward/lin_vel_z_l2: 0.0000
+           Episode_Reward/ang_vel_xy_l2: 0.0000
+     Episode_Reward/flat_orientation_l2: 0.0000
+          Episode_Reward/base_height_l2: 0.0000
+        Episode_Reward/joint_torques_l2: 0.0000
+            Episode_Reward/joint_acc_l2: 0.0000
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: 0.0000
+             Episode_Reward/stand_still: 0.0000
+       Episode_Reward/joint_pos_penalty: 0.0000
+       Episode_Reward/wheel_vel_penalty: 0.0000
+          Episode_Reward/action_rate_l2: 0.0000
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: 0.0000
+    Episode_Reward/track_lin_vel_xy_exp: 0.0000
+     Episode_Reward/track_ang_vel_z_exp: 0.0000
+           Episode_Reward/feet_air_time: 0.0000
+  Episode_Reward/feet_air_time_variance: 0.0000
+        Episode_Reward/feet_height_body: 0.0000
+                  Episode_Reward/upward: 0.0000
+      Episode_Reward/joint_acc_wheel_l2: 0.0000
+            Episode_Reward/posture_hold: 0.0000
+                    Episode_Reward/tilt: 0.0000
+       Episode_Reward/wheel_action_rate: 0.0000
+            Episode_Reward/roll_penalty: 0.0000
+         Episode_Reward/hip_action_rate: 0.0000
+          Episode_Reward/step_clearance: 0.0000
+                 Episode_Reward/anomaly: 0.0000
+      Episode_Reward/wheel_lift_ceiling: 0.0000
+      Episode_Reward/wheel_impact_speed: 0.0000
+      Episode_Reward/wheel_impact_force: 0.0000
+             Episode_Reward/wheel_scrub: 0.0000
+                Episode_Reward/airborne: 0.0000
+       Episode_Reward/track_error_hinge: 0.0000
+             Episode_Reward/motor_noise: 0.0000
+           Episode_Reward/contact_noise: 0.0000
+    Episode_Reward/self_collision_noise: 0.0000
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.0000
+    Metrics/base_velocity/error_vel_yaw: 0.0000
+           Episode_Termination/time_out: 0.0000
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0000
+--------------------------------------------------------------------------------
+                         Iteration time: 2.51s
+                           Time elapsed: 0:00:02
+                                    ETA: 0:00:02
+
+################################################################################
+[1m                          Learning iteration 6801/6802                          [0m 
+
+                               Run name: smoke_acf
+                            Total steps: 384 
+                       Steps per second: 358 
+                        Collection time: 0.434s 
+                          Learning time: 0.102s 
+                        Mean value loss: 2.5209
+                    Mean surrogate loss: -0.0699
+                      Mean entropy loss: 2.6984
+                            Mean reward: -9.96
+                    Mean episode length: 37.00
+                        Mean action std: 0.29
+            Episode_Reward/lin_vel_z_l2: -0.0006
+           Episode_Reward/ang_vel_xy_l2: -0.0004
+     Episode_Reward/flat_orientation_l2: -0.0000
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0006
+            Episode_Reward/joint_acc_l2: -0.0022
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0000
+             Episode_Reward/stand_still: 0.0000
+       Episode_Reward/joint_pos_penalty: -0.0051
+       Episode_Reward/wheel_vel_penalty: 0.0000
+          Episode_Reward/action_rate_l2: -0.0084
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0009
+    Episode_Reward/track_lin_vel_xy_exp: 0.0442
+     Episode_Reward/track_ang_vel_z_exp: 0.0287
+           Episode_Reward/feet_air_time: 0.0007
+  Episode_Reward/feet_air_time_variance: -0.0004
+        Episode_Reward/feet_height_body: -0.0000
+                  Episode_Reward/upward: 0.0185
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0005
+                    Episode_Reward/tilt: -0.0016
+       Episode_Reward/wheel_action_rate: -0.0053
+            Episode_Reward/roll_penalty: -0.0000
+         Episode_Reward/hip_action_rate: -0.0073
+          Episode_Reward/step_clearance: -0.0030
+                 Episode_Reward/anomaly: 0.0000
+      Episode_Reward/wheel_lift_ceiling: -0.0573
+      Episode_Reward/wheel_impact_speed: -0.0005
+      Episode_Reward/wheel_impact_force: -0.0029
+             Episode_Reward/wheel_scrub: -0.0049
+                Episode_Reward/airborne: -0.0005
+       Episode_Reward/track_error_hinge: -0.1264
+             Episode_Reward/motor_noise: -0.0829
+           Episode_Reward/contact_noise: -0.0296
+    Episode_Reward/self_collision_noise: 0.0000
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1114
+    Metrics/base_velocity/error_vel_yaw: 0.1121
+           Episode_Termination/time_out: 0.1250
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0000
+--------------------------------------------------------------------------------
+                         Iteration time: 0.54s
+                           Time elapsed: 0:00:03
+                                    ETA: 0:00:00
+
+Training time: 3.5 seconds
+SMOKE_RC=0

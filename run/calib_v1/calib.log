@@ -1,0 +1,3837 @@
+[INFO]: Parsing configuration from: robot_lab.tasks.manager_based.locomotion.velocity.config.wheeled.unitree_as2w.quiet_env_cfg:UnitreeAS2WQuietFlatEnvCfg
+[INFO]: Parsing configuration from: robot_lab.tasks.manager_based.locomotion.velocity.config.wheeled.unitree_as2w.agents.rsl_rl_ppo_quiet_cfg:UnitreeAS2WQuietFlatPPORunnerCfg
+
+╭─ Isaac Lab · train ────────────────────────────╮      [0m         [0m[38;2;118;185;0m▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄[0m
+│ Task          RobotLab-Isaac-Velocity-Flat-Qui │      [0m      [0m[38;2;118;185;0m▄▄▄▛▀[0m[38;2;118;185;0m[48;2;118;185;0m             [0m
+│               et-Unitree-AS2W-v0               │      [0m  [0m[38;2;118;185;0m▗▄[0m[38;2;118;185;0m[48;2;118;185;0m  [0m[38;2;118;185;0m▀▀▜[0m[38;2;118;185;0m[48;2;118;185;0m   [0m[38;2;118;185;0m▄▄▀▜[0m[38;2;118;185;0m[48;2;118;185;0m        [0m
+│ Workflow      manager-based                    │      [0m[38;2;118;185;0m▄[0m[38;2;118;185;0m[48;2;118;185;0m  [0m[38;2;118;185;0m▀▚▄[0m[38;2;118;185;0m[48;2;118;185;0m  [0m[38;2;118;185;0m▀▙▖[0m [0m[38;2;118;185;0m▀[0m[38;2;118;185;0m[48;2;118;185;0m  [0m[38;2;118;185;0m▄[0m [0m[38;2;118;185;0m▀[0m[38;2;118;185;0m[48;2;118;185;0m      [0m
+│ RL library    rsl_rl                           │      [0m[38;2;118;185;0m▝[0m[38;2;118;185;0m[48;2;118;185;0m  [0m[38;2;118;185;0m▖▝[0m[38;2;118;185;0m[48;2;118;185;0m [0m[38;2;118;185;0m▙[0m  [0m[38;2;118;185;0m[48;2;118;185;0m  [0m[38;2;118;185;0m▙▟[0m[38;2;118;185;0m[48;2;118;185;0m [0m[38;2;118;185;0m▛▘▄[0m[38;2;118;185;0m[48;2;118;185;0m       [0m
+│ Physics       newton_mjwarp                    │      [0m [0m[38;2;118;185;0m▝[0m[38;2;118;185;0m[48;2;118;185;0m  [0m[38;2;118;185;0m▄▝▜[0m[38;2;118;185;0m[48;2;118;185;0m [0m[38;2;118;185;0m▄[0m[38;2;118;185;0m[48;2;118;185;0m  [0m[38;2;118;185;0m▛▀▚▄[0m[38;2;118;185;0m[48;2;118;185;0m  [0m[38;2;118;185;0m▛▘[0m [0m[38;2;118;185;0m▝▜[0m[38;2;118;185;0m[48;2;118;185;0m  [0m
+│ Renderer      n/a (no camera sensors)          │      [0m   [0m[38;2;118;185;0m▀[0m[38;2;118;185;0m[48;2;118;185;0m  [0m[38;2;118;185;0m▄▄[0m[38;2;118;185;0m[48;2;118;185;0m     [0m[38;2;118;185;0m▛▀▀▗▄▄▟[0m[38;2;118;185;0m[48;2;118;185;0m    [0m
+│ Visualizer    none (headless)                  │      [0m      [0m[38;2;118;185;0m▀▀▀▙▄▄▄▟[0m[38;2;118;185;0m[48;2;118;185;0m          [0m
+│ Device        cuda:0                           │      [0m         [0m[38;2;118;185;0m▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀[0m
+│ Environments  1024                             │
+╰────────────────────────────────────────────────╯
+
+[1/3] Launching simulation
+[INFO] Logging experiment in directory: /home/robot/as2w-quiet-flat-20261210/run/calib_v1/logs/rsl_rl/unitree_as2w_flat_quiet
+Exact experiment name requested from command line: 2026-12-10_20-00-34
+[2/3] Creating environment
+Visual material specified for ground plane but no diffuse color found. Preserving the ground plane's authored material.
+I: Initializing Version 2.74.0-release.7316+gl.ec99a64b
+I: Client ID: 5OREYNU7
+I: ThreadId(02) hub_client::client::Client::new Launching client mode=Shared with_cleaner=false cache_path=None cache_size=None
+I: ThreadId(03) launch self=Launcher { discovery_lock: RwLock { lock: RwLock { inner: File { fd: 53, path: "/tmp/hub-robot.lock", read: false, write: true } } }, mode: Shared, with_cleaner: false, config_file: "/tmp/hub-robot-A618C9EB.config.json" } cmd="hub" "--mode=shared" "--write-config" "/tmp/hub-robot-A618C9EB.config.json" "--"
+I: Not using Hub: Hub not found
+I: Successfully created S3 provider for https://omniverse-content-production.s3-us-west-2.amazonaws.com
+I: Using CloudFront http://dcb18d6mfegct.cloudfront.net/, List = No
+Serving remote assets from the local cache under '/tmp'. Each copy is checked against the server before use; delete the directory to force a full re-download.
+/home/robot/IsaacLab/source/isaaclab_newton/isaaclab_newton/cloner/newton_clone_utils.py:165: FutureWarning: Newton shape color replacement is enabled; this workaround will be deprecated in a future release.
+  replace_newton_builder_shape_colors(builder, stage)
+/home/robot/IsaacLab/source/isaaclab/isaaclab/envs/mdp/events.py:497: UserWarning: In Newton, body com pose always has unit quaternion. Consider using body_com_pos_b instead.Querying this property requires appending a unit quaternion to the position which is expensive.
+  self.default_com = self.asset.data.body_com_pose_b.torch.clone()
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : 123
+	Physics step-size     : 0.005
+	Rendering step-size   : 0.02
+	Environment step-size : 0.02
+[INFO]: Time taken for scene creation Last: 2.536400 s, Mean: 2.536400 s, Std: 0.000000 s, N: 1
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 1024
+	Environment spacing   : 2.5
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : ['/World/ground']
+	Replicate physics     : True
+Finalize builder took: Last: 0.322862 s, Mean: 0.322862 s, Std: 0.000000 s, N: 1
+Contact sensor construction took: Last: 0.017687 s, Mean: 0.017687 s, Std: 0.000000 s, N: 1
+Initialize solver took: Last: 1.240397 s, Mean: 1.240397 s, Std: 0.000000 s, N: 1
+[INFO]: Time taken for simulation start Last: 2.212045 s, Mean: 2.212045 s, Std: 0.000000 s, N: 1
+[INFO] Command Manager:  <CommandManager> contains 1 active terms.
++---------------------------------------------------------+
+|                   Active Command Terms                  |
++-------+---------------+---------------------------------+
+| Index | Name          |               Type              |
++-------+---------------+---------------------------------+
+|   0   | base_velocity | UniformThresholdVelocityCommand |
++-------+---------------+---------------------------------+
+
+[INFO] Event Manager:  <EventManager> contains 3 active terms.
++------------------------------------------+
+|  Active Event Terms in Mode: 'startup'   |
++-------+----------------------------------+
+| Index | Name                             |
++-------+----------------------------------+
+|   0   | randomize_rigid_body_material    |
+|   1   | randomize_rigid_body_mass_base   |
+|   2   | randomize_rigid_body_mass_others |
+|   3   | randomize_com_positions          |
++-------+----------------------------------+
++-----------------------------------------------+
+|      Active Event Terms in Mode: 'reset'      |
++-------+---------------------------------------+
+| Index | Name                                  |
++-------+---------------------------------------+
+|   0   | randomize_apply_external_force_torque |
+|   1   | randomize_reset_joints                |
+|   2   | randomize_actuator_gains              |
+|   3   | randomize_reset_base                  |
++-------+---------------------------------------+
++--------------------------------------------------------+
+|         Active Event Terms in Mode: 'interval'         |
++-------+----------------------+-------------------------+
+| Index | Name                 | Interval time range (s) |
++-------+----------------------+-------------------------+
+|   0   | randomize_push_robot |       (6.0, 10.0)       |
++-------+----------------------+-------------------------+
+
+[INFO] Recorder Manager:  <RecorderManager> contains 0 active terms.
++-----------------------+
+| Active Recorder Terms |
++------------+----------+
+|   Index    | Name     |
++------------+----------+
++------------+----------+
+
+[INFO] Action Manager:  <ActionManager> contains 2 active terms.
++---------------------------------+
+| Active Action Terms (shape: 16) |
++-------+-----------+-------------+
+| Index | Name      |   Dimension |
++-------+-----------+-------------+
+|   0   | joint_pos |          12 |
+|   1   | joint_vel |           4 |
++-------+-----------+-------------+
+
+[INFO] Observation Manager: <ObservationManager> contains 2 groups.
++------------------------------------------------------------+
+| Active Observation Terms in Group: 'policy' (shape: (57,)) |
++-----------+----------------------------------+-------------+
+|   Index   | Name                             |    Shape    |
++-----------+----------------------------------+-------------+
+|     0     | base_ang_vel                     |     (3,)    |
+|     1     | projected_gravity                |     (3,)    |
+|     2     | velocity_commands                |     (3,)    |
+|     3     | joint_pos                        |    (16,)    |
+|     4     | joint_vel                        |    (16,)    |
+|     5     | actions                          |    (16,)    |
++-----------+----------------------------------+-------------+
++------------------------------------------------------------+
+| Active Observation Terms in Group: 'critic' (shape: (60,)) |
++-----------+----------------------------------+-------------+
+|   Index   | Name                             |    Shape    |
++-----------+----------------------------------+-------------+
+|     0     | base_lin_vel                     |     (3,)    |
+|     1     | base_ang_vel                     |     (3,)    |
+|     2     | projected_gravity                |     (3,)    |
+|     3     | velocity_commands                |     (3,)    |
+|     4     | joint_pos                        |    (16,)    |
+|     5     | joint_vel                        |    (16,)    |
+|     6     | actions                          |    (16,)    |
++-----------+----------------------------------+-------------+
+
+[INFO] Termination Manager:  <TerminationManager> contains 4 active terms.
++------------------------------------------+
+|         Active Termination Terms         |
++-------+-----------------------+----------+
+| Index | Name                  | Time Out |
++-------+-----------------------+----------+
+|   0   | time_out              |   True   |
+|   1   | terrain_out_of_bounds |   True   |
+|   2   | illegal_contact       |  False   |
+|   3   | bad_orientation       |  False   |
++-------+-----------------------+----------+
+
+[INFO] Reward Manager:  <RewardManager> contains 34 active terms.
++-------------------------------------------+
+|            Active Reward Terms            |
++-------+------------------------+----------+
+| Index | Name                   |   Weight |
++-------+------------------------+----------+
+|   0   | lin_vel_z_l2           |     -2.0 |
+|   1   | ang_vel_xy_l2          |    -0.05 |
+|   2   | flat_orientation_l2    |     -0.5 |
+|   3   | base_height_l2         |     -2.0 |
+|   4   | joint_torques_l2       | -2.5e-05 |
+|   5   | joint_acc_l2           |   -8e-07 |
+|   6   | joint_pos_limits       |     -5.0 |
+|   7   | joint_power            |   -2e-05 |
+|   8   | stand_still            |     -2.0 |
+|   9   | joint_pos_penalty      |     -1.0 |
+|   10  | wheel_vel_penalty      |    -0.02 |
+|   11  | action_rate_l2         |    -0.08 |
+|   12  | undesired_contacts     |     -1.0 |
+|   13  | contact_forces         | -0.00025 |
+|   14  | track_lin_vel_xy_exp   |      3.0 |
+|   15  | track_ang_vel_z_exp    |      2.0 |
+|   16  | feet_air_time          |      2.0 |
+|   17  | feet_air_time_variance |     -3.0 |
+|   18  | feet_height_body       |     -5.0 |
+|   19  | upward                 |     0.25 |
+|   20  | joint_acc_wheel_l2     | -2.5e-09 |
+|   21  | posture_hold           |     -0.5 |
+|   22  | tilt                   |     -4.0 |
+|   23  | wheel_action_rate      |     -0.8 |
+|   24  | roll_penalty           |     -2.0 |
+|   25  | hip_action_rate        |     -0.5 |
+|   26  | step_clearance         |     -2.0 |
+|   27  | anomaly                |     -2.0 |
+|   28  | wheel_lift_ceiling     |     -6.0 |
+|   29  | wheel_impact_speed     |     -1.0 |
+|   30  | wheel_impact_force     |     -0.3 |
+|   31  | wheel_scrub            |     -0.2 |
+|   32  | airborne               |     -2.0 |
+|   33  | leg_acc_hinge          |    -0.15 |
++-------+------------------------+----------+
+
+[INFO] Curriculum Manager:  <CurriculumManager> contains 0 active terms.
++-------------------------+
+| Active Curriculum Terms |
++-------------+-----------+
+|    Index    | Name      |
++-------------+-----------+
++-------------+-----------+
+
+[INFO]: Completed setting up the environment...
+[3/3] Preparing agent
+/home/robot/IsaacLab/.venv/lib/python3.12/site-packages/rsl_rl/utils/utils.py:235: UserWarning: The observation configuration dictionary 'obs_groups' is empty and thus likely not configured. Consider configuring the 'obs_groups' dictionary explicitly
+  warnings.warn(
+/home/robot/IsaacLab/.venv/lib/python3.12/site-packages/rsl_rl/utils/utils.py:266: UserWarning: The observation configuration dictionary 'obs_groups' does not contain the 'actor' key. As an observation group with the name 'policy' was found, this is assumed to be the appropriate observation. Consider adding the 'actor' key to the 'obs_groups' dictionary for clarity. This behavior will be removed in a future version.
+  warnings.warn(
+/home/robot/IsaacLab/.venv/lib/python3.12/site-packages/rsl_rl/utils/utils.py:258: UserWarning: The observation configuration dictionary 'obs_groups' does not contain the 'critic' key. As an observation group with the name 'critic' was found, this is assumed to be the appropriate observation. Consider adding the 'critic' key to the 'obs_groups' dictionary for clarity. This behavior will be removed in a future version.
+  warnings.warn(
+--------------------------------------------------------------------------------
+Resolved observation sets: 
+	 actor :  ['policy']
+	 critic :  ['critic']
+--------------------------------------------------------------------------------
+Actor Model: MLPModel(
+  (obs_normalizer): Identity()
+  (distribution): GaussianDistribution()
+  (mlp): MLP(
+    (0): Linear(in_features=57, out_features=512, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=512, out_features=256, bias=True)
+    (3): ELU(alpha=1.0)
+    (4): Linear(in_features=256, out_features=128, bias=True)
+    (5): ELU(alpha=1.0)
+    (6): Linear(in_features=128, out_features=16, bias=True)
+  )
+)
+Critic Model: MLPModel(
+  (obs_normalizer): Identity()
+  (mlp): MLP(
+    (0): Linear(in_features=60, out_features=512, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=512, out_features=256, bias=True)
+    (3): ELU(alpha=1.0)
+    (4): Linear(in_features=256, out_features=128, bias=True)
+    (5): ELU(alpha=1.0)
+    (6): Linear(in_features=128, out_features=1, bias=True)
+  )
+)
+[INFO]: Loading model checkpoint from: /home/robot/as2w-archive-kd1-20261210/training/as2w-flatstep-kd1-orig-20261209/model_6800.pt
+Storing git diff for 'IsaacLab' in: /home/robot/as2w-quiet-flat-20261210/run/calib_v1/logs/rsl_rl/unitree_as2w_flat_quiet/2026-12-10_20-00-34_calib_v1/git/IsaacLab.diff
+CUDA graph took: Last: 0.336774 s, Mean: 0.336774 s, Std: 0.000000 s, N: 1
+################################################################################
+[1m                          Learning iteration 6800/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 24576 
+                       Steps per second: 6304 
+                        Collection time: 3.569s 
+                          Learning time: 0.329s 
+                        Mean value loss: 0.0778
+                    Mean surrogate loss: -0.0105
+                      Mean entropy loss: 2.6951
+                            Mean reward: 0.50
+                    Mean episode length: 12.00
+                        Mean action std: 0.29
+            Episode_Reward/lin_vel_z_l2: -0.0004
+           Episode_Reward/ang_vel_xy_l2: -0.0003
+     Episode_Reward/flat_orientation_l2: -0.0000
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0003
+            Episode_Reward/joint_acc_l2: -0.0010
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0000
+             Episode_Reward/stand_still: -0.0021
+       Episode_Reward/joint_pos_penalty: -0.0021
+       Episode_Reward/wheel_vel_penalty: -0.0005
+          Episode_Reward/action_rate_l2: -0.0041
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0004
+    Episode_Reward/track_lin_vel_xy_exp: 0.0242
+     Episode_Reward/track_ang_vel_z_exp: 0.0195
+           Episode_Reward/feet_air_time: 0.0001
+  Episode_Reward/feet_air_time_variance: -0.0001
+        Episode_Reward/feet_height_body: -0.0000
+                  Episode_Reward/upward: 0.0123
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0004
+                    Episode_Reward/tilt: -0.0011
+       Episode_Reward/wheel_action_rate: -0.0040
+            Episode_Reward/roll_penalty: -0.0000
+         Episode_Reward/hip_action_rate: -0.0031
+          Episode_Reward/step_clearance: -0.0047
+                 Episode_Reward/anomaly: 0.0000
+      Episode_Reward/wheel_lift_ceiling: -0.0035
+      Episode_Reward/wheel_impact_speed: -0.0000
+      Episode_Reward/wheel_impact_force: -0.0013
+             Episode_Reward/wheel_scrub: -0.0007
+                Episode_Reward/airborne: -0.0008
+           Episode_Reward/leg_acc_hinge: -0.0000
+                   Metrics/success_rate: 0.7417
+     Metrics/base_velocity/error_vel_xy: 0.3413
+    Metrics/base_velocity/error_vel_yaw: 0.2378
+           Episode_Termination/time_out: 0.0153
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0000
+--------------------------------------------------------------------------------
+                         Iteration time: 3.90s
+                           Time elapsed: 0:00:03
+                                    ETA: 0:03:49
+
+################################################################################
+[1m                          Learning iteration 6801/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 49152 
+                       Steps per second: 20555 
+                        Collection time: 1.052s 
+                          Learning time: 0.144s 
+                        Mean value loss: 0.0526
+                    Mean surrogate loss: -0.0090
+                      Mean entropy loss: 2.6953
+                            Mean reward: 1.39
+                    Mean episode length: 24.71
+                        Mean action std: 0.29
+            Episode_Reward/lin_vel_z_l2: -0.0007
+           Episode_Reward/ang_vel_xy_l2: -0.0008
+     Episode_Reward/flat_orientation_l2: -0.0000
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0009
+            Episode_Reward/joint_acc_l2: -0.0020
+        Episode_Reward/joint_pos_limits: -0.0000
+             Episode_Reward/joint_power: -0.0001
+             Episode_Reward/stand_still: -0.0083
+       Episode_Reward/joint_pos_penalty: -0.0055
+       Episode_Reward/wheel_vel_penalty: -0.0025
+          Episode_Reward/action_rate_l2: -0.0111
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0012
+    Episode_Reward/track_lin_vel_xy_exp: 0.0871
+     Episode_Reward/track_ang_vel_z_exp: 0.0589
+           Episode_Reward/feet_air_time: 0.0009
+  Episode_Reward/feet_air_time_variance: -0.0009
+        Episode_Reward/feet_height_body: -0.0000
+                  Episode_Reward/upward: 0.0358
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0010
+                    Episode_Reward/tilt: -0.0028
+       Episode_Reward/wheel_action_rate: -0.0092
+            Episode_Reward/roll_penalty: -0.0000
+         Episode_Reward/hip_action_rate: -0.0090
+          Episode_Reward/step_clearance: -0.0045
+                 Episode_Reward/anomaly: 0.0000
+      Episode_Reward/wheel_lift_ceiling: -0.0057
+      Episode_Reward/wheel_impact_speed: -0.0001
+      Episode_Reward/wheel_impact_force: -0.0027
+             Episode_Reward/wheel_scrub: -0.0020
+                Episode_Reward/airborne: -0.0006
+           Episode_Reward/leg_acc_hinge: -0.0001
+                   Metrics/success_rate: 0.9583
+     Metrics/base_velocity/error_vel_xy: 0.2182
+    Metrics/base_velocity/error_vel_yaw: 0.1960
+           Episode_Termination/time_out: 0.0361
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0000
+--------------------------------------------------------------------------------
+                         Iteration time: 1.20s
+                           Time elapsed: 0:00:05
+                                    ETA: 0:02:27
+
+################################################################################
+[1m                          Learning iteration 6802/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 73728 
+                       Steps per second: 20379 
+                        Collection time: 1.037s 
+                          Learning time: 0.169s 
+                        Mean value loss: 0.0833
+                    Mean surrogate loss: -0.0074
+                      Mean entropy loss: 2.6903
+                            Mean reward: 2.17
+                    Mean episode length: 36.80
+                        Mean action std: 0.29
+            Episode_Reward/lin_vel_z_l2: -0.0015
+           Episode_Reward/ang_vel_xy_l2: -0.0017
+     Episode_Reward/flat_orientation_l2: -0.0001
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0015
+            Episode_Reward/joint_acc_l2: -0.0054
+        Episode_Reward/joint_pos_limits: -0.0001
+             Episode_Reward/joint_power: -0.0001
+             Episode_Reward/stand_still: -0.0072
+       Episode_Reward/joint_pos_penalty: -0.0110
+       Episode_Reward/wheel_vel_penalty: -0.0022
+          Episode_Reward/action_rate_l2: -0.0179
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0024
+    Episode_Reward/track_lin_vel_xy_exp: 0.1475
+     Episode_Reward/track_ang_vel_z_exp: 0.1000
+           Episode_Reward/feet_air_time: 0.0014
+  Episode_Reward/feet_air_time_variance: -0.0017
+        Episode_Reward/feet_height_body: -0.0001
+                  Episode_Reward/upward: 0.0598
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0020
+                    Episode_Reward/tilt: -0.0075
+       Episode_Reward/wheel_action_rate: -0.0149
+            Episode_Reward/roll_penalty: -0.0005
+         Episode_Reward/hip_action_rate: -0.0165
+          Episode_Reward/step_clearance: -0.0034
+                 Episode_Reward/anomaly: -0.0014
+      Episode_Reward/wheel_lift_ceiling: -0.0268
+      Episode_Reward/wheel_impact_speed: -0.0005
+      Episode_Reward/wheel_impact_force: -0.0090
+             Episode_Reward/wheel_scrub: -0.0035
+                Episode_Reward/airborne: -0.0024
+           Episode_Reward/leg_acc_hinge: -0.0002
+                   Metrics/success_rate: 0.9583
+     Metrics/base_velocity/error_vel_xy: 0.2085
+    Metrics/base_velocity/error_vel_yaw: 0.1856
+           Episode_Termination/time_out: 0.0677
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0002
+--------------------------------------------------------------------------------
+                         Iteration time: 1.21s
+                           Time elapsed: 0:00:06
+                                    ETA: 0:01:59
+
+################################################################################
+[1m                          Learning iteration 6803/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 98304 
+                       Steps per second: 19630 
+                        Collection time: 1.120s 
+                          Learning time: 0.132s 
+                        Mean value loss: 0.2753
+                    Mean surrogate loss: -0.0040
+                      Mean entropy loss: 2.7142
+                            Mean reward: 2.40
+                    Mean episode length: 49.38
+                        Mean action std: 0.29
+            Episode_Reward/lin_vel_z_l2: -0.0022
+           Episode_Reward/ang_vel_xy_l2: -0.0020
+     Episode_Reward/flat_orientation_l2: -0.0002
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0024
+            Episode_Reward/joint_acc_l2: -0.0081
+        Episode_Reward/joint_pos_limits: -0.0002
+             Episode_Reward/joint_power: -0.0001
+             Episode_Reward/stand_still: -0.0032
+       Episode_Reward/joint_pos_penalty: -0.0168
+       Episode_Reward/wheel_vel_penalty: -0.0009
+          Episode_Reward/action_rate_l2: -0.0264
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0037
+    Episode_Reward/track_lin_vel_xy_exp: 0.2158
+     Episode_Reward/track_ang_vel_z_exp: 0.1396
+           Episode_Reward/feet_air_time: 0.0030
+  Episode_Reward/feet_air_time_variance: -0.0025
+        Episode_Reward/feet_height_body: -0.0002
+                  Episode_Reward/upward: 0.0839
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0028
+                    Episode_Reward/tilt: -0.0108
+       Episode_Reward/wheel_action_rate: -0.0210
+            Episode_Reward/roll_penalty: -0.0007
+         Episode_Reward/hip_action_rate: -0.0249
+          Episode_Reward/step_clearance: -0.0036
+                 Episode_Reward/anomaly: -0.0025
+      Episode_Reward/wheel_lift_ceiling: -0.1474
+      Episode_Reward/wheel_impact_speed: -0.0007
+      Episode_Reward/wheel_impact_force: -0.0150
+             Episode_Reward/wheel_scrub: -0.0051
+                Episode_Reward/airborne: -0.0029
+           Episode_Reward/leg_acc_hinge: -0.0004
+                   Metrics/success_rate: 0.9583
+     Metrics/base_velocity/error_vel_xy: 0.1869
+    Metrics/base_velocity/error_vel_yaw: 0.1914
+           Episode_Termination/time_out: 0.0885
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0015
+--------------------------------------------------------------------------------
+                         Iteration time: 1.25s
+                           Time elapsed: 0:00:07
+                                    ETA: 0:01:45
+
+################################################################################
+[1m                          Learning iteration 6804/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 122880 
+                       Steps per second: 18785 
+                        Collection time: 1.081s 
+                          Learning time: 0.227s 
+                        Mean value loss: 0.0378
+                    Mean surrogate loss: -0.0112
+                      Mean entropy loss: 2.7477
+                            Mean reward: 4.01
+                    Mean episode length: 70.61
+                        Mean action std: 0.29
+            Episode_Reward/lin_vel_z_l2: -0.0020
+           Episode_Reward/ang_vel_xy_l2: -0.0024
+     Episode_Reward/flat_orientation_l2: -0.0000
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0029
+            Episode_Reward/joint_acc_l2: -0.0075
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0002
+             Episode_Reward/stand_still: -0.0050
+       Episode_Reward/joint_pos_penalty: -0.0205
+       Episode_Reward/wheel_vel_penalty: -0.0015
+          Episode_Reward/action_rate_l2: -0.0330
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0045
+    Episode_Reward/track_lin_vel_xy_exp: 0.2914
+     Episode_Reward/track_ang_vel_z_exp: 0.1815
+           Episode_Reward/feet_air_time: 0.0037
+  Episode_Reward/feet_air_time_variance: -0.0033
+        Episode_Reward/feet_height_body: -0.0002
+                  Episode_Reward/upward: 0.1081
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0033
+                    Episode_Reward/tilt: -0.0090
+       Episode_Reward/wheel_action_rate: -0.0253
+            Episode_Reward/roll_penalty: -0.0001
+         Episode_Reward/hip_action_rate: -0.0283
+          Episode_Reward/step_clearance: -0.0070
+                 Episode_Reward/anomaly: -0.0003
+      Episode_Reward/wheel_lift_ceiling: -0.0136
+      Episode_Reward/wheel_impact_speed: -0.0006
+      Episode_Reward/wheel_impact_force: -0.0124
+             Episode_Reward/wheel_scrub: -0.0061
+                Episode_Reward/airborne: -0.0020
+           Episode_Reward/leg_acc_hinge: -0.0003
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1440
+    Metrics/base_velocity/error_vel_yaw: 0.1826
+           Episode_Termination/time_out: 0.1105
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0020
+--------------------------------------------------------------------------------
+                         Iteration time: 1.31s
+                           Time elapsed: 0:00:08
+                                    ETA: 0:01:37
+
+################################################################################
+[1m                          Learning iteration 6805/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 147456 
+                       Steps per second: 23224 
+                        Collection time: 0.918s 
+                          Learning time: 0.140s 
+                        Mean value loss: 0.0093
+                    Mean surrogate loss: -0.0194
+                      Mean entropy loss: 2.6115
+                            Mean reward: 5.76
+                    Mean episode length: 94.73
+                        Mean action std: 0.29
+            Episode_Reward/lin_vel_z_l2: -0.0023
+           Episode_Reward/ang_vel_xy_l2: -0.0028
+     Episode_Reward/flat_orientation_l2: -0.0001
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0029
+            Episode_Reward/joint_acc_l2: -0.0079
+        Episode_Reward/joint_pos_limits: -0.0000
+             Episode_Reward/joint_power: -0.0002
+             Episode_Reward/stand_still: -0.0183
+       Episode_Reward/joint_pos_penalty: -0.0188
+       Episode_Reward/wheel_vel_penalty: -0.0053
+          Episode_Reward/action_rate_l2: -0.0387
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0047
+    Episode_Reward/track_lin_vel_xy_exp: 0.3556
+     Episode_Reward/track_ang_vel_z_exp: 0.2221
+           Episode_Reward/feet_air_time: 0.0033
+  Episode_Reward/feet_air_time_variance: -0.0054
+        Episode_Reward/feet_height_body: -0.0002
+                  Episode_Reward/upward: 0.1306
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0036
+                    Episode_Reward/tilt: -0.0111
+       Episode_Reward/wheel_action_rate: -0.0320
+            Episode_Reward/roll_penalty: -0.0004
+         Episode_Reward/hip_action_rate: -0.0317
+          Episode_Reward/step_clearance: -0.0049
+                 Episode_Reward/anomaly: -0.0009
+      Episode_Reward/wheel_lift_ceiling: -0.0272
+      Episode_Reward/wheel_impact_speed: -0.0006
+      Episode_Reward/wheel_impact_force: -0.0135
+             Episode_Reward/wheel_scrub: -0.0079
+                Episode_Reward/airborne: -0.0024
+           Episode_Reward/leg_acc_hinge: -0.0003
+                   Metrics/success_rate: 0.9792
+     Metrics/base_velocity/error_vel_xy: 0.1416
+    Metrics/base_velocity/error_vel_yaw: 0.1747
+           Episode_Termination/time_out: 0.1353
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0028
+--------------------------------------------------------------------------------
+                         Iteration time: 1.06s
+                           Time elapsed: 0:00:09
+                                    ETA: 0:01:29
+
+################################################################################
+[1m                          Learning iteration 6806/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 172032 
+                       Steps per second: 20685 
+                        Collection time: 1.024s 
+                          Learning time: 0.164s 
+                        Mean value loss: 0.0071
+                    Mean surrogate loss: -0.0202
+                      Mean entropy loss: 2.4492
+                            Mean reward: 7.67
+                    Mean episode length: 117.33
+                        Mean action std: 0.29
+            Episode_Reward/lin_vel_z_l2: -0.0025
+           Episode_Reward/ang_vel_xy_l2: -0.0033
+     Episode_Reward/flat_orientation_l2: -0.0000
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0035
+            Episode_Reward/joint_acc_l2: -0.0098
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0002
+             Episode_Reward/stand_still: -0.0203
+       Episode_Reward/joint_pos_penalty: -0.0236
+       Episode_Reward/wheel_vel_penalty: -0.0060
+          Episode_Reward/action_rate_l2: -0.0449
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0060
+    Episode_Reward/track_lin_vel_xy_exp: 0.4271
+     Episode_Reward/track_ang_vel_z_exp: 0.2670
+           Episode_Reward/feet_air_time: 0.0043
+  Episode_Reward/feet_air_time_variance: -0.0068
+        Episode_Reward/feet_height_body: -0.0002
+                  Episode_Reward/upward: 0.1557
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0045
+                    Episode_Reward/tilt: -0.0124
+       Episode_Reward/wheel_action_rate: -0.0378
+            Episode_Reward/roll_penalty: -0.0001
+         Episode_Reward/hip_action_rate: -0.0401
+          Episode_Reward/step_clearance: -0.0044
+                 Episode_Reward/anomaly: -0.0000
+      Episode_Reward/wheel_lift_ceiling: -0.0123
+      Episode_Reward/wheel_impact_speed: -0.0016
+      Episode_Reward/wheel_impact_force: -0.0161
+             Episode_Reward/wheel_scrub: -0.0093
+                Episode_Reward/airborne: -0.0022
+           Episode_Reward/leg_acc_hinge: -0.0004
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1270
+    Metrics/base_velocity/error_vel_yaw: 0.1691
+           Episode_Termination/time_out: 0.1550
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0029
+--------------------------------------------------------------------------------
+                         Iteration time: 1.19s
+                           Time elapsed: 0:00:11
+                                    ETA: 0:01:24
+
+################################################################################
+[1m                          Learning iteration 6807/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 196608 
+                       Steps per second: 21895 
+                        Collection time: 0.974s 
+                          Learning time: 0.149s 
+                        Mean value loss: 0.0087
+                    Mean surrogate loss: -0.0164
+                      Mean entropy loss: 2.3063
+                            Mean reward: 10.08
+                    Mean episode length: 139.41
+                        Mean action std: 0.28
+            Episode_Reward/lin_vel_z_l2: -0.0032
+           Episode_Reward/ang_vel_xy_l2: -0.0041
+     Episode_Reward/flat_orientation_l2: -0.0001
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0043
+            Episode_Reward/joint_acc_l2: -0.0143
+        Episode_Reward/joint_pos_limits: -0.0000
+             Episode_Reward/joint_power: -0.0003
+             Episode_Reward/stand_still: -0.0181
+       Episode_Reward/joint_pos_penalty: -0.0310
+       Episode_Reward/wheel_vel_penalty: -0.0049
+          Episode_Reward/action_rate_l2: -0.0534
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0072
+    Episode_Reward/track_lin_vel_xy_exp: 0.4878
+     Episode_Reward/track_ang_vel_z_exp: 0.3044
+           Episode_Reward/feet_air_time: 0.0063
+  Episode_Reward/feet_air_time_variance: -0.0065
+        Episode_Reward/feet_height_body: -0.0003
+                  Episode_Reward/upward: 0.1799
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0054
+                    Episode_Reward/tilt: -0.0146
+       Episode_Reward/wheel_action_rate: -0.0435
+            Episode_Reward/roll_penalty: -0.0001
+         Episode_Reward/hip_action_rate: -0.0468
+          Episode_Reward/step_clearance: -0.0034
+                 Episode_Reward/anomaly: -0.0001
+      Episode_Reward/wheel_lift_ceiling: -0.0283
+      Episode_Reward/wheel_impact_speed: -0.0017
+      Episode_Reward/wheel_impact_force: -0.0221
+             Episode_Reward/wheel_scrub: -0.0099
+                Episode_Reward/airborne: -0.0035
+           Episode_Reward/leg_acc_hinge: -0.0006
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1391
+    Metrics/base_velocity/error_vel_yaw: 0.1794
+           Episode_Termination/time_out: 0.1794
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0029
+--------------------------------------------------------------------------------
+                         Iteration time: 1.12s
+                           Time elapsed: 0:00:12
+                                    ETA: 0:01:19
+
+################################################################################
+[1m                          Learning iteration 6808/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 221184 
+                       Steps per second: 21012 
+                        Collection time: 1.011s 
+                          Learning time: 0.159s 
+                        Mean value loss: 0.0066
+                    Mean surrogate loss: -0.0204
+                      Mean entropy loss: 2.1024
+                            Mean reward: 12.31
+                    Mean episode length: 166.67
+                        Mean action std: 0.28
+            Episode_Reward/lin_vel_z_l2: -0.0028
+           Episode_Reward/ang_vel_xy_l2: -0.0038
+     Episode_Reward/flat_orientation_l2: -0.0001
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0041
+            Episode_Reward/joint_acc_l2: -0.0100
+        Episode_Reward/joint_pos_limits: -0.0000
+             Episode_Reward/joint_power: -0.0002
+             Episode_Reward/stand_still: -0.0314
+       Episode_Reward/joint_pos_penalty: -0.0279
+       Episode_Reward/wheel_vel_penalty: -0.0076
+          Episode_Reward/action_rate_l2: -0.0583
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0064
+    Episode_Reward/track_lin_vel_xy_exp: 0.5555
+     Episode_Reward/track_ang_vel_z_exp: 0.3491
+           Episode_Reward/feet_air_time: 0.0054
+  Episode_Reward/feet_air_time_variance: -0.0086
+        Episode_Reward/feet_height_body: -0.0003
+                  Episode_Reward/upward: 0.2039
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0056
+                    Episode_Reward/tilt: -0.0164
+       Episode_Reward/wheel_action_rate: -0.0472
+            Episode_Reward/roll_penalty: -0.0001
+         Episode_Reward/hip_action_rate: -0.0477
+          Episode_Reward/step_clearance: -0.0024
+                 Episode_Reward/anomaly: -0.0003
+      Episode_Reward/wheel_lift_ceiling: -0.0146
+      Episode_Reward/wheel_impact_speed: -0.0012
+      Episode_Reward/wheel_impact_force: -0.0189
+             Episode_Reward/wheel_scrub: -0.0118
+                Episode_Reward/airborne: -0.0022
+           Episode_Reward/leg_acc_hinge: -0.0003
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1320
+    Metrics/base_velocity/error_vel_yaw: 0.1700
+           Episode_Termination/time_out: 0.2017
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0029
+--------------------------------------------------------------------------------
+                         Iteration time: 1.17s
+                           Time elapsed: 0:00:13
+                                    ETA: 0:01:15
+
+################################################################################
+[1m                          Learning iteration 6809/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 245760 
+                       Steps per second: 21060 
+                        Collection time: 1.022s 
+                          Learning time: 0.145s 
+                        Mean value loss: 0.0061
+                    Mean surrogate loss: -0.0175
+                      Mean entropy loss: 1.9609
+                            Mean reward: 13.98
+                    Mean episode length: 187.61
+                        Mean action std: 0.28
+            Episode_Reward/lin_vel_z_l2: -0.0035
+           Episode_Reward/ang_vel_xy_l2: -0.0043
+     Episode_Reward/flat_orientation_l2: -0.0001
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0054
+            Episode_Reward/joint_acc_l2: -0.0147
+        Episode_Reward/joint_pos_limits: -0.0000
+             Episode_Reward/joint_power: -0.0003
+             Episode_Reward/stand_still: -0.0311
+       Episode_Reward/joint_pos_penalty: -0.0335
+       Episode_Reward/wheel_vel_penalty: -0.0082
+          Episode_Reward/action_rate_l2: -0.0652
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0085
+    Episode_Reward/track_lin_vel_xy_exp: 0.6180
+     Episode_Reward/track_ang_vel_z_exp: 0.3830
+           Episode_Reward/feet_air_time: 0.0065
+  Episode_Reward/feet_air_time_variance: -0.0110
+        Episode_Reward/feet_height_body: -0.0003
+                  Episode_Reward/upward: 0.2278
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0068
+                    Episode_Reward/tilt: -0.0189
+       Episode_Reward/wheel_action_rate: -0.0545
+            Episode_Reward/roll_penalty: -0.0002
+         Episode_Reward/hip_action_rate: -0.0559
+          Episode_Reward/step_clearance: -0.0034
+                 Episode_Reward/anomaly: -0.0001
+      Episode_Reward/wheel_lift_ceiling: -0.0262
+      Episode_Reward/wheel_impact_speed: -0.0020
+      Episode_Reward/wheel_impact_force: -0.0252
+             Episode_Reward/wheel_scrub: -0.0137
+                Episode_Reward/airborne: -0.0026
+           Episode_Reward/leg_acc_hinge: -0.0006
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1385
+    Metrics/base_velocity/error_vel_yaw: 0.1823
+           Episode_Termination/time_out: 0.2258
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0029
+--------------------------------------------------------------------------------
+                         Iteration time: 1.17s
+                           Time elapsed: 0:00:14
+                                    ETA: 0:01:12
+
+################################################################################
+[1m                          Learning iteration 6810/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 270336 
+                       Steps per second: 18100 
+                        Collection time: 1.217s 
+                          Learning time: 0.141s 
+                        Mean value loss: 0.0051
+                    Mean surrogate loss: -0.0209
+                      Mean entropy loss: 1.7302
+                            Mean reward: 16.26
+                    Mean episode length: 216.76
+                        Mean action std: 0.27
+            Episode_Reward/lin_vel_z_l2: -0.0042
+           Episode_Reward/ang_vel_xy_l2: -0.0053
+     Episode_Reward/flat_orientation_l2: -0.0001
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0060
+            Episode_Reward/joint_acc_l2: -0.0188
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0004
+             Episode_Reward/stand_still: -0.0295
+       Episode_Reward/joint_pos_penalty: -0.0382
+       Episode_Reward/wheel_vel_penalty: -0.0077
+          Episode_Reward/action_rate_l2: -0.0741
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0096
+    Episode_Reward/track_lin_vel_xy_exp: 0.6960
+     Episode_Reward/track_ang_vel_z_exp: 0.4252
+           Episode_Reward/feet_air_time: 0.0074
+  Episode_Reward/feet_air_time_variance: -0.0084
+        Episode_Reward/feet_height_body: -0.0004
+                  Episode_Reward/upward: 0.2519
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0072
+                    Episode_Reward/tilt: -0.0199
+       Episode_Reward/wheel_action_rate: -0.0593
+            Episode_Reward/roll_penalty: -0.0001
+         Episode_Reward/hip_action_rate: -0.0611
+          Episode_Reward/step_clearance: -0.0046
+                 Episode_Reward/anomaly: -0.0002
+      Episode_Reward/wheel_lift_ceiling: -0.0226
+      Episode_Reward/wheel_impact_speed: -0.0018
+      Episode_Reward/wheel_impact_force: -0.0286
+             Episode_Reward/wheel_scrub: -0.0150
+                Episode_Reward/airborne: -0.0044
+           Episode_Reward/leg_acc_hinge: -0.0008
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1229
+    Metrics/base_velocity/error_vel_yaw: 0.1795
+           Episode_Termination/time_out: 0.2494
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0029
+--------------------------------------------------------------------------------
+                         Iteration time: 1.36s
+                           Time elapsed: 0:00:15
+                                    ETA: 0:01:10
+
+################################################################################
+[1m                          Learning iteration 6811/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 294912 
+                       Steps per second: 21293 
+                        Collection time: 0.975s 
+                          Learning time: 0.179s 
+                        Mean value loss: 0.0053
+                    Mean surrogate loss: -0.0170
+                      Mean entropy loss: 1.5763
+                            Mean reward: 18.50
+                    Mean episode length: 243.71
+                        Mean action std: 0.27
+            Episode_Reward/lin_vel_z_l2: -0.0043
+           Episode_Reward/ang_vel_xy_l2: -0.0059
+     Episode_Reward/flat_orientation_l2: -0.0001
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0065
+            Episode_Reward/joint_acc_l2: -0.0171
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0004
+             Episode_Reward/stand_still: -0.0264
+       Episode_Reward/joint_pos_penalty: -0.0426
+       Episode_Reward/wheel_vel_penalty: -0.0071
+          Episode_Reward/action_rate_l2: -0.0788
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0102
+    Episode_Reward/track_lin_vel_xy_exp: 0.7661
+     Episode_Reward/track_ang_vel_z_exp: 0.4646
+           Episode_Reward/feet_air_time: 0.0085
+  Episode_Reward/feet_air_time_variance: -0.0108
+        Episode_Reward/feet_height_body: -0.0004
+                  Episode_Reward/upward: 0.2761
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0081
+                    Episode_Reward/tilt: -0.0221
+       Episode_Reward/wheel_action_rate: -0.0630
+            Episode_Reward/roll_penalty: -0.0002
+         Episode_Reward/hip_action_rate: -0.0672
+          Episode_Reward/step_clearance: -0.0040
+                 Episode_Reward/anomaly: -0.0001
+      Episode_Reward/wheel_lift_ceiling: -0.0149
+      Episode_Reward/wheel_impact_speed: -0.0018
+      Episode_Reward/wheel_impact_force: -0.0311
+             Episode_Reward/wheel_scrub: -0.0167
+                Episode_Reward/airborne: -0.0035
+           Episode_Reward/leg_acc_hinge: -0.0007
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1224
+    Metrics/base_velocity/error_vel_yaw: 0.1814
+           Episode_Termination/time_out: 0.2768
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0029
+--------------------------------------------------------------------------------
+                         Iteration time: 1.15s
+                           Time elapsed: 0:00:17
+                                    ETA: 0:01:08
+
+################################################################################
+[1m                          Learning iteration 6812/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 319488 
+                       Steps per second: 22582 
+                        Collection time: 0.915s 
+                          Learning time: 0.174s 
+                        Mean value loss: 0.0219
+                    Mean surrogate loss: -0.0089
+                      Mean entropy loss: 1.4470
+                            Mean reward: 20.04
+                    Mean episode length: 264.37
+                        Mean action std: 0.27
+            Episode_Reward/lin_vel_z_l2: -0.0050
+           Episode_Reward/ang_vel_xy_l2: -0.0063
+     Episode_Reward/flat_orientation_l2: -0.0001
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0076
+            Episode_Reward/joint_acc_l2: -0.0213
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0004
+             Episode_Reward/stand_still: -0.0104
+       Episode_Reward/joint_pos_penalty: -0.0551
+       Episode_Reward/wheel_vel_penalty: -0.0031
+          Episode_Reward/action_rate_l2: -0.0853
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0119
+    Episode_Reward/track_lin_vel_xy_exp: 0.8246
+     Episode_Reward/track_ang_vel_z_exp: 0.5087
+           Episode_Reward/feet_air_time: 0.0114
+  Episode_Reward/feet_air_time_variance: -0.0120
+        Episode_Reward/feet_height_body: -0.0005
+                  Episode_Reward/upward: 0.2993
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0093
+                    Episode_Reward/tilt: -0.0254
+       Episode_Reward/wheel_action_rate: -0.0675
+            Episode_Reward/roll_penalty: -0.0002
+         Episode_Reward/hip_action_rate: -0.0761
+          Episode_Reward/step_clearance: -0.0026
+                 Episode_Reward/anomaly: -0.0001
+      Episode_Reward/wheel_lift_ceiling: -0.0244
+      Episode_Reward/wheel_impact_speed: -0.0037
+      Episode_Reward/wheel_impact_force: -0.0345
+             Episode_Reward/wheel_scrub: -0.0171
+                Episode_Reward/airborne: -0.0042
+           Episode_Reward/leg_acc_hinge: -0.0009
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1271
+    Metrics/base_velocity/error_vel_yaw: 0.1751
+           Episode_Termination/time_out: 0.3013
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0029
+--------------------------------------------------------------------------------
+                         Iteration time: 1.09s
+                           Time elapsed: 0:00:18
+                                    ETA: 0:01:05
+
+################################################################################
+[1m                          Learning iteration 6813/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 344064 
+                       Steps per second: 20720 
+                        Collection time: 1.039s 
+                          Learning time: 0.147s 
+                        Mean value loss: 0.0323
+                    Mean surrogate loss: -0.0087
+                      Mean entropy loss: 1.3986
+                            Mean reward: 21.93
+                    Mean episode length: 286.57
+                        Mean action std: 0.27
+            Episode_Reward/lin_vel_z_l2: -0.0048
+           Episode_Reward/ang_vel_xy_l2: -0.0064
+     Episode_Reward/flat_orientation_l2: -0.0001
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0078
+            Episode_Reward/joint_acc_l2: -0.0208
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0005
+             Episode_Reward/stand_still: -0.0375
+       Episode_Reward/joint_pos_penalty: -0.0505
+       Episode_Reward/wheel_vel_penalty: -0.0104
+          Episode_Reward/action_rate_l2: -0.0901
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0112
+    Episode_Reward/track_lin_vel_xy_exp: 0.8895
+     Episode_Reward/track_ang_vel_z_exp: 0.5457
+           Episode_Reward/feet_air_time: 0.0105
+  Episode_Reward/feet_air_time_variance: -0.0136
+        Episode_Reward/feet_height_body: -0.0005
+                  Episode_Reward/upward: 0.3238
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0094
+                    Episode_Reward/tilt: -0.0254
+       Episode_Reward/wheel_action_rate: -0.0719
+            Episode_Reward/roll_penalty: -0.0002
+         Episode_Reward/hip_action_rate: -0.0785
+          Episode_Reward/step_clearance: -0.0055
+                 Episode_Reward/anomaly: -0.0000
+      Episode_Reward/wheel_lift_ceiling: -0.0167
+      Episode_Reward/wheel_impact_speed: -0.0018
+      Episode_Reward/wheel_impact_force: -0.0331
+             Episode_Reward/wheel_scrub: -0.0192
+                Episode_Reward/airborne: -0.0040
+           Episode_Reward/leg_acc_hinge: -0.0009
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1304
+    Metrics/base_velocity/error_vel_yaw: 0.1807
+           Episode_Termination/time_out: 0.3229
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0029
+--------------------------------------------------------------------------------
+                         Iteration time: 1.19s
+                           Time elapsed: 0:00:19
+                                    ETA: 0:01:03
+
+################################################################################
+[1m                          Learning iteration 6814/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 368640 
+                       Steps per second: 21429 
+                        Collection time: 0.979s 
+                          Learning time: 0.168s 
+                        Mean value loss: 0.0156
+                    Mean surrogate loss: -0.0104
+                      Mean entropy loss: 1.3370
+                            Mean reward: 23.43
+                    Mean episode length: 308.03
+                        Mean action std: 0.27
+            Episode_Reward/lin_vel_z_l2: -0.0057
+           Episode_Reward/ang_vel_xy_l2: -0.0083
+     Episode_Reward/flat_orientation_l2: -0.0004
+          Episode_Reward/base_height_l2: -0.0001
+        Episode_Reward/joint_torques_l2: -0.0082
+            Episode_Reward/joint_acc_l2: -0.0238
+        Episode_Reward/joint_pos_limits: -0.0008
+             Episode_Reward/joint_power: -0.0005
+             Episode_Reward/stand_still: -0.0167
+       Episode_Reward/joint_pos_penalty: -0.0680
+       Episode_Reward/wheel_vel_penalty: -0.0046
+          Episode_Reward/action_rate_l2: -0.0967
+      Episode_Reward/undesired_contacts: -0.0002
+          Episode_Reward/contact_forces: -0.0131
+    Episode_Reward/track_lin_vel_xy_exp: 0.9244
+     Episode_Reward/track_ang_vel_z_exp: 0.5674
+           Episode_Reward/feet_air_time: 0.0128
+  Episode_Reward/feet_air_time_variance: -0.0182
+        Episode_Reward/feet_height_body: -0.0007
+                  Episode_Reward/upward: 0.3474
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0136
+                    Episode_Reward/tilt: -0.0358
+       Episode_Reward/wheel_action_rate: -0.0772
+            Episode_Reward/roll_penalty: -0.0022
+         Episode_Reward/hip_action_rate: -0.0892
+          Episode_Reward/step_clearance: -0.0054
+                 Episode_Reward/anomaly: -0.0039
+      Episode_Reward/wheel_lift_ceiling: -0.0492
+      Episode_Reward/wheel_impact_speed: -0.0046
+      Episode_Reward/wheel_impact_force: -0.0386
+             Episode_Reward/wheel_scrub: -0.0179
+                Episode_Reward/airborne: -0.0053
+           Episode_Reward/leg_acc_hinge: -0.0009
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1624
+    Metrics/base_velocity/error_vel_yaw: 0.2012
+           Episode_Termination/time_out: 0.3440
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0039
+--------------------------------------------------------------------------------
+                         Iteration time: 1.15s
+                           Time elapsed: 0:00:20
+                                    ETA: 0:01:01
+
+################################################################################
+[1m                          Learning iteration 6815/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 393216 
+                       Steps per second: 21403 
+                        Collection time: 0.983s 
+                          Learning time: 0.165s 
+                        Mean value loss: 0.0178
+                    Mean surrogate loss: -0.0122
+                      Mean entropy loss: 1.2355
+                            Mean reward: 25.35
+                    Mean episode length: 330.18
+                        Mean action std: 0.27
+            Episode_Reward/lin_vel_z_l2: -0.0058
+           Episode_Reward/ang_vel_xy_l2: -0.0085
+     Episode_Reward/flat_orientation_l2: -0.0001
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0087
+            Episode_Reward/joint_acc_l2: -0.0289
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0006
+             Episode_Reward/stand_still: -0.0195
+       Episode_Reward/joint_pos_penalty: -0.0652
+       Episode_Reward/wheel_vel_penalty: -0.0050
+          Episode_Reward/action_rate_l2: -0.1035
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0147
+    Episode_Reward/track_lin_vel_xy_exp: 1.0316
+     Episode_Reward/track_ang_vel_z_exp: 0.6294
+           Episode_Reward/feet_air_time: 0.0151
+  Episode_Reward/feet_air_time_variance: -0.0133
+        Episode_Reward/feet_height_body: -0.0006
+                  Episode_Reward/upward: 0.3713
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0113
+                    Episode_Reward/tilt: -0.0316
+       Episode_Reward/wheel_action_rate: -0.0811
+            Episode_Reward/roll_penalty: -0.0003
+         Episode_Reward/hip_action_rate: -0.0909
+          Episode_Reward/step_clearance: -0.0060
+                 Episode_Reward/anomaly: -0.0000
+      Episode_Reward/wheel_lift_ceiling: -0.0216
+      Episode_Reward/wheel_impact_speed: -0.0024
+      Episode_Reward/wheel_impact_force: -0.0480
+             Episode_Reward/wheel_scrub: -0.0203
+                Episode_Reward/airborne: -0.0041
+           Episode_Reward/leg_acc_hinge: -0.0013
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1203
+    Metrics/base_velocity/error_vel_yaw: 0.1767
+           Episode_Termination/time_out: 0.3632
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0039
+--------------------------------------------------------------------------------
+                         Iteration time: 1.15s
+                           Time elapsed: 0:00:21
+                                    ETA: 0:00:59
+
+################################################################################
+[1m                          Learning iteration 6816/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 417792 
+                       Steps per second: 19971 
+                        Collection time: 1.069s 
+                          Learning time: 0.162s 
+                        Mean value loss: 0.0328
+                    Mean surrogate loss: -0.0061
+                      Mean entropy loss: 1.1754
+                            Mean reward: 27.70
+                    Mean episode length: 359.47
+                        Mean action std: 0.27
+            Episode_Reward/lin_vel_z_l2: -0.0056
+           Episode_Reward/ang_vel_xy_l2: -0.0077
+     Episode_Reward/flat_orientation_l2: -0.0001
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0087
+            Episode_Reward/joint_acc_l2: -0.0210
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0005
+             Episode_Reward/stand_still: -0.0436
+       Episode_Reward/joint_pos_penalty: -0.0575
+       Episode_Reward/wheel_vel_penalty: -0.0111
+          Episode_Reward/action_rate_l2: -0.1064
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0133
+    Episode_Reward/track_lin_vel_xy_exp: 1.1079
+     Episode_Reward/track_ang_vel_z_exp: 0.6827
+           Episode_Reward/feet_air_time: 0.0125
+  Episode_Reward/feet_air_time_variance: -0.0180
+        Episode_Reward/feet_height_body: -0.0006
+                  Episode_Reward/upward: 0.3959
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0116
+                    Episode_Reward/tilt: -0.0326
+       Episode_Reward/wheel_action_rate: -0.0858
+            Episode_Reward/roll_penalty: -0.0003
+         Episode_Reward/hip_action_rate: -0.0936
+          Episode_Reward/step_clearance: -0.0050
+                 Episode_Reward/anomaly: -0.0003
+      Episode_Reward/wheel_lift_ceiling: -0.0144
+      Episode_Reward/wheel_impact_speed: -0.0018
+      Episode_Reward/wheel_impact_force: -0.0371
+             Episode_Reward/wheel_scrub: -0.0205
+                Episode_Reward/airborne: -0.0033
+           Episode_Reward/leg_acc_hinge: -0.0009
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1134
+    Metrics/base_velocity/error_vel_yaw: 0.1654
+           Episode_Termination/time_out: 0.3900
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0039
+--------------------------------------------------------------------------------
+                         Iteration time: 1.23s
+                           Time elapsed: 0:00:22
+                                    ETA: 0:00:57
+
+################################################################################
+[1m                          Learning iteration 6817/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 442368 
+                       Steps per second: 19197 
+                        Collection time: 1.143s 
+                          Learning time: 0.137s 
+                        Mean value loss: 0.0142
+                    Mean surrogate loss: -0.0105
+                      Mean entropy loss: 1.1213
+                            Mean reward: 29.90
+                    Mean episode length: 387.31
+                        Mean action std: 0.26
+            Episode_Reward/lin_vel_z_l2: -0.0071
+           Episode_Reward/ang_vel_xy_l2: -0.0092
+     Episode_Reward/flat_orientation_l2: -0.0003
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0107
+            Episode_Reward/joint_acc_l2: -0.0298
+        Episode_Reward/joint_pos_limits: -0.0001
+             Episode_Reward/joint_power: -0.0006
+             Episode_Reward/stand_still: -0.0167
+       Episode_Reward/joint_pos_penalty: -0.0747
+       Episode_Reward/wheel_vel_penalty: -0.0043
+          Episode_Reward/action_rate_l2: -0.1177
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0164
+    Episode_Reward/track_lin_vel_xy_exp: 1.1490
+     Episode_Reward/track_ang_vel_z_exp: 0.7101
+           Episode_Reward/feet_air_time: 0.0156
+  Episode_Reward/feet_air_time_variance: -0.0194
+        Episode_Reward/feet_height_body: -0.0009
+                  Episode_Reward/upward: 0.4197
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0141
+                    Episode_Reward/tilt: -0.0391
+       Episode_Reward/wheel_action_rate: -0.0912
+            Episode_Reward/roll_penalty: -0.0008
+         Episode_Reward/hip_action_rate: -0.1068
+          Episode_Reward/step_clearance: -0.0055
+                 Episode_Reward/anomaly: -0.0018
+      Episode_Reward/wheel_lift_ceiling: -0.0599
+      Episode_Reward/wheel_impact_speed: -0.0039
+      Episode_Reward/wheel_impact_force: -0.0488
+             Episode_Reward/wheel_scrub: -0.0231
+                Episode_Reward/airborne: -0.0070
+           Episode_Reward/leg_acc_hinge: -0.0012
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1322
+    Metrics/base_velocity/error_vel_yaw: 0.1779
+           Episode_Termination/time_out: 0.4162
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0045
+--------------------------------------------------------------------------------
+                         Iteration time: 1.28s
+                           Time elapsed: 0:00:24
+                                    ETA: 0:00:56
+
+################################################################################
+[1m                          Learning iteration 6818/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 466944 
+                       Steps per second: 22899 
+                        Collection time: 0.922s 
+                          Learning time: 0.151s 
+                        Mean value loss: 0.0256
+                    Mean surrogate loss: -0.0061
+                      Mean entropy loss: 1.0371
+                            Mean reward: 31.83
+                    Mean episode length: 404.46
+                        Mean action std: 0.26
+            Episode_Reward/lin_vel_z_l2: -0.0060
+           Episode_Reward/ang_vel_xy_l2: -0.0083
+     Episode_Reward/flat_orientation_l2: -0.0001
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0104
+            Episode_Reward/joint_acc_l2: -0.0274
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0006
+             Episode_Reward/stand_still: -0.0131
+       Episode_Reward/joint_pos_penalty: -0.0805
+       Episode_Reward/wheel_vel_penalty: -0.0018
+          Episode_Reward/action_rate_l2: -0.1193
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0173
+    Episode_Reward/track_lin_vel_xy_exp: 1.2288
+     Episode_Reward/track_ang_vel_z_exp: 0.7606
+           Episode_Reward/feet_air_time: 0.0160
+  Episode_Reward/feet_air_time_variance: -0.0199
+        Episode_Reward/feet_height_body: -0.0008
+                  Episode_Reward/upward: 0.4438
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0141
+                    Episode_Reward/tilt: -0.0362
+       Episode_Reward/wheel_action_rate: -0.0930
+            Episode_Reward/roll_penalty: -0.0003
+         Episode_Reward/hip_action_rate: -0.1066
+          Episode_Reward/step_clearance: -0.0049
+                 Episode_Reward/anomaly: -0.0000
+      Episode_Reward/wheel_lift_ceiling: -0.0216
+      Episode_Reward/wheel_impact_speed: -0.0053
+      Episode_Reward/wheel_impact_force: -0.0532
+             Episode_Reward/wheel_scrub: -0.0245
+                Episode_Reward/airborne: -0.0062
+           Episode_Reward/leg_acc_hinge: -0.0011
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1241
+    Metrics/base_velocity/error_vel_yaw: 0.1693
+           Episode_Termination/time_out: 0.4358
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0049
+--------------------------------------------------------------------------------
+                         Iteration time: 1.07s
+                           Time elapsed: 0:00:25
+                                    ETA: 0:00:54
+
+################################################################################
+[1m                          Learning iteration 6819/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 491520 
+                       Steps per second: 19822 
+                        Collection time: 1.104s 
+                          Learning time: 0.136s 
+                        Mean value loss: 0.0283
+                    Mean surrogate loss: -0.0069
+                      Mean entropy loss: 0.9996
+                            Mean reward: 33.81
+                    Mean episode length: 429.19
+                        Mean action std: 0.26
+            Episode_Reward/lin_vel_z_l2: -0.0077
+           Episode_Reward/ang_vel_xy_l2: -0.0097
+     Episode_Reward/flat_orientation_l2: -0.0001
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0111
+            Episode_Reward/joint_acc_l2: -0.0290
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0007
+             Episode_Reward/stand_still: -0.0562
+       Episode_Reward/joint_pos_penalty: -0.0745
+       Episode_Reward/wheel_vel_penalty: -0.0135
+          Episode_Reward/action_rate_l2: -0.1269
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0165
+    Episode_Reward/track_lin_vel_xy_exp: 1.3064
+     Episode_Reward/track_ang_vel_z_exp: 0.7993
+           Episode_Reward/feet_air_time: 0.0148
+  Episode_Reward/feet_air_time_variance: -0.0232
+        Episode_Reward/feet_height_body: -0.0007
+                  Episode_Reward/upward: 0.4678
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0145
+                    Episode_Reward/tilt: -0.0379
+       Episode_Reward/wheel_action_rate: -0.1012
+            Episode_Reward/roll_penalty: -0.0003
+         Episode_Reward/hip_action_rate: -0.1136
+          Episode_Reward/step_clearance: -0.0085
+                 Episode_Reward/anomaly: -0.0002
+      Episode_Reward/wheel_lift_ceiling: -0.0303
+      Episode_Reward/wheel_impact_speed: -0.0021
+      Episode_Reward/wheel_impact_force: -0.0473
+             Episode_Reward/wheel_scrub: -0.0254
+                Episode_Reward/airborne: -0.0039
+           Episode_Reward/leg_acc_hinge: -0.0011
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1169
+    Metrics/base_velocity/error_vel_yaw: 0.1717
+           Episode_Termination/time_out: 0.4581
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0049
+--------------------------------------------------------------------------------
+                         Iteration time: 1.24s
+                           Time elapsed: 0:00:26
+                                    ETA: 0:00:52
+
+################################################################################
+[1m                          Learning iteration 6820/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 516096 
+                       Steps per second: 20276 
+                        Collection time: 1.048s 
+                          Learning time: 0.164s 
+                        Mean value loss: 0.1104
+                    Mean surrogate loss: -0.0139
+                      Mean entropy loss: 0.9975
+                            Mean reward: 36.25
+                    Mean episode length: 458.92
+                        Mean action std: 0.26
+            Episode_Reward/lin_vel_z_l2: -0.0081
+           Episode_Reward/ang_vel_xy_l2: -0.0094
+     Episode_Reward/flat_orientation_l2: -0.0001
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0109
+            Episode_Reward/joint_acc_l2: -0.0300
+        Episode_Reward/joint_pos_limits: -0.0000
+             Episode_Reward/joint_power: -0.0007
+             Episode_Reward/stand_still: -0.0314
+       Episode_Reward/joint_pos_penalty: -0.0759
+       Episode_Reward/wheel_vel_penalty: -0.0061
+          Episode_Reward/action_rate_l2: -0.1292
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0182
+    Episode_Reward/track_lin_vel_xy_exp: 1.3581
+     Episode_Reward/track_ang_vel_z_exp: 0.8380
+           Episode_Reward/feet_air_time: 0.0148
+  Episode_Reward/feet_air_time_variance: -0.0204
+        Episode_Reward/feet_height_body: -0.0009
+                  Episode_Reward/upward: 0.4919
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0151
+                    Episode_Reward/tilt: -0.0381
+       Episode_Reward/wheel_action_rate: -0.1030
+            Episode_Reward/roll_penalty: -0.0003
+         Episode_Reward/hip_action_rate: -0.1084
+          Episode_Reward/step_clearance: -0.0047
+                 Episode_Reward/anomaly: -0.0003
+      Episode_Reward/wheel_lift_ceiling: -0.0186
+      Episode_Reward/wheel_impact_speed: -0.0040
+      Episode_Reward/wheel_impact_force: -0.0563
+             Episode_Reward/wheel_scrub: -0.0281
+                Episode_Reward/airborne: -0.0062
+           Episode_Reward/leg_acc_hinge: -0.0011
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1256
+    Metrics/base_velocity/error_vel_yaw: 0.1733
+           Episode_Termination/time_out: 0.4832
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0049
+--------------------------------------------------------------------------------
+                         Iteration time: 1.21s
+                           Time elapsed: 0:00:27
+                                    ETA: 0:00:51
+
+################################################################################
+[1m                          Learning iteration 6821/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 540672 
+                       Steps per second: 19033 
+                        Collection time: 1.155s 
+                          Learning time: 0.136s 
+                        Mean value loss: 0.0137
+                    Mean surrogate loss: -0.0134
+                      Mean entropy loss: 1.0126
+                            Mean reward: 38.23
+                    Mean episode length: 482.48
+                        Mean action std: 0.26
+            Episode_Reward/lin_vel_z_l2: -0.0085
+           Episode_Reward/ang_vel_xy_l2: -0.0103
+     Episode_Reward/flat_orientation_l2: -0.0001
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0128
+            Episode_Reward/joint_acc_l2: -0.0362
+        Episode_Reward/joint_pos_limits: -0.0000
+             Episode_Reward/joint_power: -0.0007
+             Episode_Reward/stand_still: -0.0330
+       Episode_Reward/joint_pos_penalty: -0.0903
+       Episode_Reward/wheel_vel_penalty: -0.0082
+          Episode_Reward/action_rate_l2: -0.1404
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0196
+    Episode_Reward/track_lin_vel_xy_exp: 1.4034
+     Episode_Reward/track_ang_vel_z_exp: 0.8789
+           Episode_Reward/feet_air_time: 0.0188
+  Episode_Reward/feet_air_time_variance: -0.0223
+        Episode_Reward/feet_height_body: -0.0010
+                  Episode_Reward/upward: 0.5161
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0176
+                    Episode_Reward/tilt: -0.0418
+       Episode_Reward/wheel_action_rate: -0.1099
+            Episode_Reward/roll_penalty: -0.0003
+         Episode_Reward/hip_action_rate: -0.1255
+          Episode_Reward/step_clearance: -0.0037
+                 Episode_Reward/anomaly: -0.0002
+      Episode_Reward/wheel_lift_ceiling: -0.0194
+      Episode_Reward/wheel_impact_speed: -0.0046
+      Episode_Reward/wheel_impact_force: -0.0605
+             Episode_Reward/wheel_scrub: -0.0270
+                Episode_Reward/airborne: -0.0054
+           Episode_Reward/leg_acc_hinge: -0.0016
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1382
+    Metrics/base_velocity/error_vel_yaw: 0.1737
+           Episode_Termination/time_out: 0.5110
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0049
+--------------------------------------------------------------------------------
+                         Iteration time: 1.29s
+                           Time elapsed: 0:00:28
+                                    ETA: 0:00:50
+
+################################################################################
+[1m                          Learning iteration 6822/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 565248 
+                       Steps per second: 19793 
+                        Collection time: 1.075s 
+                          Learning time: 0.166s 
+                        Mean value loss: 0.0115
+                    Mean surrogate loss: -0.0140
+                      Mean entropy loss: 0.9526
+                            Mean reward: 40.42
+                    Mean episode length: 507.83
+                        Mean action std: 0.26
+            Episode_Reward/lin_vel_z_l2: -0.0069
+           Episode_Reward/ang_vel_xy_l2: -0.0099
+     Episode_Reward/flat_orientation_l2: -0.0001
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0118
+            Episode_Reward/joint_acc_l2: -0.0290
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0007
+             Episode_Reward/stand_still: -0.0831
+       Episode_Reward/joint_pos_penalty: -0.0723
+       Episode_Reward/wheel_vel_penalty: -0.0186
+          Episode_Reward/action_rate_l2: -0.1392
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0182
+    Episode_Reward/track_lin_vel_xy_exp: 1.5070
+     Episode_Reward/track_ang_vel_z_exp: 0.9217
+           Episode_Reward/feet_air_time: 0.0129
+  Episode_Reward/feet_air_time_variance: -0.0283
+        Episode_Reward/feet_height_body: -0.0008
+                  Episode_Reward/upward: 0.5400
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0166
+                    Episode_Reward/tilt: -0.0388
+       Episode_Reward/wheel_action_rate: -0.1148
+            Episode_Reward/roll_penalty: -0.0003
+         Episode_Reward/hip_action_rate: -0.1172
+          Episode_Reward/step_clearance: -0.0053
+                 Episode_Reward/anomaly: -0.0004
+      Episode_Reward/wheel_lift_ceiling: -0.0135
+      Episode_Reward/wheel_impact_speed: -0.0046
+      Episode_Reward/wheel_impact_force: -0.0458
+             Episode_Reward/wheel_scrub: -0.0316
+                Episode_Reward/airborne: -0.0058
+           Episode_Reward/leg_acc_hinge: -0.0010
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1153
+    Metrics/base_velocity/error_vel_yaw: 0.1719
+           Episode_Termination/time_out: 0.5356
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0049
+--------------------------------------------------------------------------------
+                         Iteration time: 1.24s
+                           Time elapsed: 0:00:30
+                                    ETA: 0:00:48
+
+################################################################################
+[1m                          Learning iteration 6823/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 589824 
+                       Steps per second: 21213 
+                        Collection time: 1.029s 
+                          Learning time: 0.130s 
+                        Mean value loss: 0.0127
+                    Mean surrogate loss: -0.0105
+                      Mean entropy loss: 0.8689
+                            Mean reward: 41.84
+                    Mean episode length: 526.09
+                        Mean action std: 0.26
+            Episode_Reward/lin_vel_z_l2: -0.0086
+           Episode_Reward/ang_vel_xy_l2: -0.0117
+     Episode_Reward/flat_orientation_l2: -0.0001
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0117
+            Episode_Reward/joint_acc_l2: -0.0344
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0007
+             Episode_Reward/stand_still: -0.0397
+       Episode_Reward/joint_pos_penalty: -0.0825
+       Episode_Reward/wheel_vel_penalty: -0.0104
+          Episode_Reward/action_rate_l2: -0.1484
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0198
+    Episode_Reward/track_lin_vel_xy_exp: 1.5503
+     Episode_Reward/track_ang_vel_z_exp: 0.9641
+           Episode_Reward/feet_air_time: 0.0168
+  Episode_Reward/feet_air_time_variance: -0.0258
+        Episode_Reward/feet_height_body: -0.0010
+                  Episode_Reward/upward: 0.5632
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0163
+                    Episode_Reward/tilt: -0.0425
+       Episode_Reward/wheel_action_rate: -0.1176
+            Episode_Reward/roll_penalty: -0.0003
+         Episode_Reward/hip_action_rate: -0.1236
+          Episode_Reward/step_clearance: -0.0040
+                 Episode_Reward/anomaly: -0.0006
+      Episode_Reward/wheel_lift_ceiling: -0.0171
+      Episode_Reward/wheel_impact_speed: -0.0040
+      Episode_Reward/wheel_impact_force: -0.0548
+             Episode_Reward/wheel_scrub: -0.0314
+                Episode_Reward/airborne: -0.0069
+           Episode_Reward/leg_acc_hinge: -0.0014
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1280
+    Metrics/base_velocity/error_vel_yaw: 0.1703
+           Episode_Termination/time_out: 0.5601
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0049
+--------------------------------------------------------------------------------
+                         Iteration time: 1.16s
+                           Time elapsed: 0:00:31
+                                    ETA: 0:00:47
+
+################################################################################
+[1m                          Learning iteration 6824/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 614400 
+                       Steps per second: 21290 
+                        Collection time: 1.016s 
+                          Learning time: 0.138s 
+                        Mean value loss: 0.0486
+                    Mean surrogate loss: -0.0068
+                      Mean entropy loss: 0.8362
+                            Mean reward: 43.03
+                    Mean episode length: 543.49
+                        Mean action std: 0.26
+            Episode_Reward/lin_vel_z_l2: -0.0088
+           Episode_Reward/ang_vel_xy_l2: -0.0107
+     Episode_Reward/flat_orientation_l2: -0.0002
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0137
+            Episode_Reward/joint_acc_l2: -0.0299
+        Episode_Reward/joint_pos_limits: -0.0000
+             Episode_Reward/joint_power: -0.0008
+             Episode_Reward/stand_still: -0.0619
+       Episode_Reward/joint_pos_penalty: -0.0944
+       Episode_Reward/wheel_vel_penalty: -0.0174
+          Episode_Reward/action_rate_l2: -0.1547
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0208
+    Episode_Reward/track_lin_vel_xy_exp: 1.6103
+     Episode_Reward/track_ang_vel_z_exp: 1.0083
+           Episode_Reward/feet_air_time: 0.0181
+  Episode_Reward/feet_air_time_variance: -0.0306
+        Episode_Reward/feet_height_body: -0.0009
+                  Episode_Reward/upward: 0.5880
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0186
+                    Episode_Reward/tilt: -0.0476
+       Episode_Reward/wheel_action_rate: -0.1234
+            Episode_Reward/roll_penalty: -0.0004
+         Episode_Reward/hip_action_rate: -0.1354
+          Episode_Reward/step_clearance: -0.0050
+                 Episode_Reward/anomaly: -0.0001
+      Episode_Reward/wheel_lift_ceiling: -0.0357
+      Episode_Reward/wheel_impact_speed: -0.0035
+      Episode_Reward/wheel_impact_force: -0.0576
+             Episode_Reward/wheel_scrub: -0.0336
+                Episode_Reward/airborne: -0.0059
+           Episode_Reward/leg_acc_hinge: -0.0011
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1323
+    Metrics/base_velocity/error_vel_yaw: 0.1690
+           Episode_Termination/time_out: 0.5787
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0049
+--------------------------------------------------------------------------------
+                         Iteration time: 1.15s
+                           Time elapsed: 0:00:32
+                                    ETA: 0:00:45
+
+################################################################################
+[1m                          Learning iteration 6825/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 638976 
+                       Steps per second: 19508 
+                        Collection time: 1.139s 
+                          Learning time: 0.121s 
+                        Mean value loss: 0.0714
+                    Mean surrogate loss: -0.0040
+                      Mean entropy loss: 0.8575
+                            Mean reward: 45.44
+                    Mean episode length: 572.02
+                        Mean action std: 0.26
+            Episode_Reward/lin_vel_z_l2: -0.0081
+           Episode_Reward/ang_vel_xy_l2: -0.0115
+     Episode_Reward/flat_orientation_l2: -0.0001
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0126
+            Episode_Reward/joint_acc_l2: -0.0344
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0008
+             Episode_Reward/stand_still: -0.0841
+       Episode_Reward/joint_pos_penalty: -0.0853
+       Episode_Reward/wheel_vel_penalty: -0.0206
+          Episode_Reward/action_rate_l2: -0.1568
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0207
+    Episode_Reward/track_lin_vel_xy_exp: 1.6971
+     Episode_Reward/track_ang_vel_z_exp: 1.0489
+           Episode_Reward/feet_air_time: 0.0160
+  Episode_Reward/feet_air_time_variance: -0.0285
+        Episode_Reward/feet_height_body: -0.0009
+                  Episode_Reward/upward: 0.6119
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0183
+                    Episode_Reward/tilt: -0.0457
+       Episode_Reward/wheel_action_rate: -0.1263
+            Episode_Reward/roll_penalty: -0.0004
+         Episode_Reward/hip_action_rate: -0.1326
+          Episode_Reward/step_clearance: -0.0050
+                 Episode_Reward/anomaly: -0.0003
+      Episode_Reward/wheel_lift_ceiling: -0.0226
+      Episode_Reward/wheel_impact_speed: -0.0046
+      Episode_Reward/wheel_impact_force: -0.0592
+             Episode_Reward/wheel_scrub: -0.0338
+                Episode_Reward/airborne: -0.0051
+           Episode_Reward/leg_acc_hinge: -0.0013
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1207
+    Metrics/base_velocity/error_vel_yaw: 0.1697
+           Episode_Termination/time_out: 0.5980
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0049
+--------------------------------------------------------------------------------
+                         Iteration time: 1.26s
+                           Time elapsed: 0:00:33
+                                    ETA: 0:00:44
+
+################################################################################
+[1m                          Learning iteration 6826/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 663552 
+                       Steps per second: 19985 
+                        Collection time: 1.079s 
+                          Learning time: 0.150s 
+                        Mean value loss: 0.0225
+                    Mean surrogate loss: -0.0066
+                      Mean entropy loss: 0.8592
+                            Mean reward: 46.52
+                    Mean episode length: 596.45
+                        Mean action std: 0.26
+            Episode_Reward/lin_vel_z_l2: -0.0107
+           Episode_Reward/ang_vel_xy_l2: -0.0132
+     Episode_Reward/flat_orientation_l2: -0.0003
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0157
+            Episode_Reward/joint_acc_l2: -0.0416
+        Episode_Reward/joint_pos_limits: -0.0003
+             Episode_Reward/joint_power: -0.0009
+             Episode_Reward/stand_still: -0.0506
+       Episode_Reward/joint_pos_penalty: -0.1059
+       Episode_Reward/wheel_vel_penalty: -0.0123
+          Episode_Reward/action_rate_l2: -0.1683
+      Episode_Reward/undesired_contacts: -0.0000
+          Episode_Reward/contact_forces: -0.0246
+    Episode_Reward/track_lin_vel_xy_exp: 1.7514
+     Episode_Reward/track_ang_vel_z_exp: 1.0838
+           Episode_Reward/feet_air_time: 0.0195
+  Episode_Reward/feet_air_time_variance: -0.0246
+        Episode_Reward/feet_height_body: -0.0012
+                  Episode_Reward/upward: 0.6356
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0207
+                    Episode_Reward/tilt: -0.0544
+       Episode_Reward/wheel_action_rate: -0.1322
+            Episode_Reward/roll_penalty: -0.0010
+         Episode_Reward/hip_action_rate: -0.1466
+          Episode_Reward/step_clearance: -0.0035
+                 Episode_Reward/anomaly: -0.0035
+      Episode_Reward/wheel_lift_ceiling: -0.1640
+      Episode_Reward/wheel_impact_speed: -0.0065
+      Episode_Reward/wheel_impact_force: -0.0726
+             Episode_Reward/wheel_scrub: -0.0356
+                Episode_Reward/airborne: -0.0097
+           Episode_Reward/leg_acc_hinge: -0.0016
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1273
+    Metrics/base_velocity/error_vel_yaw: 0.1730
+           Episode_Termination/time_out: 0.6223
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0056
+--------------------------------------------------------------------------------
+                         Iteration time: 1.23s
+                           Time elapsed: 0:00:35
+                                    ETA: 0:00:42
+
+################################################################################
+[1m                          Learning iteration 6827/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 688128 
+                       Steps per second: 20111 
+                        Collection time: 1.058s 
+                          Learning time: 0.164s 
+                        Mean value loss: 0.0079
+                    Mean surrogate loss: -0.0157
+                      Mean entropy loss: 0.7673
+                            Mean reward: 48.55
+                    Mean episode length: 623.80
+                        Mean action std: 0.26
+            Episode_Reward/lin_vel_z_l2: -0.0096
+           Episode_Reward/ang_vel_xy_l2: -0.0119
+     Episode_Reward/flat_orientation_l2: -0.0002
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0148
+            Episode_Reward/joint_acc_l2: -0.0383
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0009
+             Episode_Reward/stand_still: -0.0593
+       Episode_Reward/joint_pos_penalty: -0.1023
+       Episode_Reward/wheel_vel_penalty: -0.0147
+          Episode_Reward/action_rate_l2: -0.1727
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0230
+    Episode_Reward/track_lin_vel_xy_exp: 1.8202
+     Episode_Reward/track_ang_vel_z_exp: 1.1127
+           Episode_Reward/feet_air_time: 0.0198
+  Episode_Reward/feet_air_time_variance: -0.0280
+        Episode_Reward/feet_height_body: -0.0011
+                  Episode_Reward/upward: 0.6599
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0215
+                    Episode_Reward/tilt: -0.0518
+       Episode_Reward/wheel_action_rate: -0.1365
+            Episode_Reward/roll_penalty: -0.0004
+         Episode_Reward/hip_action_rate: -0.1487
+          Episode_Reward/step_clearance: -0.0042
+                 Episode_Reward/anomaly: -0.0005
+      Episode_Reward/wheel_lift_ceiling: -0.0186
+      Episode_Reward/wheel_impact_speed: -0.0038
+      Episode_Reward/wheel_impact_force: -0.0650
+             Episode_Reward/wheel_scrub: -0.0363
+                Episode_Reward/airborne: -0.0081
+           Episode_Reward/leg_acc_hinge: -0.0014
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1262
+    Metrics/base_velocity/error_vel_yaw: 0.1799
+           Episode_Termination/time_out: 0.6481
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0059
+--------------------------------------------------------------------------------
+                         Iteration time: 1.22s
+                           Time elapsed: 0:00:36
+                                    ETA: 0:00:41
+
+################################################################################
+[1m                          Learning iteration 6828/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 712704 
+                       Steps per second: 21241 
+                        Collection time: 0.999s 
+                          Learning time: 0.158s 
+                        Mean value loss: 0.0064
+                    Mean surrogate loss: -0.0177
+                      Mean entropy loss: 0.6409
+                            Mean reward: 50.18
+                    Mean episode length: 639.65
+                        Mean action std: 0.26
+            Episode_Reward/lin_vel_z_l2: -0.0108
+           Episode_Reward/ang_vel_xy_l2: -0.0122
+     Episode_Reward/flat_orientation_l2: -0.0002
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0167
+            Episode_Reward/joint_acc_l2: -0.0412
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0009
+             Episode_Reward/stand_still: -0.0359
+       Episode_Reward/joint_pos_penalty: -0.1200
+       Episode_Reward/wheel_vel_penalty: -0.0082
+          Episode_Reward/action_rate_l2: -0.1780
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0263
+    Episode_Reward/track_lin_vel_xy_exp: 1.8846
+     Episode_Reward/track_ang_vel_z_exp: 1.1695
+           Episode_Reward/feet_air_time: 0.0229
+  Episode_Reward/feet_air_time_variance: -0.0351
+        Episode_Reward/feet_height_body: -0.0012
+                  Episode_Reward/upward: 0.6830
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0227
+                    Episode_Reward/tilt: -0.0510
+       Episode_Reward/wheel_action_rate: -0.1368
+            Episode_Reward/roll_penalty: -0.0003
+         Episode_Reward/hip_action_rate: -0.1537
+          Episode_Reward/step_clearance: -0.0040
+                 Episode_Reward/anomaly: -0.0000
+      Episode_Reward/wheel_lift_ceiling: -0.0417
+      Episode_Reward/wheel_impact_speed: -0.0046
+      Episode_Reward/wheel_impact_force: -0.0757
+             Episode_Reward/wheel_scrub: -0.0372
+                Episode_Reward/airborne: -0.0078
+           Episode_Reward/leg_acc_hinge: -0.0017
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1250
+    Metrics/base_velocity/error_vel_yaw: 0.1704
+           Episode_Termination/time_out: 0.6679
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0059
+--------------------------------------------------------------------------------
+                         Iteration time: 1.16s
+                           Time elapsed: 0:00:37
+                                    ETA: 0:00:39
+
+################################################################################
+[1m                          Learning iteration 6829/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 737280 
+                       Steps per second: 18934 
+                        Collection time: 1.166s 
+                          Learning time: 0.132s 
+                        Mean value loss: 0.0287
+                    Mean surrogate loss: -0.0065
+                      Mean entropy loss: 0.5679
+                            Mean reward: 52.66
+                    Mean episode length: 664.44
+                        Mean action std: 0.26
+            Episode_Reward/lin_vel_z_l2: -0.0096
+           Episode_Reward/ang_vel_xy_l2: -0.0118
+     Episode_Reward/flat_orientation_l2: -0.0001
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0145
+            Episode_Reward/joint_acc_l2: -0.0356
+        Episode_Reward/joint_pos_limits: -0.0000
+             Episode_Reward/joint_power: -0.0008
+             Episode_Reward/stand_still: -0.0413
+       Episode_Reward/joint_pos_penalty: -0.0991
+       Episode_Reward/wheel_vel_penalty: -0.0100
+          Episode_Reward/action_rate_l2: -0.1733
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0228
+    Episode_Reward/track_lin_vel_xy_exp: 1.9686
+     Episode_Reward/track_ang_vel_z_exp: 1.2148
+           Episode_Reward/feet_air_time: 0.0179
+  Episode_Reward/feet_air_time_variance: -0.0272
+        Episode_Reward/feet_height_body: -0.0013
+                  Episode_Reward/upward: 0.7076
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0214
+                    Episode_Reward/tilt: -0.0491
+       Episode_Reward/wheel_action_rate: -0.1395
+            Episode_Reward/roll_penalty: -0.0004
+         Episode_Reward/hip_action_rate: -0.1469
+          Episode_Reward/step_clearance: -0.0202
+                 Episode_Reward/anomaly: -0.0000
+      Episode_Reward/wheel_lift_ceiling: -0.0087
+      Episode_Reward/wheel_impact_speed: -0.0047
+      Episode_Reward/wheel_impact_force: -0.0607
+             Episode_Reward/wheel_scrub: -0.0385
+                Episode_Reward/airborne: -0.0055
+           Episode_Reward/leg_acc_hinge: -0.0013
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1196
+    Metrics/base_velocity/error_vel_yaw: 0.1682
+           Episode_Termination/time_out: 0.6884
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0059
+--------------------------------------------------------------------------------
+                         Iteration time: 1.30s
+                           Time elapsed: 0:00:38
+                                    ETA: 0:00:38
+
+################################################################################
+[1m                          Learning iteration 6830/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 761856 
+                       Steps per second: 22124 
+                        Collection time: 0.977s 
+                          Learning time: 0.134s 
+                        Mean value loss: 0.0125
+                    Mean surrogate loss: -0.0102
+                      Mean entropy loss: 0.5271
+                            Mean reward: 55.88
+                    Mean episode length: 692.93
+                        Mean action std: 0.25
+            Episode_Reward/lin_vel_z_l2: -0.0106
+           Episode_Reward/ang_vel_xy_l2: -0.0148
+     Episode_Reward/flat_orientation_l2: -0.0003
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0180
+            Episode_Reward/joint_acc_l2: -0.0464
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0010
+             Episode_Reward/stand_still: -0.0439
+       Episode_Reward/joint_pos_penalty: -0.1235
+       Episode_Reward/wheel_vel_penalty: -0.0106
+          Episode_Reward/action_rate_l2: -0.1887
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0275
+    Episode_Reward/track_lin_vel_xy_exp: 1.9874
+     Episode_Reward/track_ang_vel_z_exp: 1.2406
+           Episode_Reward/feet_air_time: 0.0264
+  Episode_Reward/feet_air_time_variance: -0.0322
+        Episode_Reward/feet_height_body: -0.0013
+                  Episode_Reward/upward: 0.7260
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0241
+                    Episode_Reward/tilt: -0.0596
+       Episode_Reward/wheel_action_rate: -0.1442
+            Episode_Reward/roll_penalty: -0.0008
+         Episode_Reward/hip_action_rate: -0.1698
+          Episode_Reward/step_clearance: -0.0041
+                 Episode_Reward/anomaly: -0.0014
+      Episode_Reward/wheel_lift_ceiling: -0.0341
+      Episode_Reward/wheel_impact_speed: -0.0048
+      Episode_Reward/wheel_impact_force: -0.0759
+             Episode_Reward/wheel_scrub: -0.0385
+                Episode_Reward/airborne: -0.0055
+           Episode_Reward/leg_acc_hinge: -0.0019
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1333
+    Metrics/base_velocity/error_vel_yaw: 0.1721
+           Episode_Termination/time_out: 0.7096
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0061
+--------------------------------------------------------------------------------
+                         Iteration time: 1.11s
+                           Time elapsed: 0:00:39
+                                    ETA: 0:00:37
+
+################################################################################
+[1m                          Learning iteration 6831/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 786432 
+                       Steps per second: 20600 
+                        Collection time: 1.025s 
+                          Learning time: 0.168s 
+                        Mean value loss: 0.0087
+                    Mean surrogate loss: -0.0155
+                      Mean entropy loss: 0.4427
+                            Mean reward: 57.57
+                    Mean episode length: 711.37
+                        Mean action std: 0.25
+            Episode_Reward/lin_vel_z_l2: -0.0092
+           Episode_Reward/ang_vel_xy_l2: -0.0117
+     Episode_Reward/flat_orientation_l2: -0.0002
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0148
+            Episode_Reward/joint_acc_l2: -0.0351
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0008
+             Episode_Reward/stand_still: -0.0919
+       Episode_Reward/joint_pos_penalty: -0.1161
+       Episode_Reward/wheel_vel_penalty: -0.0200
+          Episode_Reward/action_rate_l2: -0.1870
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0228
+    Episode_Reward/track_lin_vel_xy_exp: 2.1101
+     Episode_Reward/track_ang_vel_z_exp: 1.3168
+           Episode_Reward/feet_air_time: 0.0223
+  Episode_Reward/feet_air_time_variance: -0.0433
+        Episode_Reward/feet_height_body: -0.0010
+                  Episode_Reward/upward: 0.7557
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0245
+                    Episode_Reward/tilt: -0.0543
+       Episode_Reward/wheel_action_rate: -0.1527
+            Episode_Reward/roll_penalty: -0.0004
+         Episode_Reward/hip_action_rate: -0.1682
+          Episode_Reward/step_clearance: -0.0047
+                 Episode_Reward/anomaly: -0.0002
+      Episode_Reward/wheel_lift_ceiling: -0.0154
+      Episode_Reward/wheel_impact_speed: -0.0058
+      Episode_Reward/wheel_impact_force: -0.0577
+             Episode_Reward/wheel_scrub: -0.0384
+                Episode_Reward/airborne: -0.0043
+           Episode_Reward/leg_acc_hinge: -0.0014
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1157
+    Metrics/base_velocity/error_vel_yaw: 0.1586
+           Episode_Termination/time_out: 0.7351
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0068
+--------------------------------------------------------------------------------
+                         Iteration time: 1.19s
+                           Time elapsed: 0:00:40
+                                    ETA: 0:00:35
+
+################################################################################
+[1m                          Learning iteration 6832/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 811008 
+                       Steps per second: 19819 
+                        Collection time: 1.119s 
+                          Learning time: 0.121s 
+                        Mean value loss: 0.0097
+                    Mean surrogate loss: -0.0146
+                      Mean entropy loss: 0.3641
+                            Mean reward: 59.63
+                    Mean episode length: 736.26
+                        Mean action std: 0.25
+            Episode_Reward/lin_vel_z_l2: -0.0106
+           Episode_Reward/ang_vel_xy_l2: -0.0139
+     Episode_Reward/flat_orientation_l2: -0.0002
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0168
+            Episode_Reward/joint_acc_l2: -0.0455
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0010
+             Episode_Reward/stand_still: -0.0836
+       Episode_Reward/joint_pos_penalty: -0.1131
+       Episode_Reward/wheel_vel_penalty: -0.0217
+          Episode_Reward/action_rate_l2: -0.1970
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0270
+    Episode_Reward/track_lin_vel_xy_exp: 2.1703
+     Episode_Reward/track_ang_vel_z_exp: 1.3416
+           Episode_Reward/feet_air_time: 0.0217
+  Episode_Reward/feet_air_time_variance: -0.0374
+        Episode_Reward/feet_height_body: -0.0012
+                  Episode_Reward/upward: 0.7798
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0242
+                    Episode_Reward/tilt: -0.0624
+       Episode_Reward/wheel_action_rate: -0.1575
+            Episode_Reward/roll_penalty: -0.0005
+         Episode_Reward/hip_action_rate: -0.1714
+          Episode_Reward/step_clearance: -0.0087
+                 Episode_Reward/anomaly: -0.0006
+      Episode_Reward/wheel_lift_ceiling: -0.0284
+      Episode_Reward/wheel_impact_speed: -0.0082
+      Episode_Reward/wheel_impact_force: -0.0756
+             Episode_Reward/wheel_scrub: -0.0459
+                Episode_Reward/airborne: -0.0050
+           Episode_Reward/leg_acc_hinge: -0.0018
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1178
+    Metrics/base_velocity/error_vel_yaw: 0.1673
+           Episode_Termination/time_out: 0.7505
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0068
+--------------------------------------------------------------------------------
+                         Iteration time: 1.24s
+                           Time elapsed: 0:00:42
+                                    ETA: 0:00:34
+
+################################################################################
+[1m                          Learning iteration 6833/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 835584 
+                       Steps per second: 18736 
+                        Collection time: 1.119s 
+                          Learning time: 0.193s 
+                        Mean value loss: 0.0080
+                    Mean surrogate loss: -0.0170
+                      Mean entropy loss: 0.2506
+                            Mean reward: 61.52
+                    Mean episode length: 764.91
+                        Mean action std: 0.25
+            Episode_Reward/lin_vel_z_l2: -0.0113
+           Episode_Reward/ang_vel_xy_l2: -0.0150
+     Episode_Reward/flat_orientation_l2: -0.0002
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0173
+            Episode_Reward/joint_acc_l2: -0.0441
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0010
+             Episode_Reward/stand_still: -0.1136
+       Episode_Reward/joint_pos_penalty: -0.1116
+       Episode_Reward/wheel_vel_penalty: -0.0272
+          Episode_Reward/action_rate_l2: -0.2034
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0274
+    Episode_Reward/track_lin_vel_xy_exp: 2.2420
+     Episode_Reward/track_ang_vel_z_exp: 1.3796
+           Episode_Reward/feet_air_time: 0.0204
+  Episode_Reward/feet_air_time_variance: -0.0345
+        Episode_Reward/feet_height_body: -0.0011
+                  Episode_Reward/upward: 0.8039
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0246
+                    Episode_Reward/tilt: -0.0588
+       Episode_Reward/wheel_action_rate: -0.1613
+            Episode_Reward/roll_penalty: -0.0005
+         Episode_Reward/hip_action_rate: -0.1730
+          Episode_Reward/step_clearance: -0.0037
+                 Episode_Reward/anomaly: -0.0000
+      Episode_Reward/wheel_lift_ceiling: -0.0272
+      Episode_Reward/wheel_impact_speed: -0.0058
+      Episode_Reward/wheel_impact_force: -0.0796
+             Episode_Reward/wheel_scrub: -0.0415
+                Episode_Reward/airborne: -0.0072
+           Episode_Reward/leg_acc_hinge: -0.0016
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1164
+    Metrics/base_velocity/error_vel_yaw: 0.1690
+           Episode_Termination/time_out: 0.7788
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0068
+--------------------------------------------------------------------------------
+                         Iteration time: 1.31s
+                           Time elapsed: 0:00:43
+                                    ETA: 0:00:33
+
+################################################################################
+[1m                          Learning iteration 6834/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 860160 
+                       Steps per second: 19040 
+                        Collection time: 1.147s 
+                          Learning time: 0.143s 
+                        Mean value loss: 0.0077
+                    Mean surrogate loss: -0.0161
+                      Mean entropy loss: 0.1470
+                            Mean reward: 65.01
+                    Mean episode length: 799.43
+                        Mean action std: 0.25
+            Episode_Reward/lin_vel_z_l2: -0.0111
+           Episode_Reward/ang_vel_xy_l2: -0.0151
+     Episode_Reward/flat_orientation_l2: -0.0002
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0176
+            Episode_Reward/joint_acc_l2: -0.0452
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0010
+             Episode_Reward/stand_still: -0.0778
+       Episode_Reward/joint_pos_penalty: -0.1145
+       Episode_Reward/wheel_vel_penalty: -0.0180
+          Episode_Reward/action_rate_l2: -0.2043
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0284
+    Episode_Reward/track_lin_vel_xy_exp: 2.3159
+     Episode_Reward/track_ang_vel_z_exp: 1.4207
+           Episode_Reward/feet_air_time: 0.0204
+  Episode_Reward/feet_air_time_variance: -0.0375
+        Episode_Reward/feet_height_body: -0.0012
+                  Episode_Reward/upward: 0.8280
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0247
+                    Episode_Reward/tilt: -0.0622
+       Episode_Reward/wheel_action_rate: -0.1623
+            Episode_Reward/roll_penalty: -0.0005
+         Episode_Reward/hip_action_rate: -0.1708
+          Episode_Reward/step_clearance: -0.0048
+                 Episode_Reward/anomaly: -0.0002
+      Episode_Reward/wheel_lift_ceiling: -0.0221
+      Episode_Reward/wheel_impact_speed: -0.0053
+      Episode_Reward/wheel_impact_force: -0.0809
+             Episode_Reward/wheel_scrub: -0.0442
+                Episode_Reward/airborne: -0.0064
+           Episode_Reward/leg_acc_hinge: -0.0016
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1141
+    Metrics/base_velocity/error_vel_yaw: 0.1689
+           Episode_Termination/time_out: 0.8070
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0068
+--------------------------------------------------------------------------------
+                         Iteration time: 1.29s
+                           Time elapsed: 0:00:44
+                                    ETA: 0:00:32
+
+################################################################################
+[1m                          Learning iteration 6835/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 884736 
+                       Steps per second: 18255 
+                        Collection time: 1.223s 
+                          Learning time: 0.123s 
+                        Mean value loss: 0.0078
+                    Mean surrogate loss: -0.0161
+                      Mean entropy loss: 0.0201
+                            Mean reward: 66.84
+                    Mean episode length: 823.75
+                        Mean action std: 0.25
+            Episode_Reward/lin_vel_z_l2: -0.0134
+           Episode_Reward/ang_vel_xy_l2: -0.0169
+     Episode_Reward/flat_orientation_l2: -0.0002
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0201
+            Episode_Reward/joint_acc_l2: -0.0601
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0012
+             Episode_Reward/stand_still: -0.0473
+       Episode_Reward/joint_pos_penalty: -0.1421
+       Episode_Reward/wheel_vel_penalty: -0.0109
+          Episode_Reward/action_rate_l2: -0.2177
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0331
+    Episode_Reward/track_lin_vel_xy_exp: 2.3483
+     Episode_Reward/track_ang_vel_z_exp: 1.4382
+           Episode_Reward/feet_air_time: 0.0276
+  Episode_Reward/feet_air_time_variance: -0.0323
+        Episode_Reward/feet_height_body: -0.0017
+                  Episode_Reward/upward: 0.8518
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0283
+                    Episode_Reward/tilt: -0.0688
+       Episode_Reward/wheel_action_rate: -0.1674
+            Episode_Reward/roll_penalty: -0.0006
+         Episode_Reward/hip_action_rate: -0.1875
+          Episode_Reward/step_clearance: -0.0048
+                 Episode_Reward/anomaly: -0.0012
+      Episode_Reward/wheel_lift_ceiling: -0.0243
+      Episode_Reward/wheel_impact_speed: -0.0086
+      Episode_Reward/wheel_impact_force: -0.1053
+             Episode_Reward/wheel_scrub: -0.0457
+                Episode_Reward/airborne: -0.0158
+           Episode_Reward/leg_acc_hinge: -0.0024
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1273
+    Metrics/base_velocity/error_vel_yaw: 0.1796
+           Episode_Termination/time_out: 0.8389
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0068
+--------------------------------------------------------------------------------
+                         Iteration time: 1.35s
+                           Time elapsed: 0:00:46
+                                    ETA: 0:00:30
+
+################################################################################
+[1m                          Learning iteration 6836/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 909312 
+                       Steps per second: 20831 
+                        Collection time: 1.007s 
+                          Learning time: 0.172s 
+                        Mean value loss: 0.0119
+                    Mean surrogate loss: -0.0114
+                      Mean entropy loss: -0.0329
+                            Mean reward: 68.40
+                    Mean episode length: 841.97
+                        Mean action std: 0.25
+            Episode_Reward/lin_vel_z_l2: -0.0120
+           Episode_Reward/ang_vel_xy_l2: -0.0166
+     Episode_Reward/flat_orientation_l2: -0.0003
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0191
+            Episode_Reward/joint_acc_l2: -0.0560
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0011
+             Episode_Reward/stand_still: -0.1028
+       Episode_Reward/joint_pos_penalty: -0.1300
+       Episode_Reward/wheel_vel_penalty: -0.0231
+          Episode_Reward/action_rate_l2: -0.2189
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0310
+    Episode_Reward/track_lin_vel_xy_exp: 2.4311
+     Episode_Reward/track_ang_vel_z_exp: 1.5121
+           Episode_Reward/feet_air_time: 0.0250
+  Episode_Reward/feet_air_time_variance: -0.0407
+        Episode_Reward/feet_height_body: -0.0014
+                  Episode_Reward/upward: 0.8759
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0278
+                    Episode_Reward/tilt: -0.0719
+       Episode_Reward/wheel_action_rate: -0.1717
+            Episode_Reward/roll_penalty: -0.0006
+         Episode_Reward/hip_action_rate: -0.1878
+          Episode_Reward/step_clearance: -0.0033
+                 Episode_Reward/anomaly: -0.0005
+      Episode_Reward/wheel_lift_ceiling: -0.0338
+      Episode_Reward/wheel_impact_speed: -0.0068
+      Episode_Reward/wheel_impact_force: -0.0939
+             Episode_Reward/wheel_scrub: -0.0461
+                Episode_Reward/airborne: -0.0079
+           Episode_Reward/leg_acc_hinge: -0.0021
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1212
+    Metrics/base_velocity/error_vel_yaw: 0.1651
+           Episode_Termination/time_out: 0.8624
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0068
+--------------------------------------------------------------------------------
+                         Iteration time: 1.18s
+                           Time elapsed: 0:00:47
+                                    ETA: 0:00:29
+
+################################################################################
+[1m                          Learning iteration 6837/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 933888 
+                       Steps per second: 18235 
+                        Collection time: 1.152s 
+                          Learning time: 0.195s 
+                        Mean value loss: 0.0074
+                    Mean surrogate loss: -0.0150
+                      Mean entropy loss: -0.0977
+                            Mean reward: 70.86
+                    Mean episode length: 866.79
+                        Mean action std: 0.24
+            Episode_Reward/lin_vel_z_l2: -0.0111
+           Episode_Reward/ang_vel_xy_l2: -0.0147
+     Episode_Reward/flat_orientation_l2: -0.0002
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0196
+            Episode_Reward/joint_acc_l2: -0.0426
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0011
+             Episode_Reward/stand_still: -0.0958
+       Episode_Reward/joint_pos_penalty: -0.1246
+       Episode_Reward/wheel_vel_penalty: -0.0218
+          Episode_Reward/action_rate_l2: -0.2172
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0289
+    Episode_Reward/track_lin_vel_xy_exp: 2.5075
+     Episode_Reward/track_ang_vel_z_exp: 1.5416
+           Episode_Reward/feet_air_time: 0.0229
+  Episode_Reward/feet_air_time_variance: -0.0437
+        Episode_Reward/feet_height_body: -0.0013
+                  Episode_Reward/upward: 0.9000
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0278
+                    Episode_Reward/tilt: -0.0671
+       Episode_Reward/wheel_action_rate: -0.1745
+            Episode_Reward/roll_penalty: -0.0005
+         Episode_Reward/hip_action_rate: -0.1838
+          Episode_Reward/step_clearance: -0.0083
+                 Episode_Reward/anomaly: -0.0010
+      Episode_Reward/wheel_lift_ceiling: -0.0109
+      Episode_Reward/wheel_impact_speed: -0.0062
+      Episode_Reward/wheel_impact_force: -0.0750
+             Episode_Reward/wheel_scrub: -0.0481
+                Episode_Reward/airborne: -0.0041
+           Episode_Reward/leg_acc_hinge: -0.0015
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1176
+    Metrics/base_velocity/error_vel_yaw: 0.1699
+           Episode_Termination/time_out: 0.8876
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0068
+--------------------------------------------------------------------------------
+                         Iteration time: 1.35s
+                           Time elapsed: 0:00:48
+                                    ETA: 0:00:28
+
+################################################################################
+[1m                          Learning iteration 6838/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 958464 
+                       Steps per second: 18877 
+                        Collection time: 1.137s 
+                          Learning time: 0.165s 
+                        Mean value loss: 0.0238
+                    Mean surrogate loss: -0.0080
+                      Mean entropy loss: -0.1639
+                            Mean reward: 72.96
+                    Mean episode length: 892.04
+                        Mean action std: 0.24
+            Episode_Reward/lin_vel_z_l2: -0.0117
+           Episode_Reward/ang_vel_xy_l2: -0.0156
+     Episode_Reward/flat_orientation_l2: -0.0002
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0205
+            Episode_Reward/joint_acc_l2: -0.0480
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0011
+             Episode_Reward/stand_still: -0.0596
+       Episode_Reward/joint_pos_penalty: -0.1456
+       Episode_Reward/wheel_vel_penalty: -0.0145
+          Episode_Reward/action_rate_l2: -0.2258
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0314
+    Episode_Reward/track_lin_vel_xy_exp: 2.5626
+     Episode_Reward/track_ang_vel_z_exp: 1.6009
+           Episode_Reward/feet_air_time: 0.0284
+  Episode_Reward/feet_air_time_variance: -0.0453
+        Episode_Reward/feet_height_body: -0.0016
+                  Episode_Reward/upward: 0.9240
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0298
+                    Episode_Reward/tilt: -0.0723
+       Episode_Reward/wheel_action_rate: -0.1765
+            Episode_Reward/roll_penalty: -0.0006
+         Episode_Reward/hip_action_rate: -0.1969
+          Episode_Reward/step_clearance: -0.0047
+                 Episode_Reward/anomaly: -0.0003
+      Episode_Reward/wheel_lift_ceiling: -0.0284
+      Episode_Reward/wheel_impact_speed: -0.0066
+      Episode_Reward/wheel_impact_force: -0.0823
+             Episode_Reward/wheel_scrub: -0.0479
+                Episode_Reward/airborne: -0.0052
+           Episode_Reward/leg_acc_hinge: -0.0018
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1226
+    Metrics/base_velocity/error_vel_yaw: 0.1625
+           Episode_Termination/time_out: 0.9140
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0068
+--------------------------------------------------------------------------------
+                         Iteration time: 1.30s
+                           Time elapsed: 0:00:50
+                                    ETA: 0:00:26
+
+################################################################################
+[1m                          Learning iteration 6839/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 983040 
+                       Steps per second: 19325 
+                        Collection time: 1.166s 
+                          Learning time: 0.105s 
+                        Mean value loss: 0.0116
+                    Mean surrogate loss: -0.0082
+                      Mean entropy loss: -0.1771
+                            Mean reward: 76.06
+                    Mean episode length: 919.25
+                        Mean action std: 0.24
+            Episode_Reward/lin_vel_z_l2: -0.0121
+           Episode_Reward/ang_vel_xy_l2: -0.0162
+     Episode_Reward/flat_orientation_l2: -0.0002
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0211
+            Episode_Reward/joint_acc_l2: -0.0508
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0011
+             Episode_Reward/stand_still: -0.1144
+       Episode_Reward/joint_pos_penalty: -0.1360
+       Episode_Reward/wheel_vel_penalty: -0.0190
+          Episode_Reward/action_rate_l2: -0.2291
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0306
+    Episode_Reward/track_lin_vel_xy_exp: 2.6411
+     Episode_Reward/track_ang_vel_z_exp: 1.6480
+           Episode_Reward/feet_air_time: 0.0244
+  Episode_Reward/feet_air_time_variance: -0.0552
+        Episode_Reward/feet_height_body: -0.0014
+                  Episode_Reward/upward: 0.9479
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0295
+                    Episode_Reward/tilt: -0.0715
+       Episode_Reward/wheel_action_rate: -0.1809
+            Episode_Reward/roll_penalty: -0.0006
+         Episode_Reward/hip_action_rate: -0.2005
+          Episode_Reward/step_clearance: -0.0044
+                 Episode_Reward/anomaly: -0.0030
+      Episode_Reward/wheel_lift_ceiling: -0.0310
+      Episode_Reward/wheel_impact_speed: -0.0070
+      Episode_Reward/wheel_impact_force: -0.0894
+             Episode_Reward/wheel_scrub: -0.0475
+                Episode_Reward/airborne: -0.0078
+           Episode_Reward/leg_acc_hinge: -0.0021
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1168
+    Metrics/base_velocity/error_vel_yaw: 0.1602
+           Episode_Termination/time_out: 0.9416
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0068
+--------------------------------------------------------------------------------
+                         Iteration time: 1.27s
+                           Time elapsed: 0:00:51
+                                    ETA: 0:00:25
+
+################################################################################
+[1m                          Learning iteration 6840/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 1007616 
+                       Steps per second: 19305 
+                        Collection time: 1.076s 
+                          Learning time: 0.197s 
+                        Mean value loss: 0.0136
+                    Mean surrogate loss: -0.0120
+                      Mean entropy loss: -0.2445
+                            Mean reward: 77.69
+                    Mean episode length: 939.31
+                        Mean action std: 0.24
+            Episode_Reward/lin_vel_z_l2: -0.0129
+           Episode_Reward/ang_vel_xy_l2: -0.0170
+     Episode_Reward/flat_orientation_l2: -0.0002
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0207
+            Episode_Reward/joint_acc_l2: -0.0560
+        Episode_Reward/joint_pos_limits: -0.0000
+             Episode_Reward/joint_power: -0.0012
+             Episode_Reward/stand_still: -0.1193
+       Episode_Reward/joint_pos_penalty: -0.1281
+       Episode_Reward/wheel_vel_penalty: -0.0251
+          Episode_Reward/action_rate_l2: -0.2323
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0327
+    Episode_Reward/track_lin_vel_xy_exp: 2.7034
+     Episode_Reward/track_ang_vel_z_exp: 1.6738
+           Episode_Reward/feet_air_time: 0.0229
+  Episode_Reward/feet_air_time_variance: -0.0443
+        Episode_Reward/feet_height_body: -0.0015
+                  Episode_Reward/upward: 0.9719
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0289
+                    Episode_Reward/tilt: -0.0710
+       Episode_Reward/wheel_action_rate: -0.1875
+            Episode_Reward/roll_penalty: -0.0006
+         Episode_Reward/hip_action_rate: -0.1940
+          Episode_Reward/step_clearance: -0.0038
+                 Episode_Reward/anomaly: -0.0009
+      Episode_Reward/wheel_lift_ceiling: -0.0352
+      Episode_Reward/wheel_impact_speed: -0.0083
+      Episode_Reward/wheel_impact_force: -0.0920
+             Episode_Reward/wheel_scrub: -0.0530
+                Episode_Reward/airborne: -0.0102
+           Episode_Reward/leg_acc_hinge: -0.0021
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1187
+    Metrics/base_velocity/error_vel_yaw: 0.1665
+           Episode_Termination/time_out: 0.9691
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0068
+--------------------------------------------------------------------------------
+                         Iteration time: 1.27s
+                           Time elapsed: 0:00:52
+                                    ETA: 0:00:24
+
+################################################################################
+[1m                          Learning iteration 6841/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 1032192 
+                       Steps per second: 20878 
+                        Collection time: 1.066s 
+                          Learning time: 0.111s 
+                        Mean value loss: 0.0433
+                    Mean surrogate loss: -0.0051
+                      Mean entropy loss: -0.2932
+                            Mean reward: 79.09
+                    Mean episode length: 962.47
+                        Mean action std: 0.24
+            Episode_Reward/lin_vel_z_l2: -0.0148
+           Episode_Reward/ang_vel_xy_l2: -0.0179
+     Episode_Reward/flat_orientation_l2: -0.0003
+          Episode_Reward/base_height_l2: -0.0001
+        Episode_Reward/joint_torques_l2: -0.0218
+            Episode_Reward/joint_acc_l2: -0.0522
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0012
+             Episode_Reward/stand_still: -0.1173
+       Episode_Reward/joint_pos_penalty: -0.1448
+       Episode_Reward/wheel_vel_penalty: -0.0238
+          Episode_Reward/action_rate_l2: -0.2434
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0334
+    Episode_Reward/track_lin_vel_xy_exp: 2.7533
+     Episode_Reward/track_ang_vel_z_exp: 1.7147
+           Episode_Reward/feet_air_time: 0.0290
+  Episode_Reward/feet_air_time_variance: -0.0496
+        Episode_Reward/feet_height_body: -0.0015
+                  Episode_Reward/upward: 0.9944
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0307
+                    Episode_Reward/tilt: -0.0785
+       Episode_Reward/wheel_action_rate: -0.1905
+            Episode_Reward/roll_penalty: -0.0007
+         Episode_Reward/hip_action_rate: -0.2129
+          Episode_Reward/step_clearance: -0.0035
+                 Episode_Reward/anomaly: -0.0004
+      Episode_Reward/wheel_lift_ceiling: -0.0230
+      Episode_Reward/wheel_impact_speed: -0.0056
+      Episode_Reward/wheel_impact_force: -0.0978
+             Episode_Reward/wheel_scrub: -0.0504
+                Episode_Reward/airborne: -0.0101
+           Episode_Reward/leg_acc_hinge: -0.0021
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1220
+    Metrics/base_velocity/error_vel_yaw: 0.1663
+           Episode_Termination/time_out: 0.9880
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0068
+--------------------------------------------------------------------------------
+                         Iteration time: 1.18s
+                           Time elapsed: 0:00:53
+                                    ETA: 0:00:23
+
+################################################################################
+[1m                          Learning iteration 6842/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 1056768 
+                       Steps per second: 21001 
+                        Collection time: 0.993s 
+                          Learning time: 0.177s 
+                        Mean value loss: 0.0130
+                    Mean surrogate loss: -0.0125
+                      Mean entropy loss: -0.3133
+                            Mean reward: 80.38
+                    Mean episode length: 976.32
+                        Mean action std: 0.24
+            Episode_Reward/lin_vel_z_l2: -0.0122
+           Episode_Reward/ang_vel_xy_l2: -0.0174
+     Episode_Reward/flat_orientation_l2: -0.0002
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0215
+            Episode_Reward/joint_acc_l2: -0.0519
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0012
+             Episode_Reward/stand_still: -0.0912
+       Episode_Reward/joint_pos_penalty: -0.1522
+       Episode_Reward/wheel_vel_penalty: -0.0215
+          Episode_Reward/action_rate_l2: -0.2377
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0336
+    Episode_Reward/track_lin_vel_xy_exp: 2.7596
+     Episode_Reward/track_ang_vel_z_exp: 1.7296
+           Episode_Reward/feet_air_time: 0.0318
+  Episode_Reward/feet_air_time_variance: -0.0484
+        Episode_Reward/feet_height_body: -0.0015
+                  Episode_Reward/upward: 0.9998
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0310
+                    Episode_Reward/tilt: -0.0734
+       Episode_Reward/wheel_action_rate: -0.1897
+            Episode_Reward/roll_penalty: -0.0006
+         Episode_Reward/hip_action_rate: -0.2154
+          Episode_Reward/step_clearance: -0.0076
+                 Episode_Reward/anomaly: -0.0007
+      Episode_Reward/wheel_lift_ceiling: -0.0476
+      Episode_Reward/wheel_impact_speed: -0.0070
+      Episode_Reward/wheel_impact_force: -0.0984
+             Episode_Reward/wheel_scrub: -0.0505
+                Episode_Reward/airborne: -0.0066
+           Episode_Reward/leg_acc_hinge: -0.0019
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1258
+    Metrics/base_velocity/error_vel_yaw: 0.1640
+           Episode_Termination/time_out: 0.9932
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0068
+--------------------------------------------------------------------------------
+                         Iteration time: 1.17s
+                           Time elapsed: 0:00:54
+                                    ETA: 0:00:21
+
+################################################################################
+[1m                          Learning iteration 6843/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 1081344 
+                       Steps per second: 21084 
+                        Collection time: 1.043s 
+                          Learning time: 0.122s 
+                        Mean value loss: 0.0122
+                    Mean surrogate loss: -0.0138
+                      Mean entropy loss: -0.3755
+                            Mean reward: 81.91
+                    Mean episode length: 993.13
+                        Mean action std: 0.24
+            Episode_Reward/lin_vel_z_l2: -0.0116
+           Episode_Reward/ang_vel_xy_l2: -0.0155
+     Episode_Reward/flat_orientation_l2: -0.0002
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0208
+            Episode_Reward/joint_acc_l2: -0.0493
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0011
+             Episode_Reward/stand_still: -0.0691
+       Episode_Reward/joint_pos_penalty: -0.1476
+       Episode_Reward/wheel_vel_penalty: -0.0166
+          Episode_Reward/action_rate_l2: -0.2335
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0324
+    Episode_Reward/track_lin_vel_xy_exp: 2.7764
+     Episode_Reward/track_ang_vel_z_exp: 1.7245
+           Episode_Reward/feet_air_time: 0.0240
+  Episode_Reward/feet_air_time_variance: -0.0491
+        Episode_Reward/feet_height_body: -0.0016
+                  Episode_Reward/upward: 0.9998
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0318
+                    Episode_Reward/tilt: -0.0702
+       Episode_Reward/wheel_action_rate: -0.1854
+            Episode_Reward/roll_penalty: -0.0005
+         Episode_Reward/hip_action_rate: -0.1974
+          Episode_Reward/step_clearance: -0.0007
+                 Episode_Reward/anomaly: -0.0001
+      Episode_Reward/wheel_lift_ceiling: -0.0112
+      Episode_Reward/wheel_impact_speed: -0.0102
+      Episode_Reward/wheel_impact_force: -0.0844
+             Episode_Reward/wheel_scrub: -0.0528
+                Episode_Reward/airborne: -0.0063
+           Episode_Reward/leg_acc_hinge: -0.0016
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1210
+    Metrics/base_velocity/error_vel_yaw: 0.1652
+           Episode_Termination/time_out: 0.9932
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0068
+--------------------------------------------------------------------------------
+                         Iteration time: 1.17s
+                           Time elapsed: 0:00:56
+                                    ETA: 0:00:20
+
+################################################################################
+[1m                          Learning iteration 6844/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 1105920 
+                       Steps per second: 22060 
+                        Collection time: 0.972s 
+                          Learning time: 0.142s 
+                        Mean value loss: 0.0100
+                    Mean surrogate loss: -0.0150
+                      Mean entropy loss: -0.4456
+                            Mean reward: 82.59
+                    Mean episode length: 999.00
+                        Mean action std: 0.24
+            Episode_Reward/lin_vel_z_l2: -0.0132
+           Episode_Reward/ang_vel_xy_l2: -0.0163
+     Episode_Reward/flat_orientation_l2: -0.0003
+          Episode_Reward/base_height_l2: -0.0001
+        Episode_Reward/joint_torques_l2: -0.0210
+            Episode_Reward/joint_acc_l2: -0.0489
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0012
+             Episode_Reward/stand_still: -0.1558
+       Episode_Reward/joint_pos_penalty: -0.1206
+       Episode_Reward/wheel_vel_penalty: -0.0365
+          Episode_Reward/action_rate_l2: -0.2348
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0324
+    Episode_Reward/track_lin_vel_xy_exp: 2.7880
+     Episode_Reward/track_ang_vel_z_exp: 1.7278
+           Episode_Reward/feet_air_time: 0.0255
+  Episode_Reward/feet_air_time_variance: -0.0498
+        Episode_Reward/feet_height_body: -0.0013
+                  Episode_Reward/upward: 0.9997
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0291
+                    Episode_Reward/tilt: -0.0772
+       Episode_Reward/wheel_action_rate: -0.1857
+            Episode_Reward/roll_penalty: -0.0006
+         Episode_Reward/hip_action_rate: -0.2007
+          Episode_Reward/step_clearance: -0.0001
+                 Episode_Reward/anomaly: -0.0007
+      Episode_Reward/wheel_lift_ceiling: -0.0179
+      Episode_Reward/wheel_impact_speed: -0.0049
+      Episode_Reward/wheel_impact_force: -0.0878
+             Episode_Reward/wheel_scrub: -0.0489
+                Episode_Reward/airborne: -0.0067
+           Episode_Reward/leg_acc_hinge: -0.0018
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1152
+    Metrics/base_velocity/error_vel_yaw: 0.1641
+           Episode_Termination/time_out: 0.9937
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0063
+--------------------------------------------------------------------------------
+                         Iteration time: 1.11s
+                           Time elapsed: 0:00:57
+                                    ETA: 0:00:19
+
+################################################################################
+[1m                          Learning iteration 6845/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 1130496 
+                       Steps per second: 20025 
+                        Collection time: 1.079s 
+                          Learning time: 0.148s 
+                        Mean value loss: 0.0163
+                    Mean surrogate loss: -0.0066
+                      Mean entropy loss: -0.4802
+                            Mean reward: 83.02
+                    Mean episode length: 1000.00
+                        Mean action std: 0.24
+            Episode_Reward/lin_vel_z_l2: -0.0130
+           Episode_Reward/ang_vel_xy_l2: -0.0169
+     Episode_Reward/flat_orientation_l2: -0.0002
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0207
+            Episode_Reward/joint_acc_l2: -0.0491
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0012
+             Episode_Reward/stand_still: -0.1241
+       Episode_Reward/joint_pos_penalty: -0.1391
+       Episode_Reward/wheel_vel_penalty: -0.0296
+          Episode_Reward/action_rate_l2: -0.2345
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0322
+    Episode_Reward/track_lin_vel_xy_exp: 2.7664
+     Episode_Reward/track_ang_vel_z_exp: 1.7268
+           Episode_Reward/feet_air_time: 0.0288
+  Episode_Reward/feet_air_time_variance: -0.0510
+        Episode_Reward/feet_height_body: -0.0014
+                  Episode_Reward/upward: 0.9998
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0301
+                    Episode_Reward/tilt: -0.0743
+       Episode_Reward/wheel_action_rate: -0.1860
+            Episode_Reward/roll_penalty: -0.0006
+         Episode_Reward/hip_action_rate: -0.2044
+          Episode_Reward/step_clearance: -0.0000
+                 Episode_Reward/anomaly: -0.0009
+      Episode_Reward/wheel_lift_ceiling: -0.0194
+      Episode_Reward/wheel_impact_speed: -0.0064
+      Episode_Reward/wheel_impact_force: -0.0881
+             Episode_Reward/wheel_scrub: -0.0501
+                Episode_Reward/airborne: -0.0093
+           Episode_Reward/leg_acc_hinge: -0.0018
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1231
+    Metrics/base_velocity/error_vel_yaw: 0.1648
+           Episode_Termination/time_out: 0.9950
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0050
+--------------------------------------------------------------------------------
+                         Iteration time: 1.23s
+                           Time elapsed: 0:00:58
+                                    ETA: 0:00:17
+
+################################################################################
+[1m                          Learning iteration 6846/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 1155072 
+                       Steps per second: 21105 
+                        Collection time: 1.061s 
+                          Learning time: 0.104s 
+                        Mean value loss: 0.0269
+                    Mean surrogate loss: -0.0072
+                      Mean entropy loss: -0.5029
+                            Mean reward: 82.47
+                    Mean episode length: 1000.00
+                        Mean action std: 0.24
+            Episode_Reward/lin_vel_z_l2: -0.0136
+           Episode_Reward/ang_vel_xy_l2: -0.0177
+     Episode_Reward/flat_orientation_l2: -0.0002
+          Episode_Reward/base_height_l2: -0.0001
+        Episode_Reward/joint_torques_l2: -0.0223
+            Episode_Reward/joint_acc_l2: -0.0544
+        Episode_Reward/joint_pos_limits: -0.0000
+             Episode_Reward/joint_power: -0.0013
+             Episode_Reward/stand_still: -0.1142
+       Episode_Reward/joint_pos_penalty: -0.1420
+       Episode_Reward/wheel_vel_penalty: -0.0260
+          Episode_Reward/action_rate_l2: -0.2331
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0340
+    Episode_Reward/track_lin_vel_xy_exp: 2.7609
+     Episode_Reward/track_ang_vel_z_exp: 1.7284
+           Episode_Reward/feet_air_time: 0.0303
+  Episode_Reward/feet_air_time_variance: -0.0490
+        Episode_Reward/feet_height_body: -0.0015
+                  Episode_Reward/upward: 0.9998
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0307
+                    Episode_Reward/tilt: -0.0763
+       Episode_Reward/wheel_action_rate: -0.1824
+            Episode_Reward/roll_penalty: -0.0006
+         Episode_Reward/hip_action_rate: -0.2043
+          Episode_Reward/step_clearance: -0.0001
+                 Episode_Reward/anomaly: -0.0006
+      Episode_Reward/wheel_lift_ceiling: -0.0181
+      Episode_Reward/wheel_impact_speed: -0.0062
+      Episode_Reward/wheel_impact_force: -0.0908
+             Episode_Reward/wheel_scrub: -0.0491
+                Episode_Reward/airborne: -0.0073
+           Episode_Reward/leg_acc_hinge: -0.0021
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1247
+    Metrics/base_velocity/error_vel_yaw: 0.1644
+           Episode_Termination/time_out: 0.9953
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0047
+--------------------------------------------------------------------------------
+                         Iteration time: 1.16s
+                           Time elapsed: 0:00:59
+                                    ETA: 0:00:16
+
+################################################################################
+[1m                          Learning iteration 6847/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 1179648 
+                       Steps per second: 24898 
+                        Collection time: 0.862s 
+                          Learning time: 0.125s 
+                        Mean value loss: 0.0244
+                    Mean surrogate loss: -0.0072
+                      Mean entropy loss: -0.5149
+                            Mean reward: 81.44
+                    Mean episode length: 990.86
+                        Mean action std: 0.24
+            Episode_Reward/lin_vel_z_l2: -0.0119
+           Episode_Reward/ang_vel_xy_l2: -0.0158
+     Episode_Reward/flat_orientation_l2: -0.0004
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0192
+            Episode_Reward/joint_acc_l2: -0.0507
+        Episode_Reward/joint_pos_limits: -0.0000
+             Episode_Reward/joint_power: -0.0011
+             Episode_Reward/stand_still: -0.1014
+       Episode_Reward/joint_pos_penalty: -0.1317
+       Episode_Reward/wheel_vel_penalty: -0.0197
+          Episode_Reward/action_rate_l2: -0.2198
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0293
+    Episode_Reward/track_lin_vel_xy_exp: 2.6832
+     Episode_Reward/track_ang_vel_z_exp: 1.6730
+           Episode_Reward/feet_air_time: 0.0242
+  Episode_Reward/feet_air_time_variance: -0.0495
+        Episode_Reward/feet_height_body: -0.0013
+                  Episode_Reward/upward: 0.9615
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0284
+                    Episode_Reward/tilt: -0.0754
+       Episode_Reward/wheel_action_rate: -0.1702
+            Episode_Reward/roll_penalty: -0.0012
+         Episode_Reward/hip_action_rate: -0.1903
+          Episode_Reward/step_clearance: 0.0000
+                 Episode_Reward/anomaly: -0.0017
+      Episode_Reward/wheel_lift_ceiling: -0.0624
+      Episode_Reward/wheel_impact_speed: -0.0070
+      Episode_Reward/wheel_impact_force: -0.0794
+             Episode_Reward/wheel_scrub: -0.0491
+                Episode_Reward/airborne: -0.0051
+           Episode_Reward/leg_acc_hinge: -0.0019
+                   Metrics/success_rate: 0.9583
+     Metrics/base_velocity/error_vel_xy: 0.1327
+    Metrics/base_velocity/error_vel_yaw: 0.1625
+           Episode_Termination/time_out: 0.9954
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0046
+--------------------------------------------------------------------------------
+                         Iteration time: 0.99s
+                           Time elapsed: 0:01:00
+                                    ETA: 0:00:15
+
+################################################################################
+[1m                          Learning iteration 6848/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 1204224 
+                       Steps per second: 21993 
+                        Collection time: 0.990s 
+                          Learning time: 0.127s 
+                        Mean value loss: 0.0098
+                    Mean surrogate loss: -0.0124
+                      Mean entropy loss: -0.5371
+                            Mean reward: 81.72
+                    Mean episode length: 990.86
+                        Mean action std: 0.24
+            Episode_Reward/lin_vel_z_l2: -0.0115
+           Episode_Reward/ang_vel_xy_l2: -0.0157
+     Episode_Reward/flat_orientation_l2: -0.0002
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0202
+            Episode_Reward/joint_acc_l2: -0.0446
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0011
+             Episode_Reward/stand_still: -0.1412
+       Episode_Reward/joint_pos_penalty: -0.1349
+       Episode_Reward/wheel_vel_penalty: -0.0268
+          Episode_Reward/action_rate_l2: -0.2242
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0307
+    Episode_Reward/track_lin_vel_xy_exp: 2.7823
+     Episode_Reward/track_ang_vel_z_exp: 1.7435
+           Episode_Reward/feet_air_time: 0.0239
+  Episode_Reward/feet_air_time_variance: -0.0533
+        Episode_Reward/feet_height_body: -0.0013
+                  Episode_Reward/upward: 0.9998
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0309
+                    Episode_Reward/tilt: -0.0728
+       Episode_Reward/wheel_action_rate: -0.1780
+            Episode_Reward/roll_penalty: -0.0006
+         Episode_Reward/hip_action_rate: -0.1903
+          Episode_Reward/step_clearance: -0.0049
+                 Episode_Reward/anomaly: -0.0008
+      Episode_Reward/wheel_lift_ceiling: -0.0197
+      Episode_Reward/wheel_impact_speed: -0.0062
+      Episode_Reward/wheel_impact_force: -0.0770
+             Episode_Reward/wheel_scrub: -0.0487
+                Episode_Reward/airborne: -0.0048
+           Episode_Reward/leg_acc_hinge: -0.0015
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1178
+    Metrics/base_velocity/error_vel_yaw: 0.1583
+           Episode_Termination/time_out: 0.9951
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0049
+--------------------------------------------------------------------------------
+                         Iteration time: 1.12s
+                           Time elapsed: 0:01:01
+                                    ETA: 0:00:13
+
+################################################################################
+[1m                          Learning iteration 6849/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 1228800 
+                       Steps per second: 23972 
+                        Collection time: 0.866s 
+                          Learning time: 0.159s 
+                        Mean value loss: 0.0093
+                    Mean surrogate loss: -0.0141
+                      Mean entropy loss: -0.6152
+                            Mean reward: 82.45
+                    Mean episode length: 990.86
+                        Mean action std: 0.24
+            Episode_Reward/lin_vel_z_l2: -0.0112
+           Episode_Reward/ang_vel_xy_l2: -0.0160
+     Episode_Reward/flat_orientation_l2: -0.0002
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0205
+            Episode_Reward/joint_acc_l2: -0.0418
+        Episode_Reward/joint_pos_limits: -0.0000
+             Episode_Reward/joint_power: -0.0011
+             Episode_Reward/stand_still: -0.1266
+       Episode_Reward/joint_pos_penalty: -0.1229
+       Episode_Reward/wheel_vel_penalty: -0.0245
+          Episode_Reward/action_rate_l2: -0.2232
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0301
+    Episode_Reward/track_lin_vel_xy_exp: 2.8075
+     Episode_Reward/track_ang_vel_z_exp: 1.7346
+           Episode_Reward/feet_air_time: 0.0217
+  Episode_Reward/feet_air_time_variance: -0.0497
+        Episode_Reward/feet_height_body: -0.0013
+                  Episode_Reward/upward: 0.9998
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0299
+                    Episode_Reward/tilt: -0.0712
+       Episode_Reward/wheel_action_rate: -0.1731
+            Episode_Reward/roll_penalty: -0.0006
+         Episode_Reward/hip_action_rate: -0.1837
+          Episode_Reward/step_clearance: -0.0022
+                 Episode_Reward/anomaly: -0.0001
+      Episode_Reward/wheel_lift_ceiling: -0.0074
+      Episode_Reward/wheel_impact_speed: -0.0060
+      Episode_Reward/wheel_impact_force: -0.0696
+             Episode_Reward/wheel_scrub: -0.0495
+                Episode_Reward/airborne: -0.0043
+           Episode_Reward/leg_acc_hinge: -0.0013
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1096
+    Metrics/base_velocity/error_vel_yaw: 0.1621
+           Episode_Termination/time_out: 0.9951
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0049
+--------------------------------------------------------------------------------
+                         Iteration time: 1.03s
+                           Time elapsed: 0:01:02
+                                    ETA: 0:00:12
+
+################################################################################
+[1m                          Learning iteration 6850/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 1253376 
+                       Steps per second: 22069 
+                        Collection time: 0.974s 
+                          Learning time: 0.140s 
+                        Mean value loss: 0.0301
+                    Mean surrogate loss: -0.0100
+                      Mean entropy loss: -0.6707
+                            Mean reward: 82.89
+                    Mean episode length: 990.86
+                        Mean action std: 0.24
+            Episode_Reward/lin_vel_z_l2: -0.0133
+           Episode_Reward/ang_vel_xy_l2: -0.0163
+     Episode_Reward/flat_orientation_l2: -0.0003
+          Episode_Reward/base_height_l2: -0.0001
+        Episode_Reward/joint_torques_l2: -0.0206
+            Episode_Reward/joint_acc_l2: -0.0469
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0011
+             Episode_Reward/stand_still: -0.0735
+       Episode_Reward/joint_pos_penalty: -0.1446
+       Episode_Reward/wheel_vel_penalty: -0.0151
+          Episode_Reward/action_rate_l2: -0.2248
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0326
+    Episode_Reward/track_lin_vel_xy_exp: 2.7512
+     Episode_Reward/track_ang_vel_z_exp: 1.7436
+           Episode_Reward/feet_air_time: 0.0282
+  Episode_Reward/feet_air_time_variance: -0.0486
+        Episode_Reward/feet_height_body: -0.0016
+                  Episode_Reward/upward: 0.9997
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0310
+                    Episode_Reward/tilt: -0.0753
+       Episode_Reward/wheel_action_rate: -0.1724
+            Episode_Reward/roll_penalty: -0.0006
+         Episode_Reward/hip_action_rate: -0.1966
+          Episode_Reward/step_clearance: -0.0000
+                 Episode_Reward/anomaly: -0.0005
+      Episode_Reward/wheel_lift_ceiling: -0.0238
+      Episode_Reward/wheel_impact_speed: -0.0082
+      Episode_Reward/wheel_impact_force: -0.0827
+             Episode_Reward/wheel_scrub: -0.0474
+                Episode_Reward/airborne: -0.0074
+           Episode_Reward/leg_acc_hinge: -0.0016
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1290
+    Metrics/base_velocity/error_vel_yaw: 0.1586
+           Episode_Termination/time_out: 0.9951
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0049
+--------------------------------------------------------------------------------
+                         Iteration time: 1.11s
+                           Time elapsed: 0:01:03
+                                    ETA: 0:00:11
+
+################################################################################
+[1m                          Learning iteration 6851/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 1277952 
+                       Steps per second: 19896 
+                        Collection time: 1.063s 
+                          Learning time: 0.173s 
+                        Mean value loss: 0.0152
+                    Mean surrogate loss: -0.0125
+                      Mean entropy loss: -0.6590
+                            Mean reward: 84.65
+                    Mean episode length: 1000.00
+                        Mean action std: 0.24
+            Episode_Reward/lin_vel_z_l2: -0.0116
+           Episode_Reward/ang_vel_xy_l2: -0.0156
+     Episode_Reward/flat_orientation_l2: -0.0002
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0185
+            Episode_Reward/joint_acc_l2: -0.0418
+        Episode_Reward/joint_pos_limits: -0.0001
+             Episode_Reward/joint_power: -0.0010
+             Episode_Reward/stand_still: -0.1977
+       Episode_Reward/joint_pos_penalty: -0.1008
+       Episode_Reward/wheel_vel_penalty: -0.0421
+          Episode_Reward/action_rate_l2: -0.2166
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0289
+    Episode_Reward/track_lin_vel_xy_exp: 2.8318
+     Episode_Reward/track_ang_vel_z_exp: 1.7415
+           Episode_Reward/feet_air_time: 0.0166
+  Episode_Reward/feet_air_time_variance: -0.0473
+        Episode_Reward/feet_height_body: -0.0011
+                  Episode_Reward/upward: 0.9998
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0275
+                    Episode_Reward/tilt: -0.0662
+       Episode_Reward/wheel_action_rate: -0.1704
+            Episode_Reward/roll_penalty: -0.0005
+         Episode_Reward/hip_action_rate: -0.1737
+          Episode_Reward/step_clearance: -0.0000
+                 Episode_Reward/anomaly: -0.0001
+      Episode_Reward/wheel_lift_ceiling: -0.0081
+      Episode_Reward/wheel_impact_speed: -0.0058
+      Episode_Reward/wheel_impact_force: -0.0703
+             Episode_Reward/wheel_scrub: -0.0495
+                Episode_Reward/airborne: -0.0044
+           Episode_Reward/leg_acc_hinge: -0.0013
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1019
+    Metrics/base_velocity/error_vel_yaw: 0.1592
+           Episode_Termination/time_out: 0.9951
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0049
+--------------------------------------------------------------------------------
+                         Iteration time: 1.24s
+                           Time elapsed: 0:01:05
+                                    ETA: 0:00:10
+
+################################################################################
+[1m                          Learning iteration 6852/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 1302528 
+                       Steps per second: 22901 
+                        Collection time: 0.905s 
+                          Learning time: 0.168s 
+                        Mean value loss: 0.0134
+                    Mean surrogate loss: -0.0106
+                      Mean entropy loss: -0.7008
+                            Mean reward: 85.00
+                    Mean episode length: 1000.00
+                        Mean action std: 0.24
+            Episode_Reward/lin_vel_z_l2: -0.0131
+           Episode_Reward/ang_vel_xy_l2: -0.0173
+     Episode_Reward/flat_orientation_l2: -0.0002
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0219
+            Episode_Reward/joint_acc_l2: -0.0493
+        Episode_Reward/joint_pos_limits: -0.0000
+             Episode_Reward/joint_power: -0.0012
+             Episode_Reward/stand_still: -0.0924
+       Episode_Reward/joint_pos_penalty: -0.1518
+       Episode_Reward/wheel_vel_penalty: -0.0192
+          Episode_Reward/action_rate_l2: -0.2260
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0321
+    Episode_Reward/track_lin_vel_xy_exp: 2.7890
+     Episode_Reward/track_ang_vel_z_exp: 1.7360
+           Episode_Reward/feet_air_time: 0.0306
+  Episode_Reward/feet_air_time_variance: -0.0505
+        Episode_Reward/feet_height_body: -0.0015
+                  Episode_Reward/upward: 0.9998
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0316
+                    Episode_Reward/tilt: -0.0764
+       Episode_Reward/wheel_action_rate: -0.1703
+            Episode_Reward/roll_penalty: -0.0006
+         Episode_Reward/hip_action_rate: -0.1995
+          Episode_Reward/step_clearance: -0.0001
+                 Episode_Reward/anomaly: -0.0002
+      Episode_Reward/wheel_lift_ceiling: -0.0129
+      Episode_Reward/wheel_impact_speed: -0.0055
+      Episode_Reward/wheel_impact_force: -0.0840
+             Episode_Reward/wheel_scrub: -0.0481
+                Episode_Reward/airborne: -0.0066
+           Episode_Reward/leg_acc_hinge: -0.0018
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1176
+    Metrics/base_velocity/error_vel_yaw: 0.1612
+           Episode_Termination/time_out: 0.9951
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0049
+--------------------------------------------------------------------------------
+                         Iteration time: 1.07s
+                           Time elapsed: 0:01:06
+                                    ETA: 0:00:08
+
+################################################################################
+[1m                          Learning iteration 6853/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 1327104 
+                       Steps per second: 21733 
+                        Collection time: 0.951s 
+                          Learning time: 0.180s 
+                        Mean value loss: 0.0734
+                    Mean surrogate loss: -0.0047
+                      Mean entropy loss: -0.7178
+                            Mean reward: 84.56
+                    Mean episode length: 1000.00
+                        Mean action std: 0.24
+            Episode_Reward/lin_vel_z_l2: -0.0109
+           Episode_Reward/ang_vel_xy_l2: -0.0155
+     Episode_Reward/flat_orientation_l2: -0.0002
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0201
+            Episode_Reward/joint_acc_l2: -0.0443
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0011
+             Episode_Reward/stand_still: -0.1309
+       Episode_Reward/joint_pos_penalty: -0.1307
+       Episode_Reward/wheel_vel_penalty: -0.0271
+          Episode_Reward/action_rate_l2: -0.2174
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0298
+    Episode_Reward/track_lin_vel_xy_exp: 2.7875
+     Episode_Reward/track_ang_vel_z_exp: 1.7361
+           Episode_Reward/feet_air_time: 0.0223
+  Episode_Reward/feet_air_time_variance: -0.0558
+        Episode_Reward/feet_height_body: -0.0012
+                  Episode_Reward/upward: 0.9998
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0302
+                    Episode_Reward/tilt: -0.0762
+       Episode_Reward/wheel_action_rate: -0.1697
+            Episode_Reward/roll_penalty: -0.0006
+         Episode_Reward/hip_action_rate: -0.1864
+          Episode_Reward/step_clearance: -0.0000
+                 Episode_Reward/anomaly: -0.0003
+      Episode_Reward/wheel_lift_ceiling: -0.0146
+      Episode_Reward/wheel_impact_speed: -0.0073
+      Episode_Reward/wheel_impact_force: -0.0776
+             Episode_Reward/wheel_scrub: -0.0473
+                Episode_Reward/airborne: -0.0035
+           Episode_Reward/leg_acc_hinge: -0.0014
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1166
+    Metrics/base_velocity/error_vel_yaw: 0.1614
+           Episode_Termination/time_out: 0.9951
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0049
+--------------------------------------------------------------------------------
+                         Iteration time: 1.13s
+                           Time elapsed: 0:01:07
+                                    ETA: 0:00:07
+
+################################################################################
+[1m                          Learning iteration 6854/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 1351680 
+                       Steps per second: 21975 
+                        Collection time: 0.955s 
+                          Learning time: 0.163s 
+                        Mean value loss: 1.9674
+                    Mean surrogate loss: -0.0037
+                      Mean entropy loss: -0.6681
+                            Mean reward: 84.87
+                    Mean episode length: 1000.00
+                        Mean action std: 0.24
+            Episode_Reward/lin_vel_z_l2: -0.0120
+           Episode_Reward/ang_vel_xy_l2: -0.0164
+     Episode_Reward/flat_orientation_l2: -0.0002
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0204
+            Episode_Reward/joint_acc_l2: -0.0402
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0011
+             Episode_Reward/stand_still: -0.1315
+       Episode_Reward/joint_pos_penalty: -0.1249
+       Episode_Reward/wheel_vel_penalty: -0.0252
+          Episode_Reward/action_rate_l2: -0.2155
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0296
+    Episode_Reward/track_lin_vel_xy_exp: 2.7951
+     Episode_Reward/track_ang_vel_z_exp: 1.7346
+           Episode_Reward/feet_air_time: 0.0227
+  Episode_Reward/feet_air_time_variance: -0.0501
+        Episode_Reward/feet_height_body: -0.0013
+                  Episode_Reward/upward: 0.9998
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0301
+                    Episode_Reward/tilt: -0.0740
+       Episode_Reward/wheel_action_rate: -0.1668
+            Episode_Reward/roll_penalty: -0.0006
+         Episode_Reward/hip_action_rate: -0.1824
+          Episode_Reward/step_clearance: -0.0002
+                 Episode_Reward/anomaly: -0.0004
+      Episode_Reward/wheel_lift_ceiling: -0.0102
+      Episode_Reward/wheel_impact_speed: -0.0055
+      Episode_Reward/wheel_impact_force: -0.0680
+             Episode_Reward/wheel_scrub: -0.0482
+                Episode_Reward/airborne: -0.0044
+           Episode_Reward/leg_acc_hinge: -0.0012
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1152
+    Metrics/base_velocity/error_vel_yaw: 0.1618
+           Episode_Termination/time_out: 0.9951
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0049
+--------------------------------------------------------------------------------
+                         Iteration time: 1.12s
+                           Time elapsed: 0:01:08
+                                    ETA: 0:00:06
+
+################################################################################
+[1m                          Learning iteration 6855/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 1376256 
+                       Steps per second: 21973 
+                        Collection time: 0.955s 
+                          Learning time: 0.164s 
+                        Mean value loss: 5.4711
+                    Mean surrogate loss: -0.0041
+                      Mean entropy loss: -0.5758
+                            Mean reward: 85.05
+                    Mean episode length: 1000.00
+                        Mean action std: 0.24
+            Episode_Reward/lin_vel_z_l2: -0.0126
+           Episode_Reward/ang_vel_xy_l2: -0.0149
+     Episode_Reward/flat_orientation_l2: -0.0002
+          Episode_Reward/base_height_l2: -0.0000
+        Episode_Reward/joint_torques_l2: -0.0197
+            Episode_Reward/joint_acc_l2: -0.0476
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0011
+             Episode_Reward/stand_still: -0.1128
+       Episode_Reward/joint_pos_penalty: -0.1358
+       Episode_Reward/wheel_vel_penalty: -0.0262
+          Episode_Reward/action_rate_l2: -0.2125
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0305
+    Episode_Reward/track_lin_vel_xy_exp: 2.8126
+     Episode_Reward/track_ang_vel_z_exp: 1.7583
+           Episode_Reward/feet_air_time: 0.0228
+  Episode_Reward/feet_air_time_variance: -0.0504
+        Episode_Reward/feet_height_body: -0.0014
+                  Episode_Reward/upward: 0.9998
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0298
+                    Episode_Reward/tilt: -0.0696
+       Episode_Reward/wheel_action_rate: -0.1668
+            Episode_Reward/roll_penalty: -0.0005
+         Episode_Reward/hip_action_rate: -0.1826
+          Episode_Reward/step_clearance: -0.0000
+                 Episode_Reward/anomaly: -0.0024
+      Episode_Reward/wheel_lift_ceiling: -0.0130
+      Episode_Reward/wheel_impact_speed: -0.0064
+      Episode_Reward/wheel_impact_force: -0.0766
+             Episode_Reward/wheel_scrub: -0.0478
+                Episode_Reward/airborne: -0.0038
+           Episode_Reward/leg_acc_hinge: -0.0017
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1093
+    Metrics/base_velocity/error_vel_yaw: 0.1524
+           Episode_Termination/time_out: 0.9954
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0046
+--------------------------------------------------------------------------------
+                         Iteration time: 1.12s
+                           Time elapsed: 0:01:09
+                                    ETA: 0:00:04
+
+################################################################################
+[1m                          Learning iteration 6856/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 1400832 
+                       Steps per second: 24069 
+                        Collection time: 0.912s 
+                          Learning time: 0.109s 
+                        Mean value loss: 2.8601
+                    Mean surrogate loss: -0.0032
+                      Mean entropy loss: -0.4285
+                            Mean reward: 79.75
+                    Mean episode length: 996.81
+                        Mean action std: 0.24
+            Episode_Reward/lin_vel_z_l2: -0.0132
+           Episode_Reward/ang_vel_xy_l2: -0.0166
+     Episode_Reward/flat_orientation_l2: -0.0006
+          Episode_Reward/base_height_l2: -0.0001
+        Episode_Reward/joint_torques_l2: -0.0236
+            Episode_Reward/joint_acc_l2: -0.0511
+        Episode_Reward/joint_pos_limits: -0.0047
+             Episode_Reward/joint_power: -0.0012
+             Episode_Reward/stand_still: -0.0973
+       Episode_Reward/joint_pos_penalty: -0.1530
+       Episode_Reward/wheel_vel_penalty: -0.0224
+          Episode_Reward/action_rate_l2: -0.2213
+      Episode_Reward/undesired_contacts: -0.0000
+          Episode_Reward/contact_forces: -0.0329
+    Episode_Reward/track_lin_vel_xy_exp: 2.7016
+     Episode_Reward/track_ang_vel_z_exp: 1.6914
+           Episode_Reward/feet_air_time: 0.0294
+  Episode_Reward/feet_air_time_variance: -0.0491
+        Episode_Reward/feet_height_body: -0.0017
+                  Episode_Reward/upward: 0.9861
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0320
+                    Episode_Reward/tilt: -0.0824
+       Episode_Reward/wheel_action_rate: -0.1650
+            Episode_Reward/roll_penalty: -0.0020
+         Episode_Reward/hip_action_rate: -0.1974
+          Episode_Reward/step_clearance: -0.0002
+                 Episode_Reward/anomaly: -0.0048
+      Episode_Reward/wheel_lift_ceiling: -1.0290
+      Episode_Reward/wheel_impact_speed: -0.0063
+      Episode_Reward/wheel_impact_force: -0.0895
+             Episode_Reward/wheel_scrub: -0.0456
+                Episode_Reward/airborne: -0.0046
+           Episode_Reward/leg_acc_hinge: -0.0018
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1323
+    Metrics/base_velocity/error_vel_yaw: 0.1691
+           Episode_Termination/time_out: 0.9956
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0044
+--------------------------------------------------------------------------------
+                         Iteration time: 1.02s
+                           Time elapsed: 0:01:10
+                                    ETA: 0:00:03
+
+################################################################################
+[1m                          Learning iteration 6857/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 1425408 
+                       Steps per second: 20746 
+                        Collection time: 1.081s 
+                          Learning time: 0.104s 
+                        Mean value loss: 0.0105
+                    Mean surrogate loss: -0.0115
+                      Mean entropy loss: -0.3523
+                            Mean reward: 79.00
+                    Mean episode length: 996.81
+                        Mean action std: 0.24
+            Episode_Reward/lin_vel_z_l2: -0.0135
+           Episode_Reward/ang_vel_xy_l2: -0.0178
+     Episode_Reward/flat_orientation_l2: -0.0003
+          Episode_Reward/base_height_l2: -0.0001
+        Episode_Reward/joint_torques_l2: -0.0233
+            Episode_Reward/joint_acc_l2: -0.0549
+        Episode_Reward/joint_pos_limits: -0.0001
+             Episode_Reward/joint_power: -0.0013
+             Episode_Reward/stand_still: -0.1038
+       Episode_Reward/joint_pos_penalty: -0.1485
+       Episode_Reward/wheel_vel_penalty: -0.0216
+          Episode_Reward/action_rate_l2: -0.2201
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0349
+    Episode_Reward/track_lin_vel_xy_exp: 2.7591
+     Episode_Reward/track_ang_vel_z_exp: 1.7381
+           Episode_Reward/feet_air_time: 0.0297
+  Episode_Reward/feet_air_time_variance: -0.0504
+        Episode_Reward/feet_height_body: -0.0015
+                  Episode_Reward/upward: 0.9997
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0320
+                    Episode_Reward/tilt: -0.0839
+       Episode_Reward/wheel_action_rate: -0.1681
+            Episode_Reward/roll_penalty: -0.0008
+         Episode_Reward/hip_action_rate: -0.1949
+          Episode_Reward/step_clearance: -0.0012
+                 Episode_Reward/anomaly: -0.0004
+      Episode_Reward/wheel_lift_ceiling: -0.0594
+      Episode_Reward/wheel_impact_speed: -0.0073
+      Episode_Reward/wheel_impact_force: -0.0971
+             Episode_Reward/wheel_scrub: -0.0485
+                Episode_Reward/airborne: -0.0076
+           Episode_Reward/leg_acc_hinge: -0.0020
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1254
+    Metrics/base_velocity/error_vel_yaw: 0.1608
+           Episode_Termination/time_out: 0.9951
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0049
+--------------------------------------------------------------------------------
+                         Iteration time: 1.18s
+                           Time elapsed: 0:01:11
+                                    ETA: 0:00:02
+
+################################################################################
+[1m                          Learning iteration 6858/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 1449984 
+                       Steps per second: 24181 
+                        Collection time: 0.877s 
+                          Learning time: 0.139s 
+                        Mean value loss: 0.0181
+                    Mean surrogate loss: -0.0106
+                      Mean entropy loss: -0.3743
+                            Mean reward: 78.63
+                    Mean episode length: 996.81
+                        Mean action std: 0.24
+            Episode_Reward/lin_vel_z_l2: -0.0127
+           Episode_Reward/ang_vel_xy_l2: -0.0175
+     Episode_Reward/flat_orientation_l2: -0.0003
+          Episode_Reward/base_height_l2: -0.0001
+        Episode_Reward/joint_torques_l2: -0.0231
+            Episode_Reward/joint_acc_l2: -0.0572
+        Episode_Reward/joint_pos_limits: 0.0000
+             Episode_Reward/joint_power: -0.0013
+             Episode_Reward/stand_still: -0.0825
+       Episode_Reward/joint_pos_penalty: -0.1575
+       Episode_Reward/wheel_vel_penalty: -0.0165
+          Episode_Reward/action_rate_l2: -0.2185
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0363
+    Episode_Reward/track_lin_vel_xy_exp: 2.7559
+     Episode_Reward/track_ang_vel_z_exp: 1.7416
+           Episode_Reward/feet_air_time: 0.0317
+  Episode_Reward/feet_air_time_variance: -0.0502
+        Episode_Reward/feet_height_body: -0.0016
+                  Episode_Reward/upward: 0.9997
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0324
+                    Episode_Reward/tilt: -0.0788
+       Episode_Reward/wheel_action_rate: -0.1638
+            Episode_Reward/roll_penalty: -0.0006
+         Episode_Reward/hip_action_rate: -0.1957
+          Episode_Reward/step_clearance: -0.0001
+                 Episode_Reward/anomaly: -0.0005
+      Episode_Reward/wheel_lift_ceiling: -0.0179
+      Episode_Reward/wheel_impact_speed: -0.0118
+      Episode_Reward/wheel_impact_force: -0.1045
+             Episode_Reward/wheel_scrub: -0.0459
+                Episode_Reward/airborne: -0.0071
+           Episode_Reward/leg_acc_hinge: -0.0020
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1282
+    Metrics/base_velocity/error_vel_yaw: 0.1593
+           Episode_Termination/time_out: 0.9951
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0049
+--------------------------------------------------------------------------------
+                         Iteration time: 1.02s
+                           Time elapsed: 0:01:12
+                                    ETA: 0:00:01
+
+################################################################################
+[1m                          Learning iteration 6859/6860                          [0m 
+
+                               Run name: calib_v1
+                            Total steps: 1474560 
+                       Steps per second: 23027 
+                        Collection time: 0.925s 
+                          Learning time: 0.142s 
+                        Mean value loss: 0.0151
+                    Mean surrogate loss: -0.0119
+                      Mean entropy loss: -0.4018
+                            Mean reward: 78.31
+                    Mean episode length: 996.81
+                        Mean action std: 0.24
+            Episode_Reward/lin_vel_z_l2: -0.0130
+           Episode_Reward/ang_vel_xy_l2: -0.0174
+     Episode_Reward/flat_orientation_l2: -0.0002
+          Episode_Reward/base_height_l2: -0.0001
+        Episode_Reward/joint_torques_l2: -0.0202
+            Episode_Reward/joint_acc_l2: -0.0528
+        Episode_Reward/joint_pos_limits: -0.0000
+             Episode_Reward/joint_power: -0.0012
+             Episode_Reward/stand_still: -0.0976
+       Episode_Reward/joint_pos_penalty: -0.1503
+       Episode_Reward/wheel_vel_penalty: -0.0201
+          Episode_Reward/action_rate_l2: -0.2158
+      Episode_Reward/undesired_contacts: 0.0000
+          Episode_Reward/contact_forces: -0.0331
+    Episode_Reward/track_lin_vel_xy_exp: 2.7635
+     Episode_Reward/track_ang_vel_z_exp: 1.7301
+           Episode_Reward/feet_air_time: 0.0277
+  Episode_Reward/feet_air_time_variance: -0.0461
+        Episode_Reward/feet_height_body: -0.0015
+                  Episode_Reward/upward: 0.9998
+      Episode_Reward/joint_acc_wheel_l2: -0.0000
+            Episode_Reward/posture_hold: -0.0321
+                    Episode_Reward/tilt: -0.0747
+       Episode_Reward/wheel_action_rate: -0.1631
+            Episode_Reward/roll_penalty: -0.0006
+         Episode_Reward/hip_action_rate: -0.1904
+          Episode_Reward/step_clearance: -0.0000
+                 Episode_Reward/anomaly: -0.0011
+      Episode_Reward/wheel_lift_ceiling: -0.0102
+      Episode_Reward/wheel_impact_speed: -0.0078
+      Episode_Reward/wheel_impact_force: -0.0923
+             Episode_Reward/wheel_scrub: -0.0476
+                Episode_Reward/airborne: -0.0061
+           Episode_Reward/leg_acc_hinge: -0.0019
+                   Metrics/success_rate: 1.0000
+     Metrics/base_velocity/error_vel_xy: 0.1239
+    Metrics/base_velocity/error_vel_yaw: 0.1634
+           Episode_Termination/time_out: 0.9961
+Episode_Termination/terrain_out_of_bounds: 0.0000
+    Episode_Termination/illegal_contact: 0.0000
+    Episode_Termination/bad_orientation: 0.0039
+--------------------------------------------------------------------------------
+                         Iteration time: 1.07s
+                           Time elapsed: 0:01:13
+                                    ETA: 0:00:00
+
+Training time: 75.81 seconds
+CALIB_RC=0

@@ -1,0 +1,119 @@
+{
+  "schema": "as2w-deploy-package/1",
+  "created_at": "2026-12-12T12:30:00",
+  "created_by": "lead",
+  "policy_id": "quiet_acq_b",
+  "display_name": "quiet_acoustic_b (静音档 A+B)",
+  "deploy_name": "quiet_acq_b",
+  "package_status": "DRY_RUN_ONLY",
+  "policy_status_reason": "new weight under an unchanged contract: the C++ chain (parity tape / x86 build / CTest / audit) and any real-robot check have NOT been run.  Per the fsall16_kd1 deploy.yaml rule a new weight is a new policy revision, so motion is not allowed from this package.",
+  "model": {
+    "path": "models/quiet_acq_b/policy.onnx",
+    "sha256": "62293efe355c9d2db0ea0d0ff6c538d29eade003bd7a71e3e61b73999f4310f5",
+    "bytes": 785078,
+    "deploy_yaml": "models/quiet_acq_b/deploy.yaml",
+    "model_version": "as2w-quiet-acoustic-b-20261212",
+    "obs_size": 57,
+    "act_size": 16
+  },
+  "contract": {
+    "changed_vs_fsall16_kd1": false,
+    "note": "57 obs / 16 act, by-type joint order, official stance, leg kp55/kd2, wheel kp0/kd1, action scales, fall detector, remote timeout: identical."
+  },
+  "envelope": {
+    "vx": 0.8,
+    "vy": 0.45,
+    "wz": 0.8,
+    "note": "validated in MuJoCo; NOT the 1.6/0.6/1.6 speed-up envelope"
+  },
+  "provenance": {
+    "base_weight": "fsall16_kd1 model_6800.pt",
+    "base_sha256": "010ce1600a4df19724ccc25fd3f72fd168a00e8d12644860e02cda2ee31d2384",
+    "stage_a": {
+      "task": "RobotLab-Isaac-Velocity-Flat-AcousticQuiet-Unitree-AS2W-v0",
+      "iters": 400,
+      "envelope": {
+        "vx": 0.4,
+        "vy": 0.3,
+        "wz": 0.5
+      }
+    },
+    "stage_b": {
+      "task": "RobotLab-Isaac-Velocity-Flat-AcousticSpeed-Unitree-AS2W-v0",
+      "iters": 400,
+      "envelope": {
+        "vx": 0.8,
+        "vy": 0.45,
+        "wz": 0.8
+      }
+    },
+    "train_configs": [
+      "evidence/training/stageA_env.yaml",
+      "evidence/training/stageB_env.yaml"
+    ]
+  },
+  "gates": {
+    "onnx_export_selfcheck": {
+      "status": "passed",
+      "detail": "max|d|=9.54e-06 over 256 frames"
+    },
+    "export_vs_shipped_onnx_path": {
+      "status": "passed",
+      "detail": "the exporter reproduces the fsall16_kd1 policy.onnx bit-exactly (max|d|=0.0)"
+    },
+    "mujoco_sim2sim": {
+      "status": "passed",
+      "file": "evidence/mujoco_audit.json",
+      "scenarios": [
+        "stand",
+        "fwd 0.3",
+        "fwd 0.5",
+        "turn 0.5",
+        "lateral 0.4"
+      ]
+    },
+    "capability_envelope": {
+      "status": "passed",
+      "file": "evidence/envelope_sweep.json"
+    },
+    "acoustic_model": {
+      "status": "model_only",
+      "file": "evidence/acoustic_eval.json",
+      "detail": "three-channel proxy, coefficients NOT calibrated to a sound level meter"
+    },
+    "cpp_parity_tape": {
+      "status": "not_run"
+    },
+    "x86_build": {
+      "status": "not_run"
+    },
+    "x86_ctest": {
+      "status": "not_run"
+    },
+    "x86_audit": {
+      "status": "not_run"
+    },
+    "real_robot": {
+      "status": "not_run"
+    },
+    "acoustic_calibration": {
+      "status": "not_run",
+      "detail": "needs a sound level meter; see report Sec. 11.5"
+    }
+  },
+  "motion_gate": "closed",
+  "evidence": [
+    "evidence/mujoco_audit.json",
+    "evidence/envelope_sweep.json",
+    "evidence/envelope.png",
+    "evidence/acoustic_eval.json",
+    "evidence/acoustic_bar.png",
+    "evidence/报告-静音平地策略-奖励设计与续训.md"
+  ],
+  "notes": [
+    "package_status=DRY_RUN_ONLY: may be compiled and dry-run, must NOT request motion.",
+    "The contract is unchanged, so the existing C++ deploy tree applies -- but the weight is a new revision.",
+    "Acoustic dB figures are relative model estimates, not SPL.",
+    "Envelope is 0.8/0.45/0.8; the yaml hard limits are set to these values."
+  ]
+}
